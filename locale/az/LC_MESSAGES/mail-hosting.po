@@ -8,14 +8,16 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-08 15:47+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-11-30 21:05+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: Azerbaijani <https://weblate.danwin1210.de/projects/DanWin/"
+"mail-hosting/az/>\n"
 "Language: az\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: tools/delete_leftover_files.php:14
 #, php-format
@@ -23,17 +25,20 @@ msgid ""
 "%s does not seem to have any accounts, but has a directory. Consider "
 "deleting it."
 msgstr ""
+"%s üçün heç bir hesab görünmür, amma qovluğu var. Onu silməyi nəzərdən "
+"keçirin."
 
 #: tools/delete_leftover_files.php:20 tools/delete_leftover_files.php:39
 #: tools/delete_leftover_files.php:57
 #, php-format
 msgid "Deleted: %s"
-msgstr ""
+msgstr "Silindi: %s"
 
 #: tools/delete_leftover_files.php:22 tools/delete_leftover_files.php:41
 #, php-format
 msgid "File found in mail directory location: \"%s\". Consider deleting it."
 msgstr ""
+"Poçt qovluğu yerində fayl tapıldı: \"%s\". Onu silməyi nəzərdən keçirin."
 
 #: tools/delete_leftover_files.php:33
 #, php-format
@@ -41,14 +46,16 @@ msgid ""
 "%s does not seem to have any accounts, but has a snappymail directory. "
 "Consider deleting it."
 msgstr ""
+"Görünür, %s heç bir hesaba sahib deyil, amma snappymail qovluğu var. Onu "
+"silməyi nəzərdən keçirin."
 
 #: common_config.php:94 setup.php:20 setup.php:23 cron.php:11
 msgid "No Connection to MySQL database!"
-msgstr ""
+msgstr "MySQL verilənlər bazasına bağlantı yoxdur!"
 
 #: common_config.php:143
 msgid "Copy:"
-msgstr ""
+msgstr "Kopyala:"
 
 #: common_config.php:301
 #, php-format
@@ -56,104 +63,113 @@ msgid ""
 "Oops, the email \"%s\" doesn' look like a valid email address and thus "
 "wasn't added to the forwarding list."
 msgstr ""
+"Təəssüf ki, \"%s\" etibarlı e-poçt ünvanına bənzəmir və buna görə "
+"yönləndirmə siyahısına əlavə edilmədi."
 
 #: common_config.php:327
 msgid "You are not allowed to manage this domain."
-msgstr ""
+msgstr "Bu domeni idarə etməyə icazəniz yoxdur."
 
 #: common_config.php:338
 msgid "Invalid email address."
-msgstr ""
+msgstr "Etibarsız e-poçt ünvanı."
 
 #: setup.php:8
 #, php-format
 msgid "The %s extension of PHP is required. Please install it first."
 msgstr ""
+"PHP üçün %s genişlənməsi tələb olunur. Zəhmət olmasa, əvvəlcə onu quraşdırın."
 
 #: setup.php:35
 msgid "Database has successfully been updated."
-msgstr ""
+msgstr "Verilənlər bazası uğurla yeniləndi."
 
 #: setup.php:37
 msgid "Database is already up-to-date."
-msgstr ""
+msgstr "Verilənlər bazası artıq yenilənib."
 
 #: setup.php:40
 msgid "Error updating database:"
-msgstr ""
+msgstr "Verilənlər bazası yenilənərkən xəta:"
 
 #: setup.php:57
 msgid "Database has successfully been set up."
-msgstr ""
+msgstr "Verilənlər bazası uğurla quruldu."
 
 #: setup.php:59
 msgid "Error setting up database:"
-msgstr ""
+msgstr "Verilənlər bazası qurularkən xəta:"
 
 #: setup.php:70
 msgid "Error adding primary domain:"
-msgstr ""
+msgstr "Əsas domen əlavə edilərkən xəta:"
 
 #: www/terms.php:6 www/terms.php:15 www/terms.php:19
 msgid "E-Mail and XMPP - Terms of Service"
-msgstr ""
+msgstr "E-poçt və XMPP - Xidmət Şərtləri"
 
 #: www/terms.php:10 www/terms.php:16 www/terms.php:19
 msgid "Terms of Service for E-Mail and XMPP accounts"
-msgstr ""
+msgstr "E-poçt və XMPP hesabları üçün Xidmət Şərtləri"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22
 #: www/manage_account.php:237
 msgid "Info"
-msgstr ""
+msgstr "Məlumat"
 
 #: www/terms.php:22 www/register.php:99 www/register.php:130 www/index.php:22
 #: www/manage_account.php:241
 msgid "Register"
-msgstr ""
+msgstr "Qeydiyyatdan keç"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22
 #: www/manage_account.php:247
 msgid "Manage account"
-msgstr ""
+msgstr "Hesabı idarə et"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22 www/index.php:30
 #: www/manage_account.php:248
 msgid "SquirrelMail"
-msgstr ""
+msgstr "SquirrelMail"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22 www/index.php:30
 #: www/manage_account.php:248
 msgid "SnappyMail"
-msgstr ""
+msgstr "SnappyMail"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22
 #: www/manage_account.php:248
 msgid "Web-XMPP"
-msgstr ""
+msgstr "Web-XMPP"
 
 #: www/terms.php:24
 msgid "I provide this service as is. I do not offer any uptime guarantee."
 msgstr ""
+"Bu xidməti olduğu kimi təqdim edirəm. Fasiləsiz işləməsinə heç bir zəmanət "
+"vermirəm."
 
 #: www/terms.php:25
 msgid ""
 "Inactive accounts get automatically deleted after one year of inactivity."
 msgstr ""
+"Qeyri-aktiv hesablar bir il istifadə edilmədikdən sonra avtomatik silinir."
 
 #: www/terms.php:26
 msgid "Spamming is not allowed, and you will be blocked if you do."
-msgstr ""
+msgstr "Spam göndərmək qadağandır və bunu etsəniz, bloklanacaqsınız."
 
 #: www/terms.php:27
 msgid ""
 "Using your account for illegal purposes is not allowed, and you will be "
 "blocked if you do."
 msgstr ""
+"Hesabınızdan qanunsuz məqsədlər üçün istifadə etməyə icazə verilmir və belə "
+"etsəniz, bloklanacaqsınız."
 
 #: www/terms.php:28
 msgid "Mass mailing is not allowed, and you will be blocked if you do."
 msgstr ""
+"Kütləvi e-poçt göndərişinə icazə verilmir və bunu etsəniz, bloklanacaqsınız."
 
 #: www/terms.php:29
 msgid ""
@@ -252,49 +268,50 @@ msgstr ""
 
 #: www/register.php:82 www/register.php:91 www/register.php:95
 msgid "E-Mail and XMPP - Register"
-msgstr ""
+msgstr "E-poçt və XMPP – Qeydiyyat"
 
 #: www/register.php:86 www/register.php:92 www/register.php:95
 msgid ""
 "Register for a free and anonymous E-Mail address and an XMPP/Jabber account"
 msgstr ""
+"Pulsuz və anonim e-poçt ünvanı və XMPP/Jabber hesabı üçün qeydiyyatdan keçin"
 
 #: www/register.php:108 www/manage_account.php:255 www/admin.php:405
 #: www/admin.php:578 www/admin.php:905 www/admin.php:934
 msgid "Username"
-msgstr ""
+msgstr "İstifadəçi adı"
 
 #: www/register.php:112 www/manage_account.php:260 www/manage_account.php:323
 #: www/admin.php:409 www/admin.php:499 www/admin.php:582 www/admin.php:938
 #: www/admin.php:1023
 msgid "Password"
-msgstr ""
+msgstr "Şifrə"
 
 #: www/register.php:116 www/manage_account.php:328 www/admin.php:504
 #: www/admin.php:587 www/admin.php:942 www/admin.php:1028
 msgid "Password again"
-msgstr ""
+msgstr "Şifrəni yenidən daxil edin"
 
 #: www/register.php:120 www/register.php:124
 #, php-format
 msgid "I have read and agreed to the %s"
-msgstr ""
+msgstr "Mən %s ilə tanış oldum və razılaşdım."
 
 #: www/register.php:120
 msgid "Privacy Policy"
-msgstr ""
+msgstr "Məxfilik siyasəti"
 
 #: www/index.php:6 www/index.php:15 www/index.php:19
 msgid "E-Mail and XMPP"
-msgstr ""
+msgstr "E-poçt və XMPP"
 
 #: www/index.php:10 www/index.php:16 www/index.php:19
 msgid "Get a free and anonymous E-Mail address and an XMPP/Jabber account"
-msgstr ""
+msgstr "Pulsuz və anonim e-poçt ünvanı və XMPP/Jabber hesabı əldə edin"
 
 #: www/index.php:23
 msgid "What you will get"
-msgstr ""
+msgstr "Əldə edəcəkləriniz"
 
 #: www/index.php:24
 #, php-format
@@ -303,6 +320,10 @@ msgid ""
 "same details. Your Jabber ID is user@%1$s and can be connected to directly "
 "from clearnet or via Tor hidden service (%2$s)."
 msgstr ""
+"Eyni məlumatlardan istifadə edərək pulsuz anonim e-poçt ünvanı və XMPP/"
+"Jabber hesabı əldə edirsiniz. Jabber ID-niz user@%1$s ünvanıdır və ona "
+"birbaşa açıq internetdən və ya Tor-un gizli xidmətindən (%2$s) qoşula "
+"bilərsiniz."
 
 #: www/index.php:26
 #, php-format
@@ -310,11 +331,13 @@ msgid ""
 "You will have %1$s disk space available for your mails. If you need more "
 "space, %2$s."
 msgstr ""
+"Məktublarınız üçün %1$s disk sahəniz olacaq. Daha çox yerə ehtiyacınız "
+"varsa, %2$s."
 
 #: www/index.php:28
 #, php-format
 msgid "Your E-Mail address will be user@%s"
-msgstr ""
+msgstr "E-poçt ünvanınız user@%s"
 
 #: www/index.php:29
 #, php-format
@@ -324,14 +347,20 @@ msgid ""
 "similar software for it. Once you have generated your PGP key, you can %2$s "
 "to make use of WKD automatic discovery for mail clients."
 msgstr ""
+"Məxfiliyinizi qorumaq üçün, mümkündürsə, PGP e-poçt şifrələməsindən istifadə "
+"edin. Bu, məxfiliyinizi qorumaq üçün başqalarının məktublarınızı oxumasının "
+"qarşısını alır. Bunun üçün %1$s və ya oxşar proqramdan istifadə edə "
+"bilərsiniz. PGP açarınızı yaratdıqdan sonra, poçt müştərilərində WKD "
+"vasitəsilə avtomatik aşkarlama imkanından yararlanmaq üçün %2$s edə "
+"bilərsiniz."
 
 #: www/index.php:29
 msgid "download GnuPG"
-msgstr ""
+msgstr "GnuPG-ni endirin"
 
 #: www/index.php:29
 msgid "add it to your account"
-msgstr ""
+msgstr "onu hesabınıza əlavə edin"
 
 #: www/index.php:30
 #, php-format
@@ -348,29 +377,41 @@ msgid ""
 "executing JavaScript in your browser. Alternatively, you can simply use your "
 "favourite desktop mail client and configure it with the settings given below."
 msgstr ""
+"Serverdə quraşdırılmış iki veb-poçt müştərisindən birini seçə bilərsiniz. "
+"%1$s JavaScript-siz işləyən çox köhnə poçt müştərisidir və buna görə də "
+"darknet istifadəçiləri arasında ən populyar poçt müştərisidir. Bununla belə, "
+"uzun illərdir ki, onun üzərində işlənmir və poçtun təklif etdiyi bütün "
+"funksiyaları dəstəkləmir. E-poçtunuzda birbaşa göstərilməli olan qəribə "
+"qoşmalar, məsələn, PGP/MIME ilə şifrələnmiş e-poçt mesajları görə "
+"bilərsiniz. Daha müasir müştəri olan %2$s brauzerinizdə PGP şifrələməsini də "
+"dəstəkləyir və digər poçt xidmətlərində alışdığınız xidmətlərə daha çox "
+"bənzəyir. Bununla belə, SnappyMail JavaScript tələb edir, ona görə də "
+"brauzerinizdə JavaScript-i icra etməyə etibar etmirsinizsə, SquirrelMail "
+"sizin üçündür. Alternativ olaraq, sevimli masaüstü poçt müştərinizdən "
+"istifadə edib onu aşağıda verilən parametrlərlə konfiqurasiya edə bilərsiniz."
 
 #: www/index.php:31
 msgid "E-Mail Setup"
-msgstr ""
+msgstr "E-poçtun qurulması"
 
 #: www/index.php:33
 #, php-format
 msgid "SMTP: %s Port 465 (SSL/TLS) or 587 (StartTLS)"
-msgstr ""
+msgstr "SMTP: %s 465 portu (SSL/TLS) və ya 587 portu (StartTLS)"
 
 #: www/index.php:34
 #, php-format
 msgid "IMAP: %s Port 993 (SSL/TLS) or 143 (StartTLS)"
-msgstr ""
+msgstr "IMAP: %s 993-cü port (SSL/TLS) və ya 143-cü port (StartTLS)"
 
 #: www/index.php:35
 #, php-format
 msgid "POP3: %s Port 995 (SSL/TLS) or 110 (StartTLS)"
-msgstr ""
+msgstr "POP3: %s 995 (SSL/TLS) və ya 110 (StartTLS) portu"
 
 #: www/index.php:36
 msgid "Authentication: PLAIN, LOGIN"
-msgstr ""
+msgstr "Autentifikasiya: PLAIN, LOGIN"
 
 #: www/index.php:38
 #, php-format
@@ -378,25 +419,28 @@ msgid ""
 "You can also connect on the same ports via the Tor onion address %s, but you "
 "will have to accept an SSL certificate only valid for the clearnet domain."
 msgstr ""
+"Eyni portlar vasitəsilə Tor onion ünvanına %s da qoşula bilərsiniz, lakin "
+"yalnız adi internet domeni üçün etibarlı olan SSL sertifikatını qəbul etməli "
+"olacaqsınız."
 
 #: www/index.php:39
 msgid "XMPP setup"
-msgstr ""
+msgstr "XMPP quraşdırılması"
 
 #: www/index.php:40
 #, php-format
 msgid "Domain: %s"
-msgstr ""
+msgstr "Domen: %s"
 
 #: www/index.php:41
 #, php-format
 msgid "Connect server: %s (optional for torification)"
-msgstr ""
+msgstr "Serverə qoşulma: %s (Tor üzərindən yönləndirmə üçün istəyə bağlı)"
 
 #: www/index.php:42
 #, php-format
 msgid "File transfer proxy: %s"
-msgstr ""
+msgstr "Fayl ötürmə proksisi: %s"
 
 #: www/index.php:43
 #, php-format
@@ -404,31 +448,33 @@ msgid ""
 "BOSH URL: %s (only enable if you have to, as it is slower than directly "
 "using xmpp)"
 msgstr ""
+"BOSH URL: %s (yalnız zəruridirsə aktiv edin, çünki birbaşa XMPP-dən istifadə "
+"etməkdən daha yavaşdır)"
 
 #: www/manage_account.php:17 www/admin.php:21
 msgid "It looks like your user no longer exists!"
-msgstr ""
+msgstr "Görünür, istifadəçiniz artıq mövcud deyil!"
 
 #: www/manage_account.php:30
 msgid "Wrong 2FA code"
-msgstr ""
+msgstr "Yanlış 2FA kodu"
 
 #: www/manage_account.php:38 www/admin.php:33
 msgid "Successfully logged out"
-msgstr ""
+msgstr "Uğurla çıxış etdiniz"
 
 #: www/manage_account.php:47 www/admin.php:37
 msgid "Invalid username"
-msgstr ""
+msgstr "Yanlış istifadəçi adı"
 
 #: www/manage_account.php:63 www/manage_account.php:81 www/admin.php:43
 #: www/admin.php:55
 msgid "Incorrect username or password"
-msgstr ""
+msgstr "İstifadəçi adı və ya parol yanlışdır"
 
 #: www/manage_account.php:105 www/admin.php:346
 msgid "Successfully updated password"
-msgstr ""
+msgstr "Parol uğurla yeniləndi"
 
 #: www/manage_account.php:108
 msgid ""
@@ -436,10 +482,13 @@ msgid ""
 "can immediately register with this user again. It cannot be reversed. Are "
 "you absolutely sure?"
 msgstr ""
+"Xəbərdarlıq: Bu, hesabınızı və bütün məlumatlarınızı həmişəlik siləcək. Hər "
+"kəs dərhal bu istifadəçi adı ilə yenidən qeydiyyatdan keçə bilər. Bu "
+"əməliyyat geri qaytarıla bilməz. Tam əminsiniz?"
 
 #: www/manage_account.php:110
 msgid "Yes, I want to permanently delete my account"
-msgstr ""
+msgstr "Bəli, hesabımı birdəfəlik silmək istəyirəm"
 
 #: www/manage_account.php:112
 msgid ""
@@ -447,30 +496,34 @@ msgid ""
 "After a year it is available for registrations again. It cannot be reversed. "
 "Are you absolutely sure?"
 msgstr ""
+"Xəbərdarlıq: Bu, hesabınızı bir il müddətinə deaktiv edəcək və bütün "
+"məlumatlarınızı siləcək. Bir ildən sonra hesab yenidən qeydiyyat üçün "
+"əlçatan olacaq. Bu əməliyyatı geri qaytarmaq mümkün deyil. Buna tam "
+"əminsiniz?"
 
 #: www/manage_account.php:114
 msgid "Yes, I want to disable my account"
-msgstr ""
+msgstr "Bəli, hesabımı deaktiv etmək istəyirəm"
 
 #: www/manage_account.php:123
 msgid "Successfully deleted account"
-msgstr ""
+msgstr "Hesab uğurla silindi"
 
 #: www/manage_account.php:132
 msgid "Successfully disabled account"
-msgstr ""
+msgstr "Hesab uğurla deaktiv edildi"
 
 #: www/manage_account.php:136
 msgid "Successfully removed the key"
-msgstr ""
+msgstr "Açar uğurla silindi"
 
 #: www/manage_account.php:145
 msgid "There was an error importing the key"
-msgstr ""
+msgstr "Açarı idxal edərkən xəta baş verdi"
 
 #: www/manage_account.php:158
 msgid "Successfully imported the key"
-msgstr ""
+msgstr "Açar uğurla idxal edildi"
 
 #: www/manage_account.php:162
 #, php-format
@@ -478,19 +531,22 @@ msgid ""
 "Oops, looks like the key is missing this email address as user id. Please "
 "add your address \"%s\" as user ID to your pgp key or create a new key pair."
 msgstr ""
+"Təəssüf ki, açarda bu e-poçt ünvanı istifadəçi ID-si kimi görünmür. "
+"Ünvanınızı \"%s\" PGP açarınıza istifadəçi ID-si kimi əlavə edin və ya yeni "
+"açar cütü yaradın."
 
 #: www/manage_account.php:168
 msgid "Sorry, the code was incorrect"
-msgstr ""
+msgstr "Təəssüf, kod səhv idi"
 
 #: www/manage_account.php:172
 msgid "Successfully enabled 2FA"
-msgstr ""
+msgstr "2FA uğurla aktiv edildi"
 
 #: www/manage_account.php:181 www/manage_account.php:191
 #: www/manage_account.php:195
 msgid "E-Mail and XMPP - Manage account"
-msgstr ""
+msgstr "E-poçt və XMPP - Hesabı idarə et"
 
 #: www/manage_account.php:186 www/manage_account.php:192
 #: www/manage_account.php:195
@@ -499,46 +555,53 @@ msgid ""
 "Add forwarding addresses, change your password or disable/delete your "
 "account."
 msgstr ""
+"Pulsuz və anonim e-poçt ünvanınızı və XMPP/Jabber hesabınızı idarə edin. "
+"Yönləndirmə ünvanları əlavə edin, parolunuzu dəyişdirin və ya hesabınızı "
+"deaktiv edin/silin."
 
 #: www/manage_account.php:214
 msgid ""
 "To login, please enter the following code to confirm ownership of your key:"
 msgstr ""
+"Daxil olmaq üçün açarınızın sizə məxsus olduğunu təsdiqləmək məqsədilə "
+"aşağıdakı kodu daxil edin:"
 
 #: www/manage_account.php:216
 msgid ""
 "To login, please decrypt the following PGP encrypted message and confirm the "
 "code:"
 msgstr ""
+"Daxil olmaq üçün aşağıdakı PGP ilə şifrələnmiş mesajın şifrəsini açın və "
+"kodu təsdiqləyin:"
 
 #: www/manage_account.php:222 www/manage_account.php:371
 msgid "2FA code"
-msgstr ""
+msgstr "2FA kodu"
 
 #: www/manage_account.php:224 www/manage_account.php:373
 msgid "Confirm"
-msgstr ""
+msgstr "Təsdiqlə"
 
 #: www/manage_account.php:239 www/admin.php:387
 #, php-format
 msgid "Logged in as %s"
-msgstr ""
+msgstr "Daxil olmusunuz: %s"
 
 #: www/manage_account.php:245 www/admin.php:388
 msgid "Logout"
-msgstr ""
+msgstr "Çıxış"
 
 #: www/manage_account.php:266 www/admin.php:414
 msgid "Login"
-msgstr ""
+msgstr "Daxil ol"
 
 #: www/manage_account.php:283
 msgid "Settings"
-msgstr ""
+msgstr "Ayarlar"
 
 #: www/manage_account.php:284
 msgid "Delivery"
-msgstr ""
+msgstr "Çatdırılma"
 
 #: www/manage_account.php:285
 msgid ""
@@ -546,18 +609,22 @@ msgid ""
 "line, or comma seperated. When you disable the \"keep a local copy\" "
 "checkbox, your mail will only be sent to your forwarding addresses."
 msgstr ""
+"Poçtunuzun çatdırılma qaydasını dəyişin. Hər sətirdə bir yönləndirmə ünvanı "
+"və ya ünvanları vergüllə ayıraraq əlavə edə bilərsiniz. “Yerli nüsxəni saxla"
+"” xanasının işarəsini götürdükdə, poçtunuz yalnız yönləndirmə ünvanlarınıza "
+"göndəriləcək."
 
 #: www/manage_account.php:288 www/admin.php:946 www/admin.php:987
 msgid "Forward to"
-msgstr ""
+msgstr "Bura yönləndir"
 
 #: www/manage_account.php:293 www/admin.php:950 www/admin.php:992
 msgid "Keep a local copy"
-msgstr ""
+msgstr "Yerli nüsxəni saxla"
 
 #: www/manage_account.php:298
 msgid "Encryption"
-msgstr ""
+msgstr "Şifrələmə"
 
 #: www/manage_account.php:299
 msgid ""
@@ -567,65 +634,78 @@ msgid ""
 "Make sure to ask your correspondent to demand encryption support from their "
 "provider for a safer internet."
 msgstr ""
+"Başqa bir poçt xidməti ilə məktub göndərmək və ya qəbul etməkdə problem "
+"yaşayırsınızsa, burada məcburi şifrələməni söndürməyə cəhd edə bilərsiniz. "
+"Ancaq nəzərə alın ki, bu, şəbəkədəki üçüncü tərəflərin məktublarınızı "
+"oxumasına imkan verə bilər. Daha təhlükəsiz internet üçün yazışdığınız "
+"şəxsdən xidmət təminatçısından şifrələməni dəstəkləməyi tələb etməsini xahiş "
+"edin."
 
 #: www/manage_account.php:301 www/admin.php:957 www/admin.php:1004
 msgid "Enforce encryption for incoming mail"
-msgstr ""
+msgstr "Daxil olan poçt üçün şifrələməni məcburi et"
 
 #: www/manage_account.php:307 www/admin.php:961 www/admin.php:1009
 msgid "Enforce encryption for outgoing mail"
-msgstr ""
+msgstr "Gedən məktublar üçün şifrələməni məcburi et"
 
 #: www/manage_account.php:314
 msgid "Update settings"
-msgstr ""
+msgstr "Parametrləri yenilə"
 
 #: www/manage_account.php:319 www/manage_account.php:334 www/admin.php:1018
 #: www/admin.php:1034
 msgid "Change password"
-msgstr ""
+msgstr "Şifrəni dəyiş"
 
 #: www/manage_account.php:345
 msgid "Yay, PGP based 2FA is enabled!"
-msgstr ""
+msgstr "Əla, PGP əsaslı 2FA aktiv edildi!"
 
 #: www/manage_account.php:355
 msgid ""
 "Sorry, this key can't be used to encrypt a message to you. Your key may have "
 "expired or has been revoked."
 msgstr ""
+"Üzr istəyirik, bu açar sizə mesajı şifrələmək üçün istifadə edilə bilməz. "
+"Açarınızın müddəti bitmiş və ya ləğv edilmiş ola bilər."
 
 #: www/manage_account.php:363
 msgid ""
 "To enable 2FA, please enter the following code to confirm ownership of your "
 "key:"
 msgstr ""
+"2FA-nı aktivləşdirmək üçün açarınızın sizə məxsus olduğunu təsdiqləmək "
+"məqsədilə aşağıdakı kodu daxil edin:"
 
 #: www/manage_account.php:364
 msgid "Enable 2FA"
-msgstr ""
+msgstr "2FA-nı aktivləşdir"
 
 #: www/manage_account.php:365
 msgid ""
 "To enable 2FA using your PGP key, please decrypt the following PGP encrypted "
 "message and confirm the code:"
 msgstr ""
+"PGP açarınızdan istifadə edərək iki faktorlu autentifikasiyanı "
+"aktivləşdirmək üçün, zəhmət olmasa, aşağıdakı PGP ilə şifrələnmiş mesajı "
+"deşifrə edin və kodu təsdiqləyin:"
 
 #: www/manage_account.php:384
 msgid "Add PGP key for 2FA and end-to-end encryption"
-msgstr ""
+msgstr "2FA və uçdan-uca şifrələmə üçün PGP açarı əlavə edin"
 
 #: www/manage_account.php:389
 msgid "PGP key"
-msgstr ""
+msgstr "PGP açarı"
 
 #: www/manage_account.php:394
 msgid "Update PGP key"
-msgstr ""
+msgstr "PGP açarını yenilə"
 
 #: www/manage_account.php:400
 msgid "Disable/Delete account"
-msgstr ""
+msgstr "Hesabı deaktiv et/sil"
 
 #: www/manage_account.php:401
 msgid ""
@@ -635,14 +715,19 @@ msgid ""
 "completely wipe all records of it and it will be available for new "
 "registrations again."
 msgstr ""
+"Xəbərdarlıq: bu əməliyyat qətidir və geri qaytarıla bilməz. Hesabı deaktiv "
+"etmək serverdəki e-poçt məlumatlarınızı siləcək, lakin hesabı bir il ərzində "
+"verilənlər bazasında bloklanmış saxlayacaq ki, başqası ondan istifadə edə "
+"bilməsin. Hesabınızı silmək onunla bağlı bütün qeydləri tamamilə siləcək və "
+"hesab yenidən qeydiyyat üçün əlçatan olacaq."
 
 #: www/manage_account.php:405
 msgid "Disable account"
-msgstr ""
+msgstr "Hesabı deaktiv et"
 
 #: www/manage_account.php:410
 msgid "Delete account"
-msgstr ""
+msgstr "Hesabı sil"
 
 #: www/admin.php:72
 #, php-format
@@ -650,10 +735,12 @@ msgid ""
 "Warning: This will permanently delete the admin account \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Xəbərdarlıq: Bu, \"%s\" administrator hesabını həmişəlik siləcək. Bu "
+"əməliyyatı geri qaytarmaq mümkün deyil. Tam əminsiniz?"
 
 #: www/admin.php:75
 msgid "Yes, I want to permanently delete this admin account"
-msgstr ""
+msgstr "Bəli, bu administrator hesabını həmişəlik silmək istəyirəm"
 
 #: www/admin.php:77
 #, php-format
@@ -661,10 +748,12 @@ msgid ""
 "Warning: This will permanently delete the domain \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Xəbərdarlıq: Bu, \"%s\" domenini həmişəlik siləcək. Bu əməliyyat geri "
+"qaytarıla bilməz. Tam əminsiniz?"
 
 #: www/admin.php:80
 msgid "Yes, I want to permanently delete this domain"
-msgstr ""
+msgstr "Bəli, bu domeni həmişəlik silmək istəyirəm"
 
 #: www/admin.php:82
 #, php-format
@@ -672,10 +761,12 @@ msgid ""
 "Warning: This will permanently delete the alias domain \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Xəbərdarlıq: Bu, \"%s\" alias domenini həmişəlik siləcək. Bu əməliyyatı geri "
+"qaytarmaq mümkün deyil. Buna tam əminsiniz?"
 
 #: www/admin.php:85
 msgid "Yes, I want to permanently delete this alias domain"
-msgstr ""
+msgstr "Bəli, bu alias domenini həmişəlik silmək istəyirəm"
 
 #: www/admin.php:87
 #, php-format
@@ -683,10 +774,12 @@ msgid ""
 "Warning: This will permanently delete the alias \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Xəbərdarlıq: \"ləqəb \"%s\" həmişəlik silinəcək. Bu əməliyyatı geri "
+"qaytarmaq mümkün deyil. Tam əminsiniz?"
 
 #: www/admin.php:90
 msgid "Yes, I want to permanently delete this alias"
-msgstr ""
+msgstr "Bəli, bu aliası həmişəlik silmək istəyirəm"
 
 #: www/admin.php:92
 #, php-format
@@ -694,169 +787,177 @@ msgid ""
 "Warning: This will permanently delete the mailbox \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Xəbərdarlıq: \"poçt qutusu \"%s\" həmişəlik silinəcək. Bu əməliyyatı geri "
+"qaytarmaq mümkün deyil. Tam əminsiniz?"
 
 #: www/admin.php:95
 msgid "Yes, I want to permanently delete this mailbox"
-msgstr ""
+msgstr "Bəli, bu poçt qutusunu həmişəlik silmək istəyirəm"
 
 #: www/admin.php:98
 msgid "You can't delete your own admin account!"
-msgstr ""
+msgstr "Öz administrator hesabınızı silə bilməzsiniz!"
 
 #: www/admin.php:102
 msgid "Successfully deleted admin account."
-msgstr ""
+msgstr "Administrator hesabı uğurla silindi."
 
 #: www/admin.php:107
 msgid "Successfully deleted domain."
-msgstr ""
+msgstr "Domen uğurla silindi."
 
 #: www/admin.php:111
 msgid "Successfully deleted alias domain."
-msgstr ""
+msgstr "Alias domeni uğurla silindi."
 
 #: www/admin.php:116
 msgid "Successfully deleted alias."
-msgstr ""
+msgstr "Alias uğurla silindi."
 
 #: www/admin.php:122
 msgid "Successfully deleted mailbox."
-msgstr ""
+msgstr "Poçt qutusu uğurla silindi."
 
 #: www/admin.php:128
 #, php-format
 msgid "Oops, it looks like the admin account \"%s\" doesn't exist."
-msgstr ""
+msgstr "Təəssüf, deyəsən, %s adlı admin hesabı mövcud deyil."
 
 #: www/admin.php:132
 msgid "Passwords don't match!"
-msgstr ""
+msgstr "Şifrələr uyğun gəlmir!"
 
 #: www/admin.php:137
 msgid "Successfully updated password."
-msgstr ""
+msgstr "Parol uğurla yeniləndi."
 
 #: www/admin.php:166
 msgid "Successfully edited admin account."
-msgstr ""
+msgstr "Admin hesabı uğurla redaktə edildi."
 
 #: www/admin.php:172
 #, php-format
 msgid "Oops, it looks like the admin account \"%s\" already exists."
-msgstr ""
+msgstr "Ups, görünür, admin hesabı \"%s\" artıq mövcuddur."
 
 #: www/admin.php:182
 msgid "Successfully created admin account."
-msgstr ""
+msgstr "Admin hesabı uğurla yaradıldı."
 
 #: www/admin.php:189
 #, php-format
 msgid "Oops, it looks like the domain \"%s\" doesn't exists."
-msgstr ""
+msgstr "Təəssüf ki, \"%s\" domeni mövcud deyil."
 
 #: www/admin.php:194
 msgid "Successfully updated domain."
-msgstr ""
+msgstr "Domen uğurla yeniləndi."
 
 #: www/admin.php:200
 #, php-format
 msgid "Oops, it looks like the alias domain \"%s\" doesn't exists."
-msgstr ""
+msgstr "Ups, görünür, alias domeni \"%s\" mövcud deyil."
 
 #: www/admin.php:205
 msgid "Successfully updated alias domain."
-msgstr ""
+msgstr "Alias domeni uğurla yeniləndi."
 
 #: www/admin.php:211
 #, php-format
 msgid "Oops, it looks like the domain \"%s\" already exists."
-msgstr ""
+msgstr "Təəssüf ki, \"%s\" domeni artıq mövcuddur."
 
 #: www/admin.php:222
 msgid "Successfully created domain."
-msgstr ""
+msgstr "Domen uğurla yaradıldı."
 
 #: www/admin.php:228
 #, php-format
 msgid "Oops, it looks like the alias domain \"%s\" already exists."
-msgstr ""
+msgstr "Ups, görünür, \" %s\" ləqəb domeni artıq mövcuddur."
 
 #: www/admin.php:239
 msgid "Successfully created alias domain."
-msgstr ""
+msgstr "Alias domeni uğurla yaradıldı."
 
 #: www/admin.php:252
 #, php-format
 msgid "Oops, it looks like the alias \"%s\" already exists."
-msgstr ""
+msgstr "Ups, görünür, \"%s\" ləqəbi artıq mövcuddur."
 
 #: www/admin.php:261
 msgid "Successfully added alias."
-msgstr ""
+msgstr "Alias uğurla əlavə edildi."
 
 #: www/admin.php:276
 msgid "Successfully updated alias."
-msgstr ""
+msgstr "Alias uğurla yeniləndi."
 
 #: www/admin.php:297
 msgid "Successfully updated mailbox."
-msgstr ""
+msgstr "Poçt qutusu uğurla yeniləndi."
 
 #: www/admin.php:357
 msgid "Successfully disabled two-factor authentication"
-msgstr ""
+msgstr "İki mərhələli autentifikasiya uğurla deaktiv edildi"
 
 #: www/admin.php:367 www/admin.php:376 www/admin.php:380 www/admin.php:383
 msgid "E-Mail and XMPP - Admin management"
-msgstr ""
+msgstr "E-poçt və XMPP - Admin idarəetməsi"
 
 #: www/admin.php:371 www/admin.php:377 www/admin.php:380
 msgid "Lets domain owners manage their email domain and user accounts."
 msgstr ""
+"Domen sahiblərinə e-poçt domenlərini və istifadəçi hesablarını idarə etməyə "
+"imkan verir."
 
 #: www/admin.php:390
 msgid "Manage admins"
-msgstr ""
+msgstr "Administratorləri idarə et"
 
 #: www/admin.php:391
 msgid "Manage alias domains"
-msgstr ""
+msgstr "Alias domenlərini idarə et"
 
 #: www/admin.php:393
 msgid "Manage your admin account"
-msgstr ""
+msgstr "Admin hesabınızı idarə edin"
 
 #: www/admin.php:395
 msgid "Manage domains"
-msgstr ""
+msgstr "Domenləri idarə et"
 
 #: www/admin.php:396
 msgid "Manage aliases"
-msgstr ""
+msgstr "Aliasları idarə edin"
 
 #: www/admin.php:397
 msgid "Manage mailboxes"
-msgstr ""
+msgstr "Poçt qutularını idarə et"
 
 #: www/admin.php:420
 msgid ""
 "Welcome to the admin management interface. You can configure your domain(s) "
 "and accounts here. Please select an option from the menu."
 msgstr ""
+"İnzibati idarəetmə interfeysinə xoş gəlmisiniz. Burada domen(lər)inizi və "
+"hesablarınızı konfiqurasiya edə bilərsiniz. Menyudan seçim edin."
 
 #: www/admin.php:452
 msgid ""
 "Oops, it looks like the page you tried to access does not exist or you do "
 "not have permission to access it."
 msgstr ""
+"Ups, görünür, daxil olmağa çalışdığınız səhifə mövcud deyil və ya ona daxil "
+"olmaq üçün icazəniz yoxdur."
 
 #: www/admin.php:465 www/admin.php:481
 msgid "Create new admin"
-msgstr ""
+msgstr "Yeni admin yaradın"
 
 #: www/admin.php:470
 msgid "Admin"
-msgstr ""
+msgstr "İnzibatçı"
 
 #: www/admin.php:471 www/admin.php:477 www/admin.php:517 www/admin.php:530
 #: www/admin.php:596 www/admin.php:620 www/admin.php:628 www/admin.php:652
@@ -865,220 +966,224 @@ msgstr ""
 #: www/admin.php:870 www/admin.php:906 www/admin.php:914 www/admin.php:954
 #: www/admin.php:999
 msgid "Active"
-msgstr ""
+msgstr "Aktiv"
 
 #: www/admin.php:472 www/admin.php:621 www/admin.php:711 www/admin.php:805
 #: www/admin.php:907
 msgid "Last modified"
-msgstr ""
+msgstr "Son dəyişiklik"
 
 #: www/admin.php:473
 msgid "Edit account"
-msgstr ""
+msgstr "Hesabı redaktə et"
 
 #: www/admin.php:477 www/admin.php:626 www/admin.php:716 www/admin.php:810
 msgid "Disabled"
-msgstr ""
+msgstr "Deaktiv"
 
 #: www/admin.php:478 www/admin.php:632 www/admin.php:717 www/admin.php:814
 #: www/admin.php:920
 msgid "Edit"
-msgstr ""
+msgstr "Redaktə et"
 
 #: www/admin.php:493
 #, php-format
 msgid "Edit admin account %s"
-msgstr ""
+msgstr "Administrator hesabını redaktə et %s"
 
 #: www/admin.php:511 www/admin.php:524 www/admin.php:592
 msgid "Superadmin"
-msgstr ""
+msgstr "Superadmin"
 
 #: www/admin.php:513 www/admin.php:525 www/admin.php:593
 msgid "Superadmins can manage other admins"
-msgstr ""
+msgstr "Superadminlər digər adminləri idarə edə bilər"
 
 #: www/admin.php:534
 msgid "Managed domains"
-msgstr ""
+msgstr "İdarə olunan domenlər"
 
 #: www/admin.php:554 www/admin.php:681 www/admin.php:776 www/admin.php:879
 msgid "Save changes"
-msgstr ""
+msgstr "Dəyişiklikləri yadda saxla"
 
 #: www/admin.php:560
 msgid "Delete admin"
-msgstr ""
+msgstr "Admini sil"
 
 #: www/admin.php:567 www/admin.php:692
 msgid "Oops, this admin doesn't seem to exist."
-msgstr ""
+msgstr "Ups, deyəsən bu admin mövcud deyil."
 
 #: www/admin.php:574
 msgid "Create new admin account"
-msgstr ""
+msgstr "Yeni admin hesabı yaradın"
 
 #: www/admin.php:600
 msgid "Add admin"
-msgstr ""
+msgstr "Admin əlavə et"
 
 #: www/admin.php:613 www/admin.php:636 www/admin.php:644
 msgid "Create new domain"
-msgstr ""
+msgstr "Yeni domen yaradın"
 
 #: www/admin.php:619 www/admin.php:648
 msgid "Domain"
-msgstr ""
+msgstr "Domen"
 
 #: www/admin.php:622
 msgid "Edit domain"
-msgstr ""
+msgstr "Domeni redaktə et"
 
 #: www/admin.php:630 www/admin.php:918
 msgid "Deleting"
-msgstr ""
+msgstr "Silinir"
 
 #: www/admin.php:656
 msgid "Add domain"
-msgstr ""
+msgstr "Domen əlavə et"
 
 #: www/admin.php:670
 #, php-format
 msgid "Edit domain %s"
-msgstr ""
+msgstr "Domeni redaktə et: %s"
 
 #: www/admin.php:686
 msgid "Delete domain"
-msgstr ""
+msgstr "Domeni sil"
 
 #: www/admin.php:702 www/admin.php:721 www/admin.php:729
 msgid "Create new alias domain"
-msgstr ""
+msgstr "Yeni alias domeni yarat"
 
 #: www/admin.php:708 www/admin.php:733
 msgid "Alias Domain"
-msgstr ""
+msgstr "Alias domeni"
 
 #: www/admin.php:709 www/admin.php:737 www/admin.php:765
 msgid "Target Domain"
-msgstr ""
+msgstr "Hədəf domen"
 
 #: www/admin.php:712
 msgid "Edit alias domain"
-msgstr ""
+msgstr "Alias domenini redaktə et"
 
 #: www/admin.php:745
 msgid "Add alias domain"
-msgstr ""
+msgstr "Alias domeni əlavə edin"
 
 #: www/admin.php:759
 #, php-format
 msgid "Edit alias domain %s"
-msgstr ""
+msgstr "Ləqəb domenini redaktə et %s"
 
 #: www/admin.php:781
 msgid "Delete alias domain"
-msgstr ""
+msgstr "Ləqəb domenini sil"
 
 #: www/admin.php:787
 msgid "Oops, this alias domain doesn't seem to exist."
-msgstr ""
+msgstr "Ups, bu ləqəb domeni, görünür, mövcud deyil."
 
 #: www/admin.php:797 www/admin.php:817 www/admin.php:824
 msgid "Create new alias"
-msgstr ""
+msgstr "Yeni alias yaradın"
 
 #: www/admin.php:802 www/admin.php:828
 msgid "Alias"
-msgstr ""
+msgstr "Ləqəb"
 
 #: www/admin.php:803 www/admin.php:832 www/admin.php:863
 msgid "Target"
-msgstr ""
+msgstr "Hədəf"
 
 #: www/admin.php:806
 msgid "Edit alias"
-msgstr ""
+msgstr "Aliası redaktə et"
 
 #: www/admin.php:839 www/admin.php:875
 msgid "Enforce encryption"
-msgstr ""
+msgstr "Şifrələməni məcburi et"
 
 #: www/admin.php:844
 msgid "Add alias"
-msgstr ""
+msgstr "Alias əlavə et"
 
 #: www/admin.php:858
 #, php-format
 msgid "Edit alias %s"
-msgstr ""
+msgstr "Aliası redaktə et: %s"
 
 #: www/admin.php:884
 msgid "Delete alias"
-msgstr ""
+msgstr "Aliasları sil"
 
 #: www/admin.php:890
 msgid "Oops, this alias doesn't seem to exist."
-msgstr ""
+msgstr "Ups, bu alias, deyəsən, mövcud deyil."
 
 #: www/admin.php:900 www/admin.php:923 www/admin.php:930
 msgid "Create new mailbox"
-msgstr ""
+msgstr "Yeni poçt qutusu yarat"
 
 #: www/admin.php:908
 msgid "Edit mailbox"
-msgstr ""
+msgstr "Poçt qutusunu redaktə et"
 
 #: www/admin.php:916
 msgid "Disabling"
-msgstr ""
+msgstr "Deaktivləşdirmə"
 
 #: www/admin.php:966
 msgid "Add mailbox"
-msgstr ""
+msgstr "Poçt qutusu əlavə et"
 
 #: www/admin.php:982
 #, php-format
 msgid "Edit mailbox %s"
-msgstr ""
+msgstr "Poçt qutusunu redaktə et %s"
 
 #: www/admin.php:1014
 msgid "Save mailbox"
-msgstr ""
+msgstr "Poçt qutusunu yadda saxla"
 
 #: www/admin.php:1038
 msgid "Delete mailbox / Disable two-factor authentication"
-msgstr ""
+msgstr "Poçt qutusunu sil / İki faktorlu autentifikasiyanı deaktiv et"
 
 #: www/admin.php:1044
 msgid "Disable two-factor authentication"
-msgstr ""
+msgstr "İki faktorlu autentifikasiyanı deaktiv et"
 
 #: www/admin.php:1049
 msgid "Delete mailbox"
-msgstr ""
+msgstr "Poçt qutusunu sil"
 
 #: www/admin.php:1055
 msgid "Oops, this mailbox doesn't seem to exist."
-msgstr ""
+msgstr "Təəssüf ki, bu poçt qutusu mövcud deyil."
 
 #: www/manage_account.php:149 www/admin.php:351
 msgid "Please enter a valid email address on each line."
-msgstr ""
+msgstr "Hər sətirdə etibarlı e-poçt ünvanı daxil edin."
 
 #: www/manage_account.php:151 www/admin.php:353
 msgid "An email address cannot be both blocked and whitelisted."
 msgstr ""
+"E-poçt ünvanı eyni zamanda həm bloklana, həm də icazə siyahısına əlavə edilə "
+"bilməz."
 
 #: www/manage_account.php:155
 msgid ""
 "Successfully updated sender rules. Changes can take up to 10 minutes to take "
 "effect."
 msgstr ""
+"Göndərən qaydaları uğurla yeniləndi. Dəyişikliklərin qüvvəyə minməsi 10 "
+"dəqiqəyə qədər çəkə bilər."
 
 #: www/manage_account.php:481 www/admin.php:1236
 msgid "Sender rules"
-msgstr ""
+msgstr "Göndərən qaydaları"
 
 #: www/manage_account.php:482 www/admin.php:1237
 msgid ""
@@ -1086,19 +1191,23 @@ msgid ""
 "matching incoming mail. Whitelisting a sender makes Rspamd bypass all "
 "checks, including virus scanning, for matching mail."
 msgstr ""
+"Hər sətirə bir dəqiq göndərənin e-poçt ünvanını daxil edin. Göndərəni "
+"bloklamaq uyğun gələn daxil olan məktubları rədd edir. Göndərəni ağ siyahıya "
+"əlavə etdikdə, Rspamd uyğun gələn məktublar üçün bütün yoxlamaları, o "
+"cümlədən virus skanını, atlayır."
 
 #: www/manage_account.php:485 www/admin.php:1239
 msgid "Blocked senders"
-msgstr ""
+msgstr "Bloklanmış göndərənlər"
 
 #: www/manage_account.php:489 www/admin.php:1243
 msgid "Whitelisted senders"
-msgstr ""
+msgstr "Ağ siyahıdakı göndərənlər"
 
 #: www/manage_account.php:492
 msgid "Update sender rules"
-msgstr ""
+msgstr "Göndərən qaydalarını yeniləyin"
 
 #: www/manage_account.php www/admin.php
 msgid "Google Feedback Loop ID"
-msgstr ""
+msgstr "Google Əks Əlaqə Dövrəsi ID-si"

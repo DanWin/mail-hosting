@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-08 15:47+0200\n"
-"PO-Revision-Date: 2025-10-28 23:01+0000\n"
-"Last-Translator: Turkish Language Team <turkishmark@yandex.com>\n"
+"PO-Revision-Date: 2026-11-30 21:06+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Turkish <https://weblate.danwin1210.de/projects/DanWin/mail-"
 "hosting/tr/>\n"
 "Language: tr_TR\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13.3\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: tools/delete_leftover_files.php:14
 #, php-format
@@ -1171,24 +1171,25 @@ msgid "Oops, this mailbox doesn't seem to exist."
 msgstr "Hata! Bu posta kutusu mevcut değil gibi görünüyor."
 
 #: www/manage_account.php:149 www/admin.php:351
-#, fuzzy
-#| msgid "Invalid email address."
 msgid "Please enter a valid email address on each line."
-msgstr "Geçersiz e-posta adresi."
+msgstr "Lütfen her satıra geçerli bir e-posta adresi girin."
 
 #: www/manage_account.php:151 www/admin.php:353
 msgid "An email address cannot be both blocked and whitelisted."
 msgstr ""
+"Bir e-posta adresi hem engellenmiş hem de izin verilenler listesinde olamaz."
 
 #: www/manage_account.php:155
 msgid ""
 "Successfully updated sender rules. Changes can take up to 10 minutes to take "
 "effect."
 msgstr ""
+"Gönderen kuralları başarıyla güncellendi. Değişikliklerin yürürlüğe girmesi "
+"10 dakikayı bulabilir."
 
 #: www/manage_account.php:481 www/admin.php:1236
 msgid "Sender rules"
-msgstr ""
+msgstr "Gönderen kuralları"
 
 #: www/manage_account.php:482 www/admin.php:1237
 msgid ""
@@ -1196,24 +1197,26 @@ msgid ""
 "matching incoming mail. Whitelisting a sender makes Rspamd bypass all "
 "checks, including virus scanning, for matching mail."
 msgstr ""
+"Her satıra tam bir gönderen e-posta adresi girin. Bir göndereni engellemek, "
+"eşleşen gelen e-postaların reddedilmesini sağlar. Bir gönderene izin vermek, "
+"Rspamd'in eşleşen e-postalar için virüs taraması da dahil tüm denetimleri "
+"atlamasını sağlar."
 
 #: www/manage_account.php:485 www/admin.php:1239
 msgid "Blocked senders"
-msgstr ""
+msgstr "Engellenen gönderenler"
 
 #: www/manage_account.php:489 www/admin.php:1243
 msgid "Whitelisted senders"
-msgstr ""
+msgstr "İzin verilen gönderenler"
 
 #: www/manage_account.php:492
-#, fuzzy
-#| msgid "Update settings"
 msgid "Update sender rules"
-msgstr "Ayarları güncelle"
+msgstr "Gönderen kurallarını güncelle"
 
 #: www/manage_account.php www/admin.php
 msgid "Google Feedback Loop ID"
-msgstr ""
+msgstr "Google Geri Bildirim Döngüsü Kimliği"
 
 #~ msgid "Webmail-Login"
 #~ msgstr "Webmail-Giriş"

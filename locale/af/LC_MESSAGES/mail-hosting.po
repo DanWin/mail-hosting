@@ -8,14 +8,16 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-08 15:47+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-11-30 21:05+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: Afrikaans <https://weblate.danwin1210.de/projects/DanWin/mail-"
+"hosting/af/>\n"
 "Language: af\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: tools/delete_leftover_files.php:14
 #, php-format
@@ -23,17 +25,20 @@ msgid ""
 "%s does not seem to have any accounts, but has a directory. Consider "
 "deleting it."
 msgstr ""
+"%s blyk geen rekeninge te hê nie, maar het ’n gids. Oorweeg om dit te "
+"verwyder."
 
 #: tools/delete_leftover_files.php:20 tools/delete_leftover_files.php:39
 #: tools/delete_leftover_files.php:57
 #, php-format
 msgid "Deleted: %s"
-msgstr ""
+msgstr "Verwyder: %s"
 
 #: tools/delete_leftover_files.php:22 tools/delete_leftover_files.php:41
 #, php-format
 msgid "File found in mail directory location: \"%s\". Consider deleting it."
 msgstr ""
+"Lêer gevind in die posgidsligging: \"%s\". Oorweeg dit om dit te verwyder."
 
 #: tools/delete_leftover_files.php:33
 #, php-format
@@ -41,14 +46,16 @@ msgid ""
 "%s does not seem to have any accounts, but has a snappymail directory. "
 "Consider deleting it."
 msgstr ""
+"%s blyk geen rekeninge te hê nie, maar het ’n snappymail-gids. Oorweeg om "
+"dit te verwyder."
 
 #: common_config.php:94 setup.php:20 setup.php:23 cron.php:11
 msgid "No Connection to MySQL database!"
-msgstr ""
+msgstr "Geen verbinding met MySQL-databasis!"
 
 #: common_config.php:143
 msgid "Copy:"
-msgstr ""
+msgstr "Kopieer:"
 
 #: common_config.php:301
 #, php-format
@@ -56,104 +63,113 @@ msgid ""
 "Oops, the email \"%s\" doesn' look like a valid email address and thus "
 "wasn't added to the forwarding list."
 msgstr ""
+"Oeps, die e-pos \"%s\" lyk nie na ’n geldige e-posadres nie en is dus nie by "
+"die aanstuurlys gevoeg nie."
 
 #: common_config.php:327
 msgid "You are not allowed to manage this domain."
-msgstr ""
+msgstr "Jy mag nie hierdie domein bestuur nie."
 
 #: common_config.php:338
 msgid "Invalid email address."
-msgstr ""
+msgstr "Ongeldige e-posadres."
 
 #: setup.php:8
 #, php-format
 msgid "The %s extension of PHP is required. Please install it first."
-msgstr ""
+msgstr "Die %s-uitbreiding van PHP word vereis. Installeer dit asseblief eers."
 
 #: setup.php:35
 msgid "Database has successfully been updated."
-msgstr ""
+msgstr "Databasis is suksesvol opgedateer."
 
 #: setup.php:37
 msgid "Database is already up-to-date."
-msgstr ""
+msgstr "Databasis is reeds op datum."
 
 #: setup.php:40
 msgid "Error updating database:"
-msgstr ""
+msgstr "Fout met die opdatering van die databasis:"
 
 #: setup.php:57
 msgid "Database has successfully been set up."
-msgstr ""
+msgstr "Die databasis is suksesvol opgestel."
 
 #: setup.php:59
 msgid "Error setting up database:"
-msgstr ""
+msgstr "Fout met die opstelling van die databasis:"
 
 #: setup.php:70
 msgid "Error adding primary domain:"
-msgstr ""
+msgstr "Fout met die byvoeging van die primêre domein:"
 
 #: www/terms.php:6 www/terms.php:15 www/terms.php:19
 msgid "E-Mail and XMPP - Terms of Service"
-msgstr ""
+msgstr "E-pos en XMPP – Diensvoorwaardes"
 
 #: www/terms.php:10 www/terms.php:16 www/terms.php:19
 msgid "Terms of Service for E-Mail and XMPP accounts"
-msgstr ""
+msgstr "Diensvoorwaardes vir e-pos- en XMPP-rekeninge"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22
 #: www/manage_account.php:237
 msgid "Info"
-msgstr ""
+msgstr "Inligting"
 
 #: www/terms.php:22 www/register.php:99 www/register.php:130 www/index.php:22
 #: www/manage_account.php:241
 msgid "Register"
-msgstr ""
+msgstr "Registreer"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22
 #: www/manage_account.php:247
 msgid "Manage account"
-msgstr ""
+msgstr "Bestuur rekening"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22 www/index.php:30
 #: www/manage_account.php:248
 msgid "SquirrelMail"
-msgstr ""
+msgstr "SquirrelMail"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22 www/index.php:30
 #: www/manage_account.php:248
 msgid "SnappyMail"
-msgstr ""
+msgstr "SnappyMail"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22
 #: www/manage_account.php:248
 msgid "Web-XMPP"
-msgstr ""
+msgstr "Web-XMPP"
 
 #: www/terms.php:24
 msgid "I provide this service as is. I do not offer any uptime guarantee."
 msgstr ""
+"Ek verskaf hierdie diens soos dit is. Ek bied geen waarborg van "
+"beskikbaarheid nie."
 
 #: www/terms.php:25
 msgid ""
 "Inactive accounts get automatically deleted after one year of inactivity."
 msgstr ""
+"Onaktiewe rekeninge word outomaties uitgevee ná een jaar van onaktiwiteit."
 
 #: www/terms.php:26
 msgid "Spamming is not allowed, and you will be blocked if you do."
 msgstr ""
+"Strooipos word nie toegelaat nie, en jy sal geblokkeer word as jy dit doen."
 
 #: www/terms.php:27
 msgid ""
 "Using your account for illegal purposes is not allowed, and you will be "
 "blocked if you do."
 msgstr ""
+"Die gebruik van jou rekening vir onwettige doeleindes word nie toegelaat "
+"nie, en jy sal geblokkeer word as jy dit doen."
 
 #: www/terms.php:28
 msgid "Mass mailing is not allowed, and you will be blocked if you do."
 msgstr ""
+"Massapos is nie toegelaat nie, en jy sal geblokkeer word as jy dit doen."
 
 #: www/terms.php:29
 msgid ""
@@ -161,6 +177,9 @@ msgid ""
 "Dealing with law enforcement requests related to such incidents consumes a "
 "significant amount of time."
 msgstr ""
+"Moet asseblief nie dreigemente van geweld of enige skadelike inhoud stuur "
+"nie. Die hantering van versoeke van wetstoepassingsowerhede rakende sulke "
+"voorvalle neem ’n aansienlike hoeveelheid tyd in beslag."
 
 #: www/terms.php:30
 msgid ""
@@ -168,10 +187,13 @@ msgid ""
 "ownership of the account. You could do so by signing an email with the same "
 "PGP key that you use in your account."
 msgstr ""
+"As jy jou wagwoord verloor, sal ek dit nie terugstel tensy jy kan bewys dat "
+"jy die rekening besit nie. Jy kan dit doen deur ’n e-pos te onderteken met "
+"dieselfde PGP-sleutel wat jy in jou rekening gebruik."
 
 #: www/terms.php:31
 msgid "You are responsible for the security of your account and password."
-msgstr ""
+msgstr "Jy is verantwoordelik vir die sekuriteit van jou rekening en wagwoord."
 
 #: www/terms.php:33
 #, php-format
@@ -179,10 +201,12 @@ msgid ""
 "Your email account has %1$s of disk space by default. If you need more, you "
 "can %2$s, and I will increase it for free."
 msgstr ""
+"Jou e-posrekening het by verstek %1$s skyfspasie. As jy meer nodig het, kan "
+"jy %2$s, en ek sal dit gratis verhoog."
 
 #: www/terms.php:33 www/index.php:26
 msgid "contact me"
-msgstr ""
+msgstr "Kontak my"
 
 #: www/terms.php:35
 msgid ""
@@ -190,111 +214,119 @@ msgid ""
 "your messages and files for up to 1 week. Up to 100MB of file storage is "
 "available per user."
 msgstr ""
+"Die XMPP-diens bied boodskapargivering en HTTP-oplaai, wat jou boodskappe en "
+"lêers vir tot 1 week kan bewaar. Tot 100 MB se lêerberging is per gebruiker "
+"beskikbaar."
 
 #: www/terms.php:36
 msgid ""
 "I reserve the right to block or delete your account without prior notice."
 msgstr ""
+"Ek behou die reg voor om jou rekening sonder vooraf kennisgewing te blokkeer "
+"of te skrap."
 
 #: www/terms.php:37
 msgid "I reserve the right to change these terms without prior notice."
 msgstr ""
+"Ek behou die reg voor om hierdie bepalings sonder vooraf kennisgewing te "
+"verander."
 
 #: www/terms.php:38
 msgid "Continued violations may necessitate the closure of registration."
-msgstr ""
+msgstr "Voortgesette oortredings kan dit nodig maak om registrasie te sluit."
 
 #: www/register.php:18 www/register.php:103
 #, php-format
 msgid "Registration is disabled due to too many violations of the %s"
-msgstr ""
+msgstr "Registrasie is gedeaktiveer weens te veel oortredings van die %s"
 
 #: www/register.php:18 www/register.php:103 www/register.php:124
 msgid "Terms of Service"
-msgstr ""
+msgstr "Diensvoorwaardes"
 
 #: www/register.php:22
 msgid "Invalid CSRF token"
-msgstr ""
+msgstr "Ongeldige CSRF-token"
 
 #: www/register.php:26 www/manage_account.php:43
 msgid "Invalid captcha"
-msgstr ""
+msgstr "Ongeldige captcha"
 
 #: www/register.php:31
 msgid "Invalid username. It may not contain a +, ', \" or /."
-msgstr ""
+msgstr "Ongeldige gebruikersnaam. Dit mag nie ’n +, ', \" of / bevat nie."
 
 #: www/register.php:37 www/manage_account.php:100 www/admin.php:175
 #: www/admin.php:341
 msgid "Passwords empty or don't match"
-msgstr ""
+msgstr "Wagwoorde is leeg of stem nie ooreen nie"
 
 #: www/register.php:48
 msgid "The domain you specified is not allowed"
-msgstr ""
+msgstr "Die domein wat jy gespesifiseer het, word nie toegelaat nie"
 
 #: www/register.php:53
 msgid "The email address you specified is not valid"
-msgstr ""
+msgstr "Die e-posadres wat jy verskaf het, is nie geldig nie"
 
 #: www/register.php:56
 msgid "The username you specified is reserved"
-msgstr ""
+msgstr "Die gebruikersnaam wat jy gespesifiseer het, is gereserveer"
 
 #: www/register.php:66 www/admin.php:310
 msgid "Sorry, this user already exists"
-msgstr ""
+msgstr "Jammer, hierdie gebruiker bestaan reeds"
 
 #: www/register.php:74 www/admin.php:331
 msgid "Successfully created new mailbox!"
-msgstr ""
+msgstr "Nuwe posbus suksesvol geskep!"
 
 #: www/register.php:82 www/register.php:91 www/register.php:95
 msgid "E-Mail and XMPP - Register"
-msgstr ""
+msgstr "E-pos en XMPP - Registreer"
 
 #: www/register.php:86 www/register.php:92 www/register.php:95
 msgid ""
 "Register for a free and anonymous E-Mail address and an XMPP/Jabber account"
 msgstr ""
+"Registreer vir 'n gratis en anonieme e-posadres en 'n XMPP/Jabber-rekening"
 
 #: www/register.php:108 www/manage_account.php:255 www/admin.php:405
 #: www/admin.php:578 www/admin.php:905 www/admin.php:934
 msgid "Username"
-msgstr ""
+msgstr "Gebruikersnaam"
 
 #: www/register.php:112 www/manage_account.php:260 www/manage_account.php:323
 #: www/admin.php:409 www/admin.php:499 www/admin.php:582 www/admin.php:938
 #: www/admin.php:1023
 msgid "Password"
-msgstr ""
+msgstr "Wagwoord"
 
 #: www/register.php:116 www/manage_account.php:328 www/admin.php:504
 #: www/admin.php:587 www/admin.php:942 www/admin.php:1028
 msgid "Password again"
-msgstr ""
+msgstr "Wagwoord weer"
 
 #: www/register.php:120 www/register.php:124
 #, php-format
 msgid "I have read and agreed to the %s"
-msgstr ""
+msgstr "Ek het gelees en ingestem tot die %s"
 
 #: www/register.php:120
 msgid "Privacy Policy"
-msgstr ""
+msgstr "Privaatheidsbeleid"
 
 #: www/index.php:6 www/index.php:15 www/index.php:19
 msgid "E-Mail and XMPP"
-msgstr ""
+msgstr "E-pos en XMPP"
 
 #: www/index.php:10 www/index.php:16 www/index.php:19
 msgid "Get a free and anonymous E-Mail address and an XMPP/Jabber account"
-msgstr ""
+msgstr "Kry ’n gratis en anonieme e-posadres en ’n XMPP/Jabber-rekening"
 
 #: www/index.php:23
 msgid "What you will get"
-msgstr ""
+msgstr "Wat jy sal kry"
 
 #: www/index.php:24
 #, php-format
@@ -303,6 +335,9 @@ msgid ""
 "same details. Your Jabber ID is user@%1$s and can be connected to directly "
 "from clearnet or via Tor hidden service (%2$s)."
 msgstr ""
+"Jy kry ’n gratis anonieme e-posadres en ’n XMPP/Jabber-rekening met "
+"dieselfde besonderhede. Jou Jabber-ID is user@%1$s en kan direk vanaf "
+"clearnet of via ’n Tor-verborge diens (%2$s) bereik word."
 
 #: www/index.php:26
 #, php-format
@@ -310,11 +345,13 @@ msgid ""
 "You will have %1$s disk space available for your mails. If you need more "
 "space, %2$s."
 msgstr ""
+"Jy sal %1$s skyfspasie vir jou e-posse beskikbaar hê. As jy meer spasie "
+"nodig het, %2$s."
 
 #: www/index.php:28
 #, php-format
 msgid "Your E-Mail address will be user@%s"
-msgstr ""
+msgstr "Jou e-posadres sal user@%s"
 
 #: www/index.php:29
 #, php-format
@@ -324,14 +361,19 @@ msgid ""
 "similar software for it. Once you have generated your PGP key, you can %2$s "
 "to make use of WKD automatic discovery for mail clients."
 msgstr ""
+"Gebruik asseblief PGP-posenkripsie vir privaatheid, indien moontlik. Dit "
+"verhoed dat ander jou e-posse lees en beskerm so jou privaatheid. Jy kan "
+"%1$s of soortgelyke sagteware daarvoor gebruik. Nadat jy jou PGP-sleutel "
+"gegenereer het, kan jy %2$s om WKD-outomatiese ontdekking vir poskliënte te "
+"benut."
 
 #: www/index.php:29
 msgid "download GnuPG"
-msgstr ""
+msgstr "Laai GnuPG af"
 
 #: www/index.php:29
 msgid "add it to your account"
-msgstr ""
+msgstr "voeg dit by jou rekening"
 
 #: www/index.php:30
 #, php-format
@@ -348,29 +390,41 @@ msgid ""
 "executing JavaScript in your browser. Alternatively, you can simply use your "
 "favourite desktop mail client and configure it with the settings given below."
 msgstr ""
+"Jy kan kies tussen twee webposkliënte wat op die bediener geïnstalleer is. "
+"%1$s is ’n baie ou poskliënt wat sonder enige JavaScript werk en dus die "
+"gewildste poskliënt onder donkerwebgebruikers is. Dit is egter al baie jare "
+"nie meer ontwikkel nie en ondersteun nie al die funksies wat e-pos bied nie. "
+"Jy kan vreemde aanhegsels sien wat in jou e-pos ingebed moes gewees het, "
+"soos PGP/MIME-geënkripteerde e-posboodskappe. ’n Meer moderne kliënt is "
+"%2$s, wat ook PGP-enkripsie in jou blaaier ondersteun en meer ooreenstem met "
+"wat jy dalk van ander e-posdienste gewoond is. SnappyMail vereis egter "
+"JavaScript, dus is SquirrelMail vir jou geskik as jy nie vertrou om "
+"JavaScript in jou blaaier uit te voer nie. Alternatiewelik kan jy eenvoudig "
+"jou gunsteling-rekenaarposkliënt gebruik en dit met die onderstaande "
+"instellings opstel."
 
 #: www/index.php:31
 msgid "E-Mail Setup"
-msgstr ""
+msgstr "E-posopstelling"
 
 #: www/index.php:33
 #, php-format
 msgid "SMTP: %s Port 465 (SSL/TLS) or 587 (StartTLS)"
-msgstr ""
+msgstr "SMTP: %s Poort 465 (SSL/TLS) of 587 (StartTLS)"
 
 #: www/index.php:34
 #, php-format
 msgid "IMAP: %s Port 993 (SSL/TLS) or 143 (StartTLS)"
-msgstr ""
+msgstr "IMAP: %s Poort 993 (SSL/TLS) of 143 (StartTLS)"
 
 #: www/index.php:35
 #, php-format
 msgid "POP3: %s Port 995 (SSL/TLS) or 110 (StartTLS)"
-msgstr ""
+msgstr "POP3: %s Poort 995 (SSL/TLS) of 110 (StartTLS)"
 
 #: www/index.php:36
 msgid "Authentication: PLAIN, LOGIN"
-msgstr ""
+msgstr "Verifikasie: PLAIN, LOGIN"
 
 #: www/index.php:38
 #, php-format
@@ -378,25 +432,27 @@ msgid ""
 "You can also connect on the same ports via the Tor onion address %s, but you "
 "will have to accept an SSL certificate only valid for the clearnet domain."
 msgstr ""
+"Jy kan ook op dieselfde poorte koppel via die Tor-onionadres %s, maar jy sal "
+"’n SSL-sertifikaat moet aanvaar wat slegs vir die clearnet-domein geldig is."
 
 #: www/index.php:39
 msgid "XMPP setup"
-msgstr ""
+msgstr "XMPP-opstelling"
 
 #: www/index.php:40
 #, php-format
 msgid "Domain: %s"
-msgstr ""
+msgstr "Domein: %s"
 
 #: www/index.php:41
 #, php-format
 msgid "Connect server: %s (optional for torification)"
-msgstr ""
+msgstr "Koppel aan bediener: %s (opsioneel vir Tor-gebruik)"
 
 #: www/index.php:42
 #, php-format
 msgid "File transfer proxy: %s"
-msgstr ""
+msgstr "Lêeroordrag-instaanbediener: %s"
 
 #: www/index.php:43
 #, php-format
@@ -404,31 +460,33 @@ msgid ""
 "BOSH URL: %s (only enable if you have to, as it is slower than directly "
 "using xmpp)"
 msgstr ""
+"BOSH-URL: %s (aktiveer dit slegs indien nodig, aangesien dit stadiger is as "
+"om xmpp direk te gebruik)"
 
 #: www/manage_account.php:17 www/admin.php:21
 msgid "It looks like your user no longer exists!"
-msgstr ""
+msgstr "Dit lyk asof jou gebruiker nie meer bestaan nie!"
 
 #: www/manage_account.php:30
 msgid "Wrong 2FA code"
-msgstr ""
+msgstr "Verkeerde 2FA-kode"
 
 #: www/manage_account.php:38 www/admin.php:33
 msgid "Successfully logged out"
-msgstr ""
+msgstr "Suksesvol afgemeld"
 
 #: www/manage_account.php:47 www/admin.php:37
 msgid "Invalid username"
-msgstr ""
+msgstr "Ongeldige gebruikersnaam"
 
 #: www/manage_account.php:63 www/manage_account.php:81 www/admin.php:43
 #: www/admin.php:55
 msgid "Incorrect username or password"
-msgstr ""
+msgstr "Verkeerde gebruikersnaam of wagwoord"
 
 #: www/manage_account.php:105 www/admin.php:346
 msgid "Successfully updated password"
-msgstr ""
+msgstr "Wagwoord suksesvol opgedateer"
 
 #: www/manage_account.php:108
 msgid ""
@@ -436,10 +494,13 @@ msgid ""
 "can immediately register with this user again. It cannot be reversed. Are "
 "you absolutely sure?"
 msgstr ""
+"Waarskuwing: Dit sal jou rekening en al jou data permanent uitvee. "
+"Enigiemand kan onmiddellik weer met hierdie gebruiker registreer. Dit kan "
+"nie ongedaan gemaak word nie. Is jy heeltemal seker?"
 
 #: www/manage_account.php:110
 msgid "Yes, I want to permanently delete my account"
-msgstr ""
+msgstr "Ja, ek wil my rekening permanent uitvee"
 
 #: www/manage_account.php:112
 msgid ""
@@ -447,30 +508,33 @@ msgid ""
 "After a year it is available for registrations again. It cannot be reversed. "
 "Are you absolutely sure?"
 msgstr ""
+"Waarskuwing: Dit sal jou rekening vir ’n jaar deaktiveer en al jou data "
+"uitvee. Ná ’n jaar sal dit weer vir registrasies beskikbaar wees. Dit kan "
+"nie ongedaan gemaak word nie. Is jy heeltemal seker?"
 
 #: www/manage_account.php:114
 msgid "Yes, I want to disable my account"
-msgstr ""
+msgstr "Ja, ek wil my rekening deaktiveer"
 
 #: www/manage_account.php:123
 msgid "Successfully deleted account"
-msgstr ""
+msgstr "Rekening suksesvol uitgevee"
 
 #: www/manage_account.php:132
 msgid "Successfully disabled account"
-msgstr ""
+msgstr "Rekening suksesvol gedeaktiveer"
 
 #: www/manage_account.php:136
 msgid "Successfully removed the key"
-msgstr ""
+msgstr "Sleutel suksesvol verwyder"
 
 #: www/manage_account.php:145
 msgid "There was an error importing the key"
-msgstr ""
+msgstr "Daar was 'n fout met die invoer van die sleutel"
 
 #: www/manage_account.php:158
 msgid "Successfully imported the key"
-msgstr ""
+msgstr "Sleutel suksesvol ingevoer"
 
 #: www/manage_account.php:162
 #, php-format
@@ -478,19 +542,22 @@ msgid ""
 "Oops, looks like the key is missing this email address as user id. Please "
 "add your address \"%s\" as user ID to your pgp key or create a new key pair."
 msgstr ""
+"Oeps, dit lyk of die sleutel nie hierdie e-posadres as gebruikers-ID bevat "
+"nie. Voeg asseblief jou adres \"%s\" as gebruikers-ID by jou PGP-sleutel, of "
+"skep 'n nuwe sleutelpaar."
 
 #: www/manage_account.php:168
 msgid "Sorry, the code was incorrect"
-msgstr ""
+msgstr "Jammer, die kode was verkeerd"
 
 #: www/manage_account.php:172
 msgid "Successfully enabled 2FA"
-msgstr ""
+msgstr "2FA suksesvol geaktiveer"
 
 #: www/manage_account.php:181 www/manage_account.php:191
 #: www/manage_account.php:195
 msgid "E-Mail and XMPP - Manage account"
-msgstr ""
+msgstr "E-pos en XMPP - Bestuur rekening"
 
 #: www/manage_account.php:186 www/manage_account.php:192
 #: www/manage_account.php:195
@@ -499,46 +566,52 @@ msgid ""
 "Add forwarding addresses, change your password or disable/delete your "
 "account."
 msgstr ""
+"Bestuur jou gratis en anonieme e-posadres en XMPP/Jabber-rekening. Voeg "
+"aanstuuradresse by, verander jou wagwoord of deaktiveer/vee jou rekening uit."
 
 #: www/manage_account.php:214
 msgid ""
 "To login, please enter the following code to confirm ownership of your key:"
 msgstr ""
+"Om aan te meld, voer asseblief die volgende kode in om eienaarskap van jou "
+"sleutel te bevestig:"
 
 #: www/manage_account.php:216
 msgid ""
 "To login, please decrypt the following PGP encrypted message and confirm the "
 "code:"
 msgstr ""
+"Om aan te meld, dekripteer asseblief die volgende PGP-geënkripteerde "
+"boodskap en bevestig die kode:"
 
 #: www/manage_account.php:222 www/manage_account.php:371
 msgid "2FA code"
-msgstr ""
+msgstr "2FA-kode"
 
 #: www/manage_account.php:224 www/manage_account.php:373
 msgid "Confirm"
-msgstr ""
+msgstr "Bevestig"
 
 #: www/manage_account.php:239 www/admin.php:387
 #, php-format
 msgid "Logged in as %s"
-msgstr ""
+msgstr "Aangemeld as %s"
 
 #: www/manage_account.php:245 www/admin.php:388
 msgid "Logout"
-msgstr ""
+msgstr "Teken af"
 
 #: www/manage_account.php:266 www/admin.php:414
 msgid "Login"
-msgstr ""
+msgstr "Meld aan"
 
 #: www/manage_account.php:283
 msgid "Settings"
-msgstr ""
+msgstr "Instellings"
 
 #: www/manage_account.php:284
 msgid "Delivery"
-msgstr ""
+msgstr "Aflewering"
 
 #: www/manage_account.php:285
 msgid ""
@@ -546,18 +619,22 @@ msgid ""
 "line, or comma seperated. When you disable the \"keep a local copy\" "
 "checkbox, your mail will only be sent to your forwarding addresses."
 msgstr ""
+"Verander hoe jou e-pos afgelewer word. Jy kan aanstuuradresse byvoeg, een "
+"per reël of geskei deur kommas. Wanneer jy die merkblokkie \"hou 'n "
+"plaaslike kopie\" ontmerk, sal jou e-pos slegs na jou aanstuuradresse "
+"gestuur word."
 
 #: www/manage_account.php:288 www/admin.php:946 www/admin.php:987
 msgid "Forward to"
-msgstr ""
+msgstr "Stuur aan na"
 
 #: www/manage_account.php:293 www/admin.php:950 www/admin.php:992
 msgid "Keep a local copy"
-msgstr ""
+msgstr "Hou ’n plaaslike kopie"
 
 #: www/manage_account.php:298
 msgid "Encryption"
-msgstr ""
+msgstr "Enkripsie"
 
 #: www/manage_account.php:299
 msgid ""
@@ -567,65 +644,76 @@ msgid ""
 "Make sure to ask your correspondent to demand encryption support from their "
 "provider for a safer internet."
 msgstr ""
+"As jy probleme ondervind om e-posse met ’n ander diensverskaffer te stuur of "
+"te ontvang, kan jy probeer om gedwonge enkripsie hier te deaktiveer. Wees "
+"egter bewus daarvan dat dit derde partye op die netwerk in staat stel om jou "
+"e-posse te lees. Vra jou korrespondent om hul diensverskaffer te versoek om "
+"enkripsie te ondersteun vir ’n veiliger internet."
 
 #: www/manage_account.php:301 www/admin.php:957 www/admin.php:1004
 msgid "Enforce encryption for incoming mail"
-msgstr ""
+msgstr "Dwing enkripsie vir inkomende pos af"
 
 #: www/manage_account.php:307 www/admin.php:961 www/admin.php:1009
 msgid "Enforce encryption for outgoing mail"
-msgstr ""
+msgstr "Dwing enkripsie af vir uitgaande e-pos"
 
 #: www/manage_account.php:314
 msgid "Update settings"
-msgstr ""
+msgstr "Werk instellings by"
 
 #: www/manage_account.php:319 www/manage_account.php:334 www/admin.php:1018
 #: www/admin.php:1034
 msgid "Change password"
-msgstr ""
+msgstr "Verander wagwoord"
 
 #: www/manage_account.php:345
 msgid "Yay, PGP based 2FA is enabled!"
-msgstr ""
+msgstr "Jippie, PGP-gebaseerde 2FA is geaktiveer!"
 
 #: www/manage_account.php:355
 msgid ""
 "Sorry, this key can't be used to encrypt a message to you. Your key may have "
 "expired or has been revoked."
 msgstr ""
+"Jammer, hierdie sleutel kan nie gebruik word om 'n boodskap aan jou te "
+"enkripteer nie. Jou sleutel het dalk verval of is herroep."
 
 #: www/manage_account.php:363
 msgid ""
 "To enable 2FA, please enter the following code to confirm ownership of your "
 "key:"
 msgstr ""
+"Om 2FA te aktiveer, voer asseblief die volgende kode in om eienaarskap van "
+"jou sleutel te bevestig:"
 
 #: www/manage_account.php:364
 msgid "Enable 2FA"
-msgstr ""
+msgstr "Aktiveer 2FA"
 
 #: www/manage_account.php:365
 msgid ""
 "To enable 2FA using your PGP key, please decrypt the following PGP encrypted "
 "message and confirm the code:"
 msgstr ""
+"Om 2FA met jou PGP-sleutel te aktiveer, dekripteer asseblief die volgende "
+"PGP-geënkripteerde boodskap en bevestig die kode:"
 
 #: www/manage_account.php:384
 msgid "Add PGP key for 2FA and end-to-end encryption"
-msgstr ""
+msgstr "Voeg ’n PGP-sleutel by vir 2FA en end-tot-end-enkripsie"
 
 #: www/manage_account.php:389
 msgid "PGP key"
-msgstr ""
+msgstr "PGP-sleutel"
 
 #: www/manage_account.php:394
 msgid "Update PGP key"
-msgstr ""
+msgstr "Werk PGP-sleutel by"
 
 #: www/manage_account.php:400
 msgid "Disable/Delete account"
-msgstr ""
+msgstr "Deaktiveer/Skrap rekening"
 
 #: www/manage_account.php:401
 msgid ""
@@ -635,14 +723,20 @@ msgid ""
 "completely wipe all records of it and it will be available for new "
 "registrations again."
 msgstr ""
+"Waarskuwing, dit is permanent en kan nie ongedaan gemaak word nie. "
+"Deaktivering van ’n rekening sal jou e-posdata van die bediener verwyder, "
+"maar die rekening vir ’n jaar in die databasis geblokkeer laat, sodat "
+"niemand anders dit kan gebruik nie. As jy jou rekening skrap, sal alle "
+"rekords daarvan heeltemal uitgewis word en sal dit weer beskikbaar wees vir "
+"nuwe registrasies."
 
 #: www/manage_account.php:405
 msgid "Disable account"
-msgstr ""
+msgstr "Deaktiveer rekening"
 
 #: www/manage_account.php:410
 msgid "Delete account"
-msgstr ""
+msgstr "Verwyder rekening"
 
 #: www/admin.php:72
 #, php-format
@@ -650,10 +744,12 @@ msgid ""
 "Warning: This will permanently delete the admin account \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Waarskuwing: Dit sal die adminrekening \"%s\" permanent uitvee. Dit kan nie "
+"ongedaan gemaak word nie. Is jy heeltemal seker?"
 
 #: www/admin.php:75
 msgid "Yes, I want to permanently delete this admin account"
-msgstr ""
+msgstr "Ja, ek wil hierdie administrateurrekening permanent uitvee"
 
 #: www/admin.php:77
 #, php-format
@@ -661,10 +757,12 @@ msgid ""
 "Warning: This will permanently delete the domain \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Waarskuwing: Dit sal die domein \"%s\" permanent uitvee. Dit kan nie "
+"ongedaan gemaak word nie. Is jy heeltemal seker?"
 
 #: www/admin.php:80
 msgid "Yes, I want to permanently delete this domain"
-msgstr ""
+msgstr "Ja, ek wil hierdie domein permanent uitvee"
 
 #: www/admin.php:82
 #, php-format
@@ -672,10 +770,12 @@ msgid ""
 "Warning: This will permanently delete the alias domain \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Waarskuwing: Dit sal die aliasdomein \"%s\" permanent verwyder. Dit kan nie "
+"ongedaan gemaak word nie. Is jy heeltemal seker?"
 
 #: www/admin.php:85
 msgid "Yes, I want to permanently delete this alias domain"
-msgstr ""
+msgstr "Ja, ek wil hierdie aliasdomein permanent skrap"
 
 #: www/admin.php:87
 #, php-format
@@ -683,10 +783,12 @@ msgid ""
 "Warning: This will permanently delete the alias \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Waarskuwing: Dit sal die alias \"%s\" permanent uitvee. Dit kan nie ongedaan "
+"gemaak word nie. Is jy absoluut seker?"
 
 #: www/admin.php:90
 msgid "Yes, I want to permanently delete this alias"
-msgstr ""
+msgstr "Ja, ek wil hierdie alias permanent uitvee"
 
 #: www/admin.php:92
 #, php-format
@@ -694,169 +796,177 @@ msgid ""
 "Warning: This will permanently delete the mailbox \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Waarskuwing: Dit sal die posbus \"%s\" permanent verwyder. Dit kan nie "
+"ongedaan gemaak word nie. Is jy heeltemal seker?"
 
 #: www/admin.php:95
 msgid "Yes, I want to permanently delete this mailbox"
-msgstr ""
+msgstr "Ja, ek wil hierdie posbus permanent uitvee"
 
 #: www/admin.php:98
 msgid "You can't delete your own admin account!"
-msgstr ""
+msgstr "Jy kan nie jou eie administrateurrekening uitvee nie!"
 
 #: www/admin.php:102
 msgid "Successfully deleted admin account."
-msgstr ""
+msgstr "Administrateurrekening suksesvol uitgevee."
 
 #: www/admin.php:107
 msgid "Successfully deleted domain."
-msgstr ""
+msgstr "Domein is suksesvol uitgevee."
 
 #: www/admin.php:111
 msgid "Successfully deleted alias domain."
-msgstr ""
+msgstr "Aliasdomein suksesvol uitgevee."
 
 #: www/admin.php:116
 msgid "Successfully deleted alias."
-msgstr ""
+msgstr "Alias suksesvol geskrap."
 
 #: www/admin.php:122
 msgid "Successfully deleted mailbox."
-msgstr ""
+msgstr "Posbus suksesvol verwyder."
 
 #: www/admin.php:128
 #, php-format
 msgid "Oops, it looks like the admin account \"%s\" doesn't exist."
-msgstr ""
+msgstr "Oeps, dit lyk asof die adminrekening \"%s\" nie bestaan nie."
 
 #: www/admin.php:132
 msgid "Passwords don't match!"
-msgstr ""
+msgstr "Wagwoorde stem nie ooreen nie!"
 
 #: www/admin.php:137
 msgid "Successfully updated password."
-msgstr ""
+msgstr "Wagwoord suksesvol opgedateer."
 
 #: www/admin.php:166
 msgid "Successfully edited admin account."
-msgstr ""
+msgstr "Adminrekening suksesvol gewysig."
 
 #: www/admin.php:172
 #, php-format
 msgid "Oops, it looks like the admin account \"%s\" already exists."
-msgstr ""
+msgstr "Oeps, dit lyk asof die adminrekening \"%s\" reeds bestaan."
 
 #: www/admin.php:182
 msgid "Successfully created admin account."
-msgstr ""
+msgstr "Adminrekening is suksesvol geskep."
 
 #: www/admin.php:189
 #, php-format
 msgid "Oops, it looks like the domain \"%s\" doesn't exists."
-msgstr ""
+msgstr "Oeps, dit lyk of die domein \"%s\" nie bestaan nie."
 
 #: www/admin.php:194
 msgid "Successfully updated domain."
-msgstr ""
+msgstr "Domein suksesvol opgedateer."
 
 #: www/admin.php:200
 #, php-format
 msgid "Oops, it looks like the alias domain \"%s\" doesn't exists."
-msgstr ""
+msgstr "Oeps, dit lyk asof die aliasdomein \"%s\" nie bestaan nie."
 
 #: www/admin.php:205
 msgid "Successfully updated alias domain."
-msgstr ""
+msgstr "Aliasdomein suksesvol opgedateer."
 
 #: www/admin.php:211
 #, php-format
 msgid "Oops, it looks like the domain \"%s\" already exists."
-msgstr ""
+msgstr "Oeps, dit lyk asof die domein \"%s\" reeds bestaan."
 
 #: www/admin.php:222
 msgid "Successfully created domain."
-msgstr ""
+msgstr "Domein suksesvol geskep."
 
 #: www/admin.php:228
 #, php-format
 msgid "Oops, it looks like the alias domain \"%s\" already exists."
-msgstr ""
+msgstr "Oeps, dit lyk asof die aliasdomein \"%s\" reeds bestaan."
 
 #: www/admin.php:239
 msgid "Successfully created alias domain."
-msgstr ""
+msgstr "Aliasdomein suksesvol geskep."
 
 #: www/admin.php:252
 #, php-format
 msgid "Oops, it looks like the alias \"%s\" already exists."
-msgstr ""
+msgstr "Oeps, dit lyk of die alias \"%s\" reeds bestaan."
 
 #: www/admin.php:261
 msgid "Successfully added alias."
-msgstr ""
+msgstr "Alias suksesvol bygevoeg."
 
 #: www/admin.php:276
 msgid "Successfully updated alias."
-msgstr ""
+msgstr "Alias suksesvol opgedateer."
 
 #: www/admin.php:297
 msgid "Successfully updated mailbox."
-msgstr ""
+msgstr "Posbus suksesvol bygewerk."
 
 #: www/admin.php:357
 msgid "Successfully disabled two-factor authentication"
-msgstr ""
+msgstr "Twee-faktor-verifikasie is suksesvol gedeaktiveer"
 
 #: www/admin.php:367 www/admin.php:376 www/admin.php:380 www/admin.php:383
 msgid "E-Mail and XMPP - Admin management"
-msgstr ""
+msgstr "E-pos en XMPP - Administrateurbestuur"
 
 #: www/admin.php:371 www/admin.php:377 www/admin.php:380
 msgid "Lets domain owners manage their email domain and user accounts."
 msgstr ""
+"Stel domeineienaars in staat om hul e-posdomein en gebruikersrekeninge te "
+"bestuur."
 
 #: www/admin.php:390
 msgid "Manage admins"
-msgstr ""
+msgstr "Bestuur admins"
 
 #: www/admin.php:391
 msgid "Manage alias domains"
-msgstr ""
+msgstr "Bestuur aliasdomeine"
 
 #: www/admin.php:393
 msgid "Manage your admin account"
-msgstr ""
+msgstr "Bestuur jou administrateurrekening"
 
 #: www/admin.php:395
 msgid "Manage domains"
-msgstr ""
+msgstr "Bestuur domeine"
 
 #: www/admin.php:396
 msgid "Manage aliases"
-msgstr ""
+msgstr "Bestuur aliasse"
 
 #: www/admin.php:397
 msgid "Manage mailboxes"
-msgstr ""
+msgstr "Bestuur posbusse"
 
 #: www/admin.php:420
 msgid ""
 "Welcome to the admin management interface. You can configure your domain(s) "
 "and accounts here. Please select an option from the menu."
 msgstr ""
+"Welkom by die koppelvlak vir administrasiebestuur. Jy kan jou domein(e) en "
+"rekeninge hier opstel. Kies asseblief ’n opsie uit die kieslys."
 
 #: www/admin.php:452
 msgid ""
 "Oops, it looks like the page you tried to access does not exist or you do "
 "not have permission to access it."
 msgstr ""
+"Oeps, dit lyk of die bladsy wat jy probeer bereik het nie bestaan nie, of jy "
+"het nie toestemming om dit te bereik nie."
 
 #: www/admin.php:465 www/admin.php:481
 msgid "Create new admin"
-msgstr ""
+msgstr "Skep nuwe admin"
 
 #: www/admin.php:470
 msgid "Admin"
-msgstr ""
+msgstr "Administrateur"
 
 #: www/admin.php:471 www/admin.php:477 www/admin.php:517 www/admin.php:530
 #: www/admin.php:596 www/admin.php:620 www/admin.php:628 www/admin.php:652
@@ -865,220 +975,223 @@ msgstr ""
 #: www/admin.php:870 www/admin.php:906 www/admin.php:914 www/admin.php:954
 #: www/admin.php:999
 msgid "Active"
-msgstr ""
+msgstr "Aktief"
 
 #: www/admin.php:472 www/admin.php:621 www/admin.php:711 www/admin.php:805
 #: www/admin.php:907
 msgid "Last modified"
-msgstr ""
+msgstr "Laas gewysig"
 
 #: www/admin.php:473
 msgid "Edit account"
-msgstr ""
+msgstr "Wysig rekening"
 
 #: www/admin.php:477 www/admin.php:626 www/admin.php:716 www/admin.php:810
 msgid "Disabled"
-msgstr ""
+msgstr "Gedeaktiveer"
 
 #: www/admin.php:478 www/admin.php:632 www/admin.php:717 www/admin.php:814
 #: www/admin.php:920
 msgid "Edit"
-msgstr ""
+msgstr "Wysig"
 
 #: www/admin.php:493
 #, php-format
 msgid "Edit admin account %s"
-msgstr ""
+msgstr "Wysig adminrekening %s"
 
 #: www/admin.php:511 www/admin.php:524 www/admin.php:592
 msgid "Superadmin"
-msgstr ""
+msgstr "Superadministrateur"
 
 #: www/admin.php:513 www/admin.php:525 www/admin.php:593
 msgid "Superadmins can manage other admins"
-msgstr ""
+msgstr "Superadministrateurs kan ander administrateurs bestuur"
 
 #: www/admin.php:534
 msgid "Managed domains"
-msgstr ""
+msgstr "Bestuurde domeine"
 
 #: www/admin.php:554 www/admin.php:681 www/admin.php:776 www/admin.php:879
 msgid "Save changes"
-msgstr ""
+msgstr "Stoor veranderinge"
 
 #: www/admin.php:560
 msgid "Delete admin"
-msgstr ""
+msgstr "Verwyder admin"
 
 #: www/admin.php:567 www/admin.php:692
 msgid "Oops, this admin doesn't seem to exist."
-msgstr ""
+msgstr "Oeps, dit lyk nie of hierdie admin bestaan nie."
 
 #: www/admin.php:574
 msgid "Create new admin account"
-msgstr ""
+msgstr "Skep nuwe adminrekening"
 
 #: www/admin.php:600
 msgid "Add admin"
-msgstr ""
+msgstr "Voeg admin by"
 
 #: www/admin.php:613 www/admin.php:636 www/admin.php:644
 msgid "Create new domain"
-msgstr ""
+msgstr "Skep nuwe domein"
 
 #: www/admin.php:619 www/admin.php:648
 msgid "Domain"
-msgstr ""
+msgstr "Domein"
 
 #: www/admin.php:622
 msgid "Edit domain"
-msgstr ""
+msgstr "Wysig domein"
 
 #: www/admin.php:630 www/admin.php:918
 msgid "Deleting"
-msgstr ""
+msgstr "Skrap"
 
 #: www/admin.php:656
 msgid "Add domain"
-msgstr ""
+msgstr "Voeg domein by"
 
 #: www/admin.php:670
 #, php-format
 msgid "Edit domain %s"
-msgstr ""
+msgstr "Wysig domein %s"
 
 #: www/admin.php:686
 msgid "Delete domain"
-msgstr ""
+msgstr "Vee domein uit"
 
 #: www/admin.php:702 www/admin.php:721 www/admin.php:729
 msgid "Create new alias domain"
-msgstr ""
+msgstr "Skep nuwe aliasdomein"
 
 #: www/admin.php:708 www/admin.php:733
 msgid "Alias Domain"
-msgstr ""
+msgstr "Aliasdomein"
 
 #: www/admin.php:709 www/admin.php:737 www/admin.php:765
 msgid "Target Domain"
-msgstr ""
+msgstr "Teikendomein"
 
 #: www/admin.php:712
 msgid "Edit alias domain"
-msgstr ""
+msgstr "Wysig aliasdomein"
 
 #: www/admin.php:745
 msgid "Add alias domain"
-msgstr ""
+msgstr "Voeg aliasdomein by"
 
 #: www/admin.php:759
 #, php-format
 msgid "Edit alias domain %s"
-msgstr ""
+msgstr "Wysig aliasdomein %s"
 
 #: www/admin.php:781
 msgid "Delete alias domain"
-msgstr ""
+msgstr "Verwyder aliasdomein"
 
 #: www/admin.php:787
 msgid "Oops, this alias domain doesn't seem to exist."
-msgstr ""
+msgstr "Oeps, dit lyk nie of hierdie aliasdomein bestaan nie."
 
 #: www/admin.php:797 www/admin.php:817 www/admin.php:824
 msgid "Create new alias"
-msgstr ""
+msgstr "Skep nuwe alias"
 
 #: www/admin.php:802 www/admin.php:828
 msgid "Alias"
-msgstr ""
+msgstr "Alias"
 
 #: www/admin.php:803 www/admin.php:832 www/admin.php:863
 msgid "Target"
-msgstr ""
+msgstr "Teiken"
 
 #: www/admin.php:806
 msgid "Edit alias"
-msgstr ""
+msgstr "Wysig alias"
 
 #: www/admin.php:839 www/admin.php:875
 msgid "Enforce encryption"
-msgstr ""
+msgstr "Dwing enkripsie af"
 
 #: www/admin.php:844
 msgid "Add alias"
-msgstr ""
+msgstr "Voeg alias by"
 
 #: www/admin.php:858
 #, php-format
 msgid "Edit alias %s"
-msgstr ""
+msgstr "Wysig alias %s"
 
 #: www/admin.php:884
 msgid "Delete alias"
-msgstr ""
+msgstr "Verwyder alias"
 
 #: www/admin.php:890
 msgid "Oops, this alias doesn't seem to exist."
-msgstr ""
+msgstr "Oeps, dit lyk nie asof hierdie alias bestaan nie."
 
 #: www/admin.php:900 www/admin.php:923 www/admin.php:930
 msgid "Create new mailbox"
-msgstr ""
+msgstr "Skep nuwe posbus"
 
 #: www/admin.php:908
 msgid "Edit mailbox"
-msgstr ""
+msgstr "Wysig posbus"
 
 #: www/admin.php:916
 msgid "Disabling"
-msgstr ""
+msgstr "Deaktivering"
 
 #: www/admin.php:966
 msgid "Add mailbox"
-msgstr ""
+msgstr "Voeg posbus by"
 
 #: www/admin.php:982
 #, php-format
 msgid "Edit mailbox %s"
-msgstr ""
+msgstr "Wysig posbus %s"
 
 #: www/admin.php:1014
 msgid "Save mailbox"
-msgstr ""
+msgstr "Stoor posbus"
 
 #: www/admin.php:1038
 msgid "Delete mailbox / Disable two-factor authentication"
-msgstr ""
+msgstr "Verwyder posbus / Deaktiveer tweefaktor-verifikasie"
 
 #: www/admin.php:1044
 msgid "Disable two-factor authentication"
-msgstr ""
+msgstr "Skakel tweefaktor-verifikasie af"
 
 #: www/admin.php:1049
 msgid "Delete mailbox"
-msgstr ""
+msgstr "Skrap posbus"
 
 #: www/admin.php:1055
 msgid "Oops, this mailbox doesn't seem to exist."
-msgstr ""
+msgstr "Oeps, dit lyk nie of hierdie posbus bestaan nie."
 
 #: www/manage_account.php:149 www/admin.php:351
 msgid "Please enter a valid email address on each line."
-msgstr ""
+msgstr "Voer asseblief ’n geldige e-posadres op elke reël in."
 
 #: www/manage_account.php:151 www/admin.php:353
 msgid "An email address cannot be both blocked and whitelisted."
 msgstr ""
+"’n E-posadres kan nie terselfdertyd geblokkeer en op die witlys wees nie."
 
 #: www/manage_account.php:155
 msgid ""
 "Successfully updated sender rules. Changes can take up to 10 minutes to take "
 "effect."
 msgstr ""
+"Afsenderreëls is suksesvol bygewerk. Dit kan tot 10 minute neem voordat "
+"veranderinge in werking tree."
 
 #: www/manage_account.php:481 www/admin.php:1236
 msgid "Sender rules"
-msgstr ""
+msgstr "Senderreëls"
 
 #: www/manage_account.php:482 www/admin.php:1237
 msgid ""
@@ -1086,19 +1199,23 @@ msgid ""
 "matching incoming mail. Whitelisting a sender makes Rspamd bypass all "
 "checks, including virus scanning, for matching mail."
 msgstr ""
+"Voer een presiese sender-e-posadres per reël in. Deur 'n sender te blokkeer, "
+"word ooreenstemmende inkomende pos geweier. Deur 'n sender op die witlys te "
+"plaas, laat jy Rspamd alle kontroles, insluitend virusskandering, vir "
+"ooreenstemmende pos omseil."
 
 #: www/manage_account.php:485 www/admin.php:1239
 msgid "Blocked senders"
-msgstr ""
+msgstr "Geblokkeerde afsenders"
 
 #: www/manage_account.php:489 www/admin.php:1243
 msgid "Whitelisted senders"
-msgstr ""
+msgstr "Witlys-senders"
 
 #: www/manage_account.php:492
 msgid "Update sender rules"
-msgstr ""
+msgstr "Werk senderreëls by"
 
 #: www/manage_account.php www/admin.php
 msgid "Google Feedback Loop ID"
-msgstr ""
+msgstr "Google Feedback Loop-ID"

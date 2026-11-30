@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-08 15:47+0200\n"
-"PO-Revision-Date: 2024-07-08 13:50+0000\n"
-"Last-Translator: Weblate Admin <daniel@danwin1210.de>\n"
+"PO-Revision-Date: 2026-11-30 21:05+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: German <https://weblate.danwin1210.de/projects/DanWin/mail-"
 "hosting/de/>\n"
 "Language: de_DE\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.6.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: tools/delete_leftover_files.php:14
 #, php-format
@@ -1180,24 +1180,25 @@ msgid "Oops, this mailbox doesn't seem to exist."
 msgstr "Ups, diese Mailbox schient nicht zu existieren."
 
 #: www/manage_account.php:149 www/admin.php:351
-#, fuzzy
-#| msgid "Invalid email address."
 msgid "Please enter a valid email address on each line."
-msgstr "Ungültige E-Mail Adresse."
+msgstr "Bitte geben Sie in jeder Zeile eine gültige E-Mail-Adresse ein."
 
 #: www/manage_account.php:151 www/admin.php:353
 msgid "An email address cannot be both blocked and whitelisted."
 msgstr ""
+"Eine E-Mail-Adresse kann nicht gleichzeitig blockiert und zugelassen sein."
 
 #: www/manage_account.php:155
 msgid ""
 "Successfully updated sender rules. Changes can take up to 10 minutes to take "
 "effect."
 msgstr ""
+"Die Absenderregeln wurden erfolgreich aktualisiert. Es kann bis zu 10 "
+"Minuten dauern, bis die Änderungen wirksam werden."
 
 #: www/manage_account.php:481 www/admin.php:1236
 msgid "Sender rules"
-msgstr ""
+msgstr "Absenderregeln"
 
 #: www/manage_account.php:482 www/admin.php:1237
 msgid ""
@@ -1205,24 +1206,26 @@ msgid ""
 "matching incoming mail. Whitelisting a sender makes Rspamd bypass all "
 "checks, including virus scanning, for matching mail."
 msgstr ""
+"Geben Sie pro Zeile eine exakte Absender-E-Mail-Adresse ein. Wenn Sie einen "
+"Absender blockieren, werden passende eingehende E-Mails abgewiesen. Wenn Sie "
+"einen Absender zulassen, umgeht Rspamd für passende E-Mails alle Prüfungen, "
+"einschließlich der Virenprüfung."
 
 #: www/manage_account.php:485 www/admin.php:1239
 msgid "Blocked senders"
-msgstr ""
+msgstr "Blockierte Absender"
 
 #: www/manage_account.php:489 www/admin.php:1243
 msgid "Whitelisted senders"
-msgstr ""
+msgstr "Zugelassene Absender"
 
 #: www/manage_account.php:492
-#, fuzzy
-#| msgid "Update settings"
 msgid "Update sender rules"
-msgstr "Einstellungen aktualisieren"
+msgstr "Absenderregeln aktualisieren"
 
 #: www/manage_account.php www/admin.php
 msgid "Google Feedback Loop ID"
-msgstr ""
+msgstr "Google-Feedback-Loop-ID"
 
 #, php-format
 #~ msgid ""

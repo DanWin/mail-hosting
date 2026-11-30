@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-08 15:47+0200\n"
-"PO-Revision-Date: 2023-08-14 07:26+0000\n"
-"Last-Translator: Goatli <goatli@porcod.io>\n"
+"PO-Revision-Date: 2026-11-30 21:06+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Russian <https://weblate.danwin1210.de/projects/DanWin/mail-"
 "hosting/ru/>\n"
 "Language: ru_RU\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 4.18.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: tools/delete_leftover_files.php:14
 #, php-format
@@ -26,17 +26,20 @@ msgid ""
 "%s does not seem to have any accounts, but has a directory. Consider "
 "deleting it."
 msgstr ""
+"У%s, похоже, нет учетных записей, но есть каталог. Возможно, стоит его "
+"удалить."
 
 #: tools/delete_leftover_files.php:20 tools/delete_leftover_files.php:39
 #: tools/delete_leftover_files.php:57
 #, php-format
 msgid "Deleted: %s"
-msgstr ""
+msgstr "Удалено: %s"
 
 #: tools/delete_leftover_files.php:22 tools/delete_leftover_files.php:41
 #, php-format
 msgid "File found in mail directory location: \"%s\". Consider deleting it."
 msgstr ""
+"Файл найден в каталоге почты по адресу: \"%s\". Рекомендуем удалить его."
 
 #: tools/delete_leftover_files.php:33
 #, php-format
@@ -44,10 +47,12 @@ msgid ""
 "%s does not seem to have any accounts, but has a snappymail directory. "
 "Consider deleting it."
 msgstr ""
+"%s Похоже, здесь нет учетных записей, но есть каталог snappymail. Возможно, "
+"его стоит удалить."
 
 #: common_config.php:94 setup.php:20 setup.php:23 cron.php:11
 msgid "No Connection to MySQL database!"
-msgstr ""
+msgstr "Нет подключения к базе данных MySQL!"
 
 #: common_config.php:143
 msgid "Copy:"
@@ -59,53 +64,53 @@ msgid ""
 "Oops, the email \"%s\" doesn' look like a valid email address and thus "
 "wasn't added to the forwarding list."
 msgstr ""
+"Упс, адрес электронной почты \"%s\" не похож на действительный адрес "
+"электронной почты, поэтому он не был добавлен в список переадресации."
 
 #: common_config.php:327
 msgid "You are not allowed to manage this domain."
-msgstr ""
+msgstr "Вы не можете управлять этим доменом."
 
 #: common_config.php:338
 msgid "Invalid email address."
-msgstr ""
+msgstr "Неверный адрес электронной почты."
 
 #: setup.php:8
 #, php-format
 msgid "The %s extension of PHP is required. Please install it first."
-msgstr ""
+msgstr "Для PHP требуется расширение %s. Сначала установите его."
 
 #: setup.php:35
 msgid "Database has successfully been updated."
-msgstr ""
+msgstr "База данных успешно обновлена."
 
 #: setup.php:37
 msgid "Database is already up-to-date."
-msgstr ""
+msgstr "База данных уже актуальна."
 
 #: setup.php:40
 msgid "Error updating database:"
-msgstr ""
+msgstr "Ошибка при обновлении базы данных:"
 
 #: setup.php:57
 msgid "Database has successfully been set up."
-msgstr ""
+msgstr "База данных успешно настроена."
 
 #: setup.php:59
 msgid "Error setting up database:"
-msgstr ""
+msgstr "Ошибка настройки базы данных:"
 
 #: setup.php:70
 msgid "Error adding primary domain:"
-msgstr ""
+msgstr "Ошибка при добавлении основного домена:"
 
 #: www/terms.php:6 www/terms.php:15 www/terms.php:19
-#, fuzzy
-#| msgid "E-Mail and XMPP - Register"
 msgid "E-Mail and XMPP - Terms of Service"
-msgstr "Регистрация аккаунта"
+msgstr "Электронная почта и XMPP — условия предоставления услуг"
 
 #: www/terms.php:10 www/terms.php:16 www/terms.php:19
 msgid "Terms of Service for E-Mail and XMPP accounts"
-msgstr ""
+msgstr "Условия использования учетных записей электронной почты и XMPP"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22
 #: www/manage_account.php:237
@@ -125,40 +130,46 @@ msgstr "Настройки учетной записи"
 #: www/terms.php:22 www/register.php:99 www/index.php:22 www/index.php:30
 #: www/manage_account.php:248
 msgid "SquirrelMail"
-msgstr ""
+msgstr "SquirrelMail"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22 www/index.php:30
 #: www/manage_account.php:248
 msgid "SnappyMail"
-msgstr ""
+msgstr "SnappyMail"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22
 #: www/manage_account.php:248
 msgid "Web-XMPP"
-msgstr ""
+msgstr "Веб-XMPP"
 
 #: www/terms.php:24
 msgid "I provide this service as is. I do not offer any uptime guarantee."
 msgstr ""
+"Я предоставляю эту услугу как есть. Я не гарантирую её бесперебойную работу."
 
 #: www/terms.php:25
 msgid ""
 "Inactive accounts get automatically deleted after one year of inactivity."
 msgstr ""
+"Неактивные учётные записи автоматически удаляются после года бездействия."
 
 #: www/terms.php:26
 msgid "Spamming is not allowed, and you will be blocked if you do."
-msgstr ""
+msgstr "Рассылка спама запрещена. В противном случае вас заблокируют."
 
 #: www/terms.php:27
 msgid ""
 "Using your account for illegal purposes is not allowed, and you will be "
 "blocked if you do."
 msgstr ""
+"Использовать учётную запись в незаконных целях запрещено. В случае нарушения "
+"ваша учётная запись будет заблокирована."
 
 #: www/terms.php:28
 msgid "Mass mailing is not allowed, and you will be blocked if you do."
 msgstr ""
+"Массовая рассылка запрещена. В случае нарушения ваша учётная запись будет "
+"заблокирована."
 
 #: www/terms.php:29
 msgid ""
@@ -166,6 +177,9 @@ msgid ""
 "Dealing with law enforcement requests related to such incidents consumes a "
 "significant amount of time."
 msgstr ""
+"Пожалуйста, не отправляйте угрозы насилия или другой вредоносный контент. "
+"Обработка запросов правоохранительных органов, связанных с такими "
+"инцидентами, отнимает много времени."
 
 #: www/terms.php:30
 msgid ""
@@ -173,10 +187,14 @@ msgid ""
 "ownership of the account. You could do so by signing an email with the same "
 "PGP key that you use in your account."
 msgstr ""
+"Если вы потеряете пароль, я не буду его сбрасывать, пока вы не докажете, что "
+"учётная запись принадлежит вам. Для этого можно подписать письмо тем же "
+"ключом PGP, который вы используете в своей учётной записи."
 
 #: www/terms.php:31
 msgid "You are responsible for the security of your account and password."
 msgstr ""
+"Вы несёте ответственность за безопасность своей учётной записи и пароля."
 
 #: www/terms.php:33
 #, php-format
@@ -184,10 +202,13 @@ msgid ""
 "Your email account has %1$s of disk space by default. If you need more, you "
 "can %2$s, and I will increase it for free."
 msgstr ""
+"По умолчанию для вашей почтовой учетной записи выделено %1$s дискового "
+"пространства. Если вам нужно больше, вы можете %2$s, и я бесплатно увеличу "
+"его объем."
 
 #: www/terms.php:33 www/index.php:26
 msgid "contact me"
-msgstr ""
+msgstr "связаться со мной"
 
 #: www/terms.php:35
 msgid ""
@@ -195,32 +216,39 @@ msgid ""
 "your messages and files for up to 1 week. Up to 100MB of file storage is "
 "available per user."
 msgstr ""
+"Служба XMPP обеспечивает архивирование сообщений и загрузку файлов по HTTP, "
+"благодаря чему ваши сообщения и файлы могут храниться до 1 недели. Каждому "
+"пользователю доступно до 100 МБ дискового пространства для файлов."
 
 #: www/terms.php:36
 msgid ""
 "I reserve the right to block or delete your account without prior notice."
 msgstr ""
+"Я оставляю за собой право заблокировать или удалить вашу учетную запись без "
+"предварительного уведомления."
 
 #: www/terms.php:37
 msgid "I reserve the right to change these terms without prior notice."
 msgstr ""
+"Я оставляю за собой право изменять эти условия без предварительного "
+"уведомления."
 
 #: www/terms.php:38
 msgid "Continued violations may necessitate the closure of registration."
-msgstr ""
+msgstr "Продолжающиеся нарушения могут привести к прекращению регистрации."
 
 #: www/register.php:18 www/register.php:103
 #, php-format
 msgid "Registration is disabled due to too many violations of the %s"
-msgstr ""
+msgstr "Регистрация отключена из-за слишком большого количества нарушений %s"
 
 #: www/register.php:18 www/register.php:103 www/register.php:124
 msgid "Terms of Service"
-msgstr ""
+msgstr "Условия предоставления услуг"
 
 #: www/register.php:22
 msgid "Invalid CSRF token"
-msgstr ""
+msgstr "Недействительный токен CSRF"
 
 #: www/register.php:26 www/manage_account.php:43
 msgid "Invalid captcha"
@@ -229,6 +257,8 @@ msgstr "Ошибка капчи"
 #: www/register.php:31
 msgid "Invalid username. It may not contain a +, ', \" or /."
 msgstr ""
+"Недопустимое имя пользователя. Оно не должно содержать символы +, ', \" или /"
+"."
 
 #: www/register.php:37 www/manage_account.php:100 www/admin.php:175
 #: www/admin.php:341
@@ -237,15 +267,15 @@ msgstr "Вы не заполнили пароли или они не совпа�
 
 #: www/register.php:48
 msgid "The domain you specified is not allowed"
-msgstr ""
+msgstr "Указанный вами домен не разрешён"
 
 #: www/register.php:53
 msgid "The email address you specified is not valid"
-msgstr ""
+msgstr "Указанный адрес электронной почты недействителен"
 
 #: www/register.php:56
 msgid "The username you specified is reserved"
-msgstr ""
+msgstr "Указанное вами имя пользователя зарезервировано"
 
 #: www/register.php:66 www/admin.php:310
 msgid "Sorry, this user already exists"
@@ -263,6 +293,8 @@ msgstr "Регистрация аккаунта"
 msgid ""
 "Register for a free and anonymous E-Mail address and an XMPP/Jabber account"
 msgstr ""
+"Зарегистрируйте бесплатный анонимный адрес электронной почты и аккаунт XMPP/"
+"Jabber"
 
 #: www/register.php:108 www/manage_account.php:255 www/admin.php:405
 #: www/admin.php:578 www/admin.php:905 www/admin.php:934
@@ -283,11 +315,11 @@ msgstr "Повторите пароль"
 #: www/register.php:120 www/register.php:124
 #, php-format
 msgid "I have read and agreed to the %s"
-msgstr ""
+msgstr "Я ознакомился(-лась) и согласен(-на) с %s"
 
 #: www/register.php:120
 msgid "Privacy Policy"
-msgstr ""
+msgstr "Политика конфиденциальности"
 
 #: www/index.php:6 www/index.php:15 www/index.php:19
 msgid "E-Mail and XMPP"
@@ -315,23 +347,18 @@ msgstr ""
 "доступен как через обычный интернет, так и через Tor сеть (%2$s)."
 
 #: www/index.php:26
-#, fuzzy, php-format
-#| msgid ""
-#| "You will have 50MB of disk space available for your mails. If you need "
-#| "more space, just <a href=\"%1$s\">contact me</a>. Your E-Mail address "
-#| "will be %2$s"
+#, php-format
 msgid ""
 "You will have %1$s disk space available for your mails. If you need more "
 "space, %2$s."
 msgstr ""
-"Вам будет выделено 50МБ свободного места для ваших писем. Если вам "
-"понадобится больше места, пожалуйста <a href=\"%1$s\">свяжитесь со мной</a>. "
-"Ваш домен E-Mail будет выглядеть как %2$s"
+"Для вашей почты будет доступно %1$s дискового пространства. Если вам нужно "
+"больше места, %2$s."
 
 #: www/index.php:28
 #, php-format
 msgid "Your E-Mail address will be user@%s"
-msgstr ""
+msgstr "Ваш адрес электронной почты будет user@%s"
 
 #: www/index.php:29
 #, php-format
@@ -341,14 +368,19 @@ msgid ""
 "similar software for it. Once you have generated your PGP key, you can %2$s "
 "to make use of WKD automatic discovery for mail clients."
 msgstr ""
+"Для защиты конфиденциальности по возможности используйте шифрование почты "
+"PGP. Оно не позволит другим читать ваши письма и поможет сохранить "
+"конфиденциальность. Для этого можно использовать %1$s или аналогичное "
+"программное обеспечение. Создав ключ PGP, вы можете %2$s и использовать "
+"автоматическое обнаружение WKD в почтовых клиентах."
 
 #: www/index.php:29
 msgid "download GnuPG"
-msgstr ""
+msgstr "скачать GnuPG"
 
 #: www/index.php:29
 msgid "add it to your account"
-msgstr ""
+msgstr "добавьте это в свою учетную запись"
 
 #: www/index.php:30
 #, php-format
@@ -365,6 +397,19 @@ msgid ""
 "executing JavaScript in your browser. Alternatively, you can simply use your "
 "favourite desktop mail client and configure it with the settings given below."
 msgstr ""
+"Вы можете выбрать один из двух веб-почтовых клиентов, установленных на "
+"сервере. %1$s — очень старый почтовый клиент, который работает без "
+"JavaScript и поэтому пользуется наибольшей популярностью среди пользователей "
+"даркнета. Однако его не разрабатывают уже много лет, и он не поддерживает "
+"все возможности электронной почты. Вы можете увидеть необычные вложения, "
+"которые должны были отображаться непосредственно в письме, например "
+"зашифрованные сообщения электронной почты PGP/MIME. Более современный клиент "
+"— %2$s: он также поддерживает шифрование PGP в браузере и больше похож на те "
+"почтовые сервисы, которыми вы, возможно, уже пользовались. Однако для работы "
+"SnappyMail требуется JavaScript, поэтому SquirrelMail подойдет вам, если вы "
+"не доверяете выполнению JavaScript в браузере. Кроме того, вы можете просто "
+"воспользоваться любимым почтовым клиентом для компьютера и настроить его, "
+"используя приведенные ниже параметры."
 
 #: www/index.php:31
 msgid "E-Mail Setup"
@@ -411,12 +456,12 @@ msgstr "Домен: %s"
 #: www/index.php:41
 #, php-format
 msgid "Connect server: %s (optional for torification)"
-msgstr ""
+msgstr "Подключить сервер: %s (необязательно для маршрутизации через Tor)"
 
 #: www/index.php:42
 #, php-format
 msgid "File transfer proxy: %s"
-msgstr ""
+msgstr "Прокси для передачи файлов: %s"
 
 #: www/index.php:43
 #, php-format
@@ -424,6 +469,8 @@ msgid ""
 "BOSH URL: %s (only enable if you have to, as it is slower than directly "
 "using xmpp)"
 msgstr ""
+"URL-адрес BOSH: %s (включайте эту функцию только при необходимости, "
+"поскольку она работает медленнее, чем прямое подключение по XMPP)"
 
 #: www/manage_account.php:17 www/admin.php:21
 msgid "It looks like your user no longer exists!"
@@ -511,7 +558,7 @@ msgstr ""
 
 #: www/manage_account.php:168
 msgid "Sorry, the code was incorrect"
-msgstr ""
+msgstr "Извините, код неверен"
 
 #: www/manage_account.php:172
 msgid "Successfully enabled 2FA"
@@ -740,7 +787,7 @@ msgstr ""
 
 #: www/admin.php:85
 msgid "Yes, I want to permanently delete this alias domain"
-msgstr ""
+msgstr "Да, я хочу навсегда удалить этот домен псевдонимов"
 
 #: www/admin.php:87
 #, php-format
@@ -748,10 +795,12 @@ msgid ""
 "Warning: This will permanently delete the alias \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Предупреждение: это действие навсегда удалит псевдоним \"%s\". Отменить его "
+"будет невозможно. Вы абсолютно уверены?"
 
 #: www/admin.php:90
 msgid "Yes, I want to permanently delete this alias"
-msgstr ""
+msgstr "Да, я хочу навсегда удалить этот псевдоним"
 
 #: www/admin.php:92
 #, php-format
@@ -776,11 +825,11 @@ msgstr "Учетная запись администратора успешно 
 
 #: www/admin.php:107
 msgid "Successfully deleted domain."
-msgstr ""
+msgstr "Домен успешно удалён."
 
 #: www/admin.php:111
 msgid "Successfully deleted alias domain."
-msgstr ""
+msgstr "Домен псевдонимов успешно удалён."
 
 #: www/admin.php:116
 msgid "Successfully deleted alias."
@@ -819,38 +868,38 @@ msgstr "Учетная запись администратора зарегис�
 #: www/admin.php:189
 #, php-format
 msgid "Oops, it looks like the domain \"%s\" doesn't exists."
-msgstr ""
+msgstr "Упс, похоже, домена \"%s\" не существует."
 
 #: www/admin.php:194
 msgid "Successfully updated domain."
-msgstr ""
+msgstr "Домен успешно обновлён."
 
 #: www/admin.php:200
 #, php-format
 msgid "Oops, it looks like the alias domain \"%s\" doesn't exists."
-msgstr ""
+msgstr "Упс, похоже, домена псевдонима \"%s\" не существует."
 
 #: www/admin.php:205
 msgid "Successfully updated alias domain."
-msgstr ""
+msgstr "Домен псевдонима успешно обновлён."
 
 #: www/admin.php:211
 #, php-format
 msgid "Oops, it looks like the domain \"%s\" already exists."
-msgstr ""
+msgstr "Упс, похоже, домен \"%s\" уже существует."
 
 #: www/admin.php:222
 msgid "Successfully created domain."
-msgstr ""
+msgstr "Домен успешно создан."
 
 #: www/admin.php:228
 #, php-format
 msgid "Oops, it looks like the alias domain \"%s\" already exists."
-msgstr ""
+msgstr "Упс, похоже, домен псевдонима \"%s\" уже существует."
 
 #: www/admin.php:239
 msgid "Successfully created alias domain."
-msgstr ""
+msgstr "Домен-псевдоним успешно создан."
 
 #: www/admin.php:252
 #, php-format
@@ -859,7 +908,7 @@ msgstr "Упс, похоже что псевдоним \"%s\" уже сущес�
 
 #: www/admin.php:261
 msgid "Successfully added alias."
-msgstr ""
+msgstr "Псевдоним успешно добавлен."
 
 #: www/admin.php:276
 msgid "Successfully updated alias."
@@ -875,55 +924,61 @@ msgstr "Двухфакторная аутентификация успешно �
 
 #: www/admin.php:367 www/admin.php:376 www/admin.php:380 www/admin.php:383
 msgid "E-Mail and XMPP - Admin management"
-msgstr ""
+msgstr "Электронная почта и XMPP — управление администратора"
 
 #: www/admin.php:371 www/admin.php:377 www/admin.php:380
 msgid "Lets domain owners manage their email domain and user accounts."
 msgstr ""
+"Позволяет владельцам доменов управлять своим почтовым доменом и учетными "
+"записями пользователей."
 
 #: www/admin.php:390
 msgid "Manage admins"
-msgstr ""
+msgstr "Управление администраторами"
 
 #: www/admin.php:391
 msgid "Manage alias domains"
-msgstr ""
+msgstr "Управление доменами псевдонимов"
 
 #: www/admin.php:393
 msgid "Manage your admin account"
-msgstr ""
+msgstr "Управление учётной записью администратора"
 
 #: www/admin.php:395
 msgid "Manage domains"
-msgstr ""
+msgstr "Управление доменами"
 
 #: www/admin.php:396
 msgid "Manage aliases"
-msgstr ""
+msgstr "Управление псевдонимами"
 
 #: www/admin.php:397
 msgid "Manage mailboxes"
-msgstr ""
+msgstr "Управление почтовыми ящиками"
 
 #: www/admin.php:420
 msgid ""
 "Welcome to the admin management interface. You can configure your domain(s) "
 "and accounts here. Please select an option from the menu."
 msgstr ""
+"Добро пожаловать в интерфейс управления администратора. Здесь вы можете "
+"настроить свои домены и учетные записи. Выберите пункт меню."
 
 #: www/admin.php:452
 msgid ""
 "Oops, it looks like the page you tried to access does not exist or you do "
 "not have permission to access it."
 msgstr ""
+"Похоже, страница, которую вы пытались открыть, не существует или у вас нет "
+"прав доступа к ней."
 
 #: www/admin.php:465 www/admin.php:481
 msgid "Create new admin"
-msgstr ""
+msgstr "Создать администратора"
 
 #: www/admin.php:470
 msgid "Admin"
-msgstr ""
+msgstr "Администратор"
 
 #: www/admin.php:471 www/admin.php:477 www/admin.php:517 www/admin.php:530
 #: www/admin.php:596 www/admin.php:620 www/admin.php:628 www/admin.php:652
@@ -932,22 +987,20 @@ msgstr ""
 #: www/admin.php:870 www/admin.php:906 www/admin.php:914 www/admin.php:954
 #: www/admin.php:999
 msgid "Active"
-msgstr ""
+msgstr "Активен"
 
 #: www/admin.php:472 www/admin.php:621 www/admin.php:711 www/admin.php:805
 #: www/admin.php:907
 msgid "Last modified"
-msgstr ""
+msgstr "Последнее изменение"
 
 #: www/admin.php:473
 msgid "Edit account"
-msgstr ""
+msgstr "Редактировать учетную запись"
 
 #: www/admin.php:477 www/admin.php:626 www/admin.php:716 www/admin.php:810
-#, fuzzy
-#| msgid "Disable account"
 msgid "Disabled"
-msgstr "Отключить аккаунт"
+msgstr "Отключено"
 
 #: www/admin.php:478 www/admin.php:632 www/admin.php:717 www/admin.php:814
 #: www/admin.php:920
@@ -957,199 +1010,201 @@ msgstr "Редактировать"
 #: www/admin.php:493
 #, php-format
 msgid "Edit admin account %s"
-msgstr ""
+msgstr "Редактировать учётную запись администратора %s"
 
 #: www/admin.php:511 www/admin.php:524 www/admin.php:592
 msgid "Superadmin"
-msgstr ""
+msgstr "Суперадминистратор"
 
 #: www/admin.php:513 www/admin.php:525 www/admin.php:593
 msgid "Superadmins can manage other admins"
-msgstr ""
+msgstr "Суперадминистраторы могут управлять другими администраторами"
 
 #: www/admin.php:534
 msgid "Managed domains"
-msgstr ""
+msgstr "Управляемые домены"
 
 #: www/admin.php:554 www/admin.php:681 www/admin.php:776 www/admin.php:879
 msgid "Save changes"
-msgstr ""
+msgstr "Сохранить изменения"
 
 #: www/admin.php:560
 msgid "Delete admin"
-msgstr ""
+msgstr "Удалить администратора"
 
 #: www/admin.php:567 www/admin.php:692
 msgid "Oops, this admin doesn't seem to exist."
-msgstr ""
+msgstr "Упс, похоже, такого администратора не существует."
 
 #: www/admin.php:574
 msgid "Create new admin account"
-msgstr ""
+msgstr "Создать учетную запись администратора"
 
 #: www/admin.php:600
 msgid "Add admin"
-msgstr ""
+msgstr "Добавить администратора"
 
 #: www/admin.php:613 www/admin.php:636 www/admin.php:644
 msgid "Create new domain"
-msgstr ""
+msgstr "Создать новый домен"
 
 #: www/admin.php:619 www/admin.php:648
 msgid "Domain"
-msgstr ""
+msgstr "Домен"
 
 #: www/admin.php:622
 msgid "Edit domain"
-msgstr ""
+msgstr "Изменить домен"
 
 #: www/admin.php:630 www/admin.php:918
-#, fuzzy
-#| msgid "Settings"
 msgid "Deleting"
-msgstr "Настройки"
+msgstr "Удаление"
 
 #: www/admin.php:656
 msgid "Add domain"
-msgstr ""
+msgstr "Добавить домен"
 
 #: www/admin.php:670
 #, php-format
 msgid "Edit domain %s"
-msgstr ""
+msgstr "Редактировать домен %s"
 
 #: www/admin.php:686
 msgid "Delete domain"
-msgstr ""
+msgstr "Удалить домен"
 
 #: www/admin.php:702 www/admin.php:721 www/admin.php:729
 msgid "Create new alias domain"
-msgstr ""
+msgstr "Создать новый домен псевдонимов"
 
 #: www/admin.php:708 www/admin.php:733
 msgid "Alias Domain"
-msgstr ""
+msgstr "Домен-псевдоним"
 
 #: www/admin.php:709 www/admin.php:737 www/admin.php:765
 msgid "Target Domain"
-msgstr ""
+msgstr "Целевой домен"
 
 #: www/admin.php:712
 msgid "Edit alias domain"
-msgstr ""
+msgstr "Редактировать домен псевдонима"
 
 #: www/admin.php:745
 msgid "Add alias domain"
-msgstr ""
+msgstr "Добавить домен-псевдоним"
 
 #: www/admin.php:759
 #, php-format
 msgid "Edit alias domain %s"
-msgstr ""
+msgstr "Редактировать домен псевдонима %s"
 
 #: www/admin.php:781
 msgid "Delete alias domain"
-msgstr ""
+msgstr "Удалить домен-псевдоним"
 
 #: www/admin.php:787
 msgid "Oops, this alias domain doesn't seem to exist."
-msgstr ""
+msgstr "Ой, похоже, этого домена псевдонима не существует."
 
 #: www/admin.php:797 www/admin.php:817 www/admin.php:824
 msgid "Create new alias"
-msgstr ""
+msgstr "Создать новый псевдоним"
 
 #: www/admin.php:802 www/admin.php:828
 msgid "Alias"
-msgstr ""
+msgstr "Псевдоним"
 
 #: www/admin.php:803 www/admin.php:832 www/admin.php:863
 msgid "Target"
-msgstr ""
+msgstr "Цель"
 
 #: www/admin.php:806
 msgid "Edit alias"
-msgstr ""
+msgstr "Редактировать псевдоним"
 
 #: www/admin.php:839 www/admin.php:875
 msgid "Enforce encryption"
-msgstr ""
+msgstr "Принудительно включить шифрование"
 
 #: www/admin.php:844
 msgid "Add alias"
-msgstr ""
+msgstr "Добавить псевдоним"
 
 #: www/admin.php:858
 #, php-format
 msgid "Edit alias %s"
-msgstr ""
+msgstr "Редактировать псевдоним %s"
 
 #: www/admin.php:884
 msgid "Delete alias"
-msgstr ""
+msgstr "Удалить псевдоним"
 
 #: www/admin.php:890
 msgid "Oops, this alias doesn't seem to exist."
-msgstr ""
+msgstr "Ой, похоже, этого псевдонима не существует."
 
 #: www/admin.php:900 www/admin.php:923 www/admin.php:930
 msgid "Create new mailbox"
-msgstr ""
+msgstr "Создать новый почтовый ящик"
 
 #: www/admin.php:908
 msgid "Edit mailbox"
-msgstr ""
+msgstr "Редактировать почтовый ящик"
 
 #: www/admin.php:916
 msgid "Disabling"
-msgstr ""
+msgstr "Отключение"
 
 #: www/admin.php:966
 msgid "Add mailbox"
-msgstr ""
+msgstr "Добавить почтовый ящик"
 
 #: www/admin.php:982
 #, php-format
 msgid "Edit mailbox %s"
-msgstr ""
+msgstr "Редактировать почтовый ящик %s"
 
 #: www/admin.php:1014
 msgid "Save mailbox"
-msgstr ""
+msgstr "Сохранить почтовый ящик"
 
 #: www/admin.php:1038
 msgid "Delete mailbox / Disable two-factor authentication"
-msgstr ""
+msgstr "Удалить почтовый ящик / отключить двухфакторную аутентификацию"
 
 #: www/admin.php:1044
 msgid "Disable two-factor authentication"
-msgstr ""
+msgstr "Отключить двухфакторную аутентификацию"
 
 #: www/admin.php:1049
 msgid "Delete mailbox"
-msgstr ""
+msgstr "Удалить почтовый ящик"
 
 #: www/admin.php:1055
 msgid "Oops, this mailbox doesn't seem to exist."
-msgstr ""
+msgstr "Упс, похоже, такого почтового ящика не существует."
 
 #: www/manage_account.php:149 www/admin.php:351
 msgid "Please enter a valid email address on each line."
-msgstr ""
+msgstr "Введите корректный адрес электронной почты в каждой строке."
 
 #: www/manage_account.php:151 www/admin.php:353
 msgid "An email address cannot be both blocked and whitelisted."
 msgstr ""
+"Адрес электронной почты не может одновременно находиться в чёрном и белом "
+"списках."
 
 #: www/manage_account.php:155
 msgid ""
 "Successfully updated sender rules. Changes can take up to 10 minutes to take "
 "effect."
 msgstr ""
+"Правила отправителей успешно обновлены. Изменения могут вступить в силу в "
+"течение 10 минут."
 
 #: www/manage_account.php:481 www/admin.php:1236
 msgid "Sender rules"
-msgstr ""
+msgstr "Правила отправителей"
 
 #: www/manage_account.php:482 www/admin.php:1237
 msgid ""
@@ -1157,24 +1212,27 @@ msgid ""
 "matching incoming mail. Whitelisting a sender makes Rspamd bypass all "
 "checks, including virus scanning, for matching mail."
 msgstr ""
+"Введите по одному точному адресу электронной почты отправителя в каждой "
+"строке. Блокировка отправителя приводит к отклонению соответствующих "
+"входящих писем. Добавление отправителя в белый список заставляет Rspamd "
+"пропускать все проверки, включая проверку на вирусы, для соответствующих "
+"писем."
 
 #: www/manage_account.php:485 www/admin.php:1239
 msgid "Blocked senders"
-msgstr ""
+msgstr "Заблокированные отправители"
 
 #: www/manage_account.php:489 www/admin.php:1243
 msgid "Whitelisted senders"
-msgstr ""
+msgstr "Отправители из белого списка"
 
 #: www/manage_account.php:492
-#, fuzzy
-#| msgid "Update settings"
 msgid "Update sender rules"
-msgstr "Обновить настройки"
+msgstr "Обновить правила отправителей"
 
 #: www/manage_account.php www/admin.php
 msgid "Google Feedback Loop ID"
-msgstr ""
+msgstr "Идентификатор цикла обратной связи Google"
 
 #, php-format
 #~ msgid ""

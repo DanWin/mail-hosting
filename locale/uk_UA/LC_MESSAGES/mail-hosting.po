@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-08 15:47+0200\n"
-"PO-Revision-Date: 2023-10-14 18:51+0000\n"
-"Last-Translator: Анонім <g2014test@yandex.com>\n"
+"PO-Revision-Date: 2026-11-30 21:06+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Ukrainian <https://weblate.danwin1210.de/projects/DanWin/mail-"
 "hosting/uk/>\n"
 "Language: uk_UA\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.0.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: tools/delete_leftover_files.php:14
 #, php-format
@@ -43,16 +43,13 @@ msgstr ""
 "видалити його."
 
 #: tools/delete_leftover_files.php:33
-#, fuzzy, php-format
-#| msgid ""
-#| "%s does not seem to have any accounts, but has a directory. Consider "
-#| "deleting it."
+#, php-format
 msgid ""
 "%s does not seem to have any accounts, but has a snappymail directory. "
 "Consider deleting it."
 msgstr ""
-"Здається, у %s немає облікових записів, але є каталог. Подумайте про те, щоб "
-"видалити його."
+"Схоже, у %s немає облікових записів, але є каталог snappymail. Варто його "
+"видалити."
 
 #: common_config.php:94 setup.php:20 setup.php:23 cron.php:11
 msgid "No Connection to MySQL database!"
@@ -106,7 +103,7 @@ msgstr "Помилка під час налаштування бази дани�
 
 #: setup.php:70
 msgid "Error adding primary domain:"
-msgstr ""
+msgstr "Помилка додавання основного домену:"
 
 #: www/terms.php:6 www/terms.php:15 www/terms.php:19
 msgid "E-Mail and XMPP - Terms of Service"
@@ -134,17 +131,17 @@ msgstr "Управління обліковим записом"
 #: www/terms.php:22 www/register.php:99 www/index.php:22 www/index.php:30
 #: www/manage_account.php:248
 msgid "SquirrelMail"
-msgstr ""
+msgstr "SquirrelMail"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22 www/index.php:30
 #: www/manage_account.php:248
 msgid "SnappyMail"
-msgstr ""
+msgstr "SnappyMail"
 
 #: www/terms.php:22 www/register.php:99 www/index.php:22
 #: www/manage_account.php:248
 msgid "Web-XMPP"
-msgstr ""
+msgstr "Web-XMPP"
 
 #: www/terms.php:24
 msgid "I provide this service as is. I do not offer any uptime guarantee."
@@ -170,10 +167,8 @@ msgstr ""
 "випадку Ви будете заблоковані."
 
 #: www/terms.php:28
-#, fuzzy
-#| msgid "Spamming is not allowed, and you will be blocked if you do."
 msgid "Mass mailing is not allowed, and you will be blocked if you do."
-msgstr "Розсилання спаму заборонене, і Ви будете заблоковані, якщо це зробите."
+msgstr "Масове розсилання заборонене, і якщо ви це зробите, вас заблокують."
 
 #: www/terms.php:29
 msgid ""
@@ -181,6 +176,9 @@ msgid ""
 "Dealing with law enforcement requests related to such incidents consumes a "
 "significant amount of time."
 msgstr ""
+"Будь ласка, утримайтеся від погроз насильством та будь-якого іншого "
+"шкідливого контенту. Опрацювання запитів правоохоронних органів, пов’язаних "
+"із такими інцидентами, потребує значної кількості часу."
 
 #: www/terms.php:30
 msgid ""
@@ -199,17 +197,14 @@ msgstr ""
 "Ви несете відповідальність за безпеку свого облікового запису та пароля."
 
 #: www/terms.php:33
-#, fuzzy, php-format
-#| msgid ""
-#| "Your email account only has 50MB of disk space by default. If you need "
-#| "more, you can %s, and I will increase it for free."
+#, php-format
 msgid ""
 "Your email account has %1$s of disk space by default. If you need more, you "
 "can %2$s, and I will increase it for free."
 msgstr ""
-"За замовчуванням в обліковому записі електронної пошти доступно лише 50 МБ "
-"дискового простору. Якщо Вам потрібно більше, Ви можете %s, і я збільшу його "
-"безкоштовно."
+"За замовчуванням у вашому обліковому записі електронної пошти є %1$s "
+"дискового простору. Якщо вам потрібно більше, ви можете %2$s, і я "
+"безкоштовно збільшу його."
 
 #: www/terms.php:33 www/index.php:26
 msgid "contact me"
@@ -239,12 +234,12 @@ msgstr ""
 
 #: www/terms.php:38
 msgid "Continued violations may necessitate the closure of registration."
-msgstr ""
+msgstr "Подальші порушення можуть призвести до закриття реєстрації."
 
 #: www/register.php:18 www/register.php:103
 #, php-format
 msgid "Registration is disabled due to too many violations of the %s"
-msgstr ""
+msgstr "Реєстрацію вимкнено через надмірну кількість порушень вимог %s"
 
 #: www/register.php:18 www/register.php:103 www/register.php:124
 msgid "Terms of Service"
@@ -348,21 +343,18 @@ msgstr ""
 "Tor (%2$s)."
 
 #: www/index.php:26
-#, fuzzy, php-format
-#| msgid ""
-#| "You will have 50MB of disk space available for your mails. If you need "
-#| "more space, %1$s. Your E-Mail address will be %2$s"
+#, php-format
 msgid ""
 "You will have %1$s disk space available for your mails. If you need more "
 "space, %2$s."
 msgstr ""
-"Вам буде доступно 50 МБ дискового простору для Ваших листів. Якщо Вам "
-"потрібно більше місця, %1$s. Ваша електронна адреса буде на @%2$s"
+"Вам буде доступно %1$s дискового простору для пошти. Якщо вам потрібно "
+"більше місця, %2$s."
 
 #: www/index.php:28
 #, php-format
 msgid "Your E-Mail address will be user@%s"
-msgstr ""
+msgstr "Ваша адреса електронної пошти буде user@%s"
 
 #: www/index.php:29
 #, php-format
@@ -458,12 +450,12 @@ msgstr "Домен: %s"
 #: www/index.php:41
 #, php-format
 msgid "Connect server: %s (optional for torification)"
-msgstr ""
+msgstr "Підключити сервер: %s (необов’язково для маршрутизації через Tor)"
 
 #: www/index.php:42
 #, php-format
 msgid "File transfer proxy: %s"
-msgstr ""
+msgstr "Проксі передавання файлів: %s"
 
 #: www/index.php:43
 #, php-format
@@ -471,10 +463,12 @@ msgid ""
 "BOSH URL: %s (only enable if you have to, as it is slower than directly "
 "using xmpp)"
 msgstr ""
+"URL-адреса BOSH: %s (вмикайте лише за потреби, оскільки це повільніше, ніж "
+"пряме використання XMPP)"
 
 #: www/manage_account.php:17 www/admin.php:21
 msgid "It looks like your user no longer exists!"
-msgstr ""
+msgstr "Схоже, вашого користувача більше не існує!"
 
 #: www/manage_account.php:30
 msgid "Wrong 2FA code"
@@ -482,20 +476,20 @@ msgstr "Неправильний 2FA-код"
 
 #: www/manage_account.php:38 www/admin.php:33
 msgid "Successfully logged out"
-msgstr ""
+msgstr "Ви успішно вийшли з облікового запису"
 
 #: www/manage_account.php:47 www/admin.php:37
 msgid "Invalid username"
-msgstr ""
+msgstr "Недійсне ім’я користувача"
 
 #: www/manage_account.php:63 www/manage_account.php:81 www/admin.php:43
 #: www/admin.php:55
 msgid "Incorrect username or password"
-msgstr ""
+msgstr "Неправильне ім’я користувача або пароль"
 
 #: www/manage_account.php:105 www/admin.php:346
 msgid "Successfully updated password"
-msgstr ""
+msgstr "Пароль успішно оновлено"
 
 #: www/manage_account.php:108
 msgid ""
@@ -503,10 +497,13 @@ msgid ""
 "can immediately register with this user again. It cannot be reversed. Are "
 "you absolutely sure?"
 msgstr ""
+"Увага: це призведе до остаточного видалення вашого облікового запису та всіх "
+"ваших даних. Будь-хто зможе одразу зареєструватися знову під цим ім’ям "
+"користувача. Цю дію неможливо скасувати. Ви впевнені, що хочете продовжити?"
 
 #: www/manage_account.php:110
 msgid "Yes, I want to permanently delete my account"
-msgstr ""
+msgstr "Так, я хочу назавжди видалити свій обліковий запис"
 
 #: www/manage_account.php:112
 msgid ""
@@ -514,30 +511,33 @@ msgid ""
 "After a year it is available for registrations again. It cannot be reversed. "
 "Are you absolutely sure?"
 msgstr ""
+"Попередження: ваш обліковий запис буде вимкнено на рік, а всі ваші дані буде "
+"видалено. Через рік його знову можна буде зареєструвати. Цю дію не можна "
+"скасувати. Ви абсолютно впевнені?"
 
 #: www/manage_account.php:114
 msgid "Yes, I want to disable my account"
-msgstr ""
+msgstr "Так, я хочу вимкнути свій обліковий запис"
 
 #: www/manage_account.php:123
 msgid "Successfully deleted account"
-msgstr ""
+msgstr "Обліковий запис успішно видалено"
 
 #: www/manage_account.php:132
 msgid "Successfully disabled account"
-msgstr ""
+msgstr "Обліковий запис успішно вимкнено"
 
 #: www/manage_account.php:136
 msgid "Successfully removed the key"
-msgstr ""
+msgstr "Ключ успішно видалено"
 
 #: www/manage_account.php:145
 msgid "There was an error importing the key"
-msgstr ""
+msgstr "Під час імпорту ключа сталася помилка"
 
 #: www/manage_account.php:158
 msgid "Successfully imported the key"
-msgstr ""
+msgstr "Ключ успішно імпортовано"
 
 #: www/manage_account.php:162
 #, php-format
@@ -545,19 +545,22 @@ msgid ""
 "Oops, looks like the key is missing this email address as user id. Please "
 "add your address \"%s\" as user ID to your pgp key or create a new key pair."
 msgstr ""
+"Ой, схоже, у ключі відсутня ця адреса електронної пошти як ідентифікатор "
+"користувача. Додайте адресу \"%s\" до свого ключа PGP як ідентифікатор "
+"користувача або створіть нову пару ключів."
 
 #: www/manage_account.php:168
 msgid "Sorry, the code was incorrect"
-msgstr ""
+msgstr "На жаль, код неправильний"
 
 #: www/manage_account.php:172
 msgid "Successfully enabled 2FA"
-msgstr ""
+msgstr "Двофакторну автентифікацію успішно ввімкнено"
 
 #: www/manage_account.php:181 www/manage_account.php:191
 #: www/manage_account.php:195
 msgid "E-Mail and XMPP - Manage account"
-msgstr ""
+msgstr "Електронна пошта та XMPP — керування обліковим записом"
 
 #: www/manage_account.php:186 www/manage_account.php:192
 #: www/manage_account.php:195
@@ -566,34 +569,41 @@ msgid ""
 "Add forwarding addresses, change your password or disable/delete your "
 "account."
 msgstr ""
+"Керуйте своєю безкоштовною анонімною адресою електронної пошти та обліковим "
+"записом XMPP/Jabber. Додавайте адреси для пересилання, змінюйте пароль або "
+"вимикайте чи видаляйте обліковий запис."
 
 #: www/manage_account.php:214
 msgid ""
 "To login, please enter the following code to confirm ownership of your key:"
 msgstr ""
+"Щоб увійти, введіть наведений нижче код, щоб підтвердити право власності на "
+"свій ключ:"
 
 #: www/manage_account.php:216
 msgid ""
 "To login, please decrypt the following PGP encrypted message and confirm the "
 "code:"
 msgstr ""
+"Щоб увійти, розшифруйте наведене нижче повідомлення, зашифроване за "
+"допомогою PGP, і підтвердьте код:"
 
 #: www/manage_account.php:222 www/manage_account.php:371
 msgid "2FA code"
-msgstr ""
+msgstr "Код 2FA"
 
 #: www/manage_account.php:224 www/manage_account.php:373
 msgid "Confirm"
-msgstr ""
+msgstr "Підтвердити"
 
 #: www/manage_account.php:239 www/admin.php:387
 #, php-format
 msgid "Logged in as %s"
-msgstr ""
+msgstr "Ви ввійшли як %s"
 
 #: www/manage_account.php:245 www/admin.php:388
 msgid "Logout"
-msgstr ""
+msgstr "Вийти"
 
 #: www/manage_account.php:266 www/admin.php:414
 msgid "Login"
@@ -601,11 +611,11 @@ msgstr "Увійти"
 
 #: www/manage_account.php:283
 msgid "Settings"
-msgstr ""
+msgstr "Налаштування"
 
 #: www/manage_account.php:284
 msgid "Delivery"
-msgstr ""
+msgstr "Доставка"
 
 #: www/manage_account.php:285
 msgid ""
@@ -613,18 +623,21 @@ msgid ""
 "line, or comma seperated. When you disable the \"keep a local copy\" "
 "checkbox, your mail will only be sent to your forwarding addresses."
 msgstr ""
+"Змініть спосіб доставки пошти. Можна додати адреси для пересилання — по "
+"одній у кожному рядку або через кому. Якщо зняти прапорець «зберігати "
+"локальну копію», пошта надсилатиметься лише на адреси для пересилання."
 
 #: www/manage_account.php:288 www/admin.php:946 www/admin.php:987
 msgid "Forward to"
-msgstr ""
+msgstr "Переслати до"
 
 #: www/manage_account.php:293 www/admin.php:950 www/admin.php:992
 msgid "Keep a local copy"
-msgstr ""
+msgstr "Зберігати локальну копію"
 
 #: www/manage_account.php:298
 msgid "Encryption"
-msgstr ""
+msgstr "Шифрування"
 
 #: www/manage_account.php:299
 msgid ""
@@ -634,65 +647,78 @@ msgid ""
 "Make sure to ask your correspondent to demand encryption support from their "
 "provider for a safer internet."
 msgstr ""
+"Якщо у вас виникають проблеми з надсиланням або отриманням пошти від деяких "
+"інших провайдерів, спробуйте вимкнути тут примусове шифрування. Але майте на "
+"увазі, що це дасть змогу третім особам у мережі читати ваші електронні "
+"листи. Щоб користуватися безпечнішим інтернетом, попросіть свого "
+"кореспондента вимагати від свого провайдера підтримки шифрування."
 
 #: www/manage_account.php:301 www/admin.php:957 www/admin.php:1004
 msgid "Enforce encryption for incoming mail"
-msgstr ""
+msgstr "Вимагати шифрування вхідної пошти"
 
 #: www/manage_account.php:307 www/admin.php:961 www/admin.php:1009
 msgid "Enforce encryption for outgoing mail"
-msgstr ""
+msgstr "Примусово шифрувати вихідну пошту"
 
 #: www/manage_account.php:314
 msgid "Update settings"
-msgstr ""
+msgstr "Оновити налаштування"
 
 #: www/manage_account.php:319 www/manage_account.php:334 www/admin.php:1018
 #: www/admin.php:1034
 msgid "Change password"
-msgstr ""
+msgstr "Змінити пароль"
 
 #: www/manage_account.php:345
 msgid "Yay, PGP based 2FA is enabled!"
-msgstr ""
+msgstr "Ура, двофакторну автентифікацію на основі PGP увімкнено!"
 
 #: www/manage_account.php:355
 msgid ""
 "Sorry, this key can't be used to encrypt a message to you. Your key may have "
 "expired or has been revoked."
 msgstr ""
+"На жаль, цей ключ не можна використовувати для шифрування повідомлень для "
+"вас. Можливо, термін дії вашого ключа минув або його було відкликано."
 
 #: www/manage_account.php:363
 msgid ""
 "To enable 2FA, please enter the following code to confirm ownership of your "
 "key:"
 msgstr ""
+"Щоб увімкнути двофакторну автентифікацію, введіть наведений нижче код, щоб "
+"підтвердити, що ви володієте своїм ключем:"
 
 #: www/manage_account.php:364
 msgid "Enable 2FA"
-msgstr ""
+msgstr "Увімкнути двофакторну автентифікацію"
 
 #: www/manage_account.php:365
 msgid ""
 "To enable 2FA using your PGP key, please decrypt the following PGP encrypted "
 "message and confirm the code:"
 msgstr ""
+"Щоб увімкнути двофакторну автентифікацію за допомогою ключа PGP, розшифруйте "
+"наведене нижче зашифроване PGP-повідомлення та підтвердьте код:"
 
 #: www/manage_account.php:384
 msgid "Add PGP key for 2FA and end-to-end encryption"
 msgstr ""
+"Додайте ключ PGP для двофакторної автентифікації (2FA) та наскрізного "
+"шифрування"
 
 #: www/manage_account.php:389
 msgid "PGP key"
-msgstr ""
+msgstr "Ключ PGP"
 
 #: www/manage_account.php:394
 msgid "Update PGP key"
-msgstr ""
+msgstr "Оновити ключ PGP"
 
 #: www/manage_account.php:400
 msgid "Disable/Delete account"
-msgstr ""
+msgstr "Вимкнути/видалити обліковий запис"
 
 #: www/manage_account.php:401
 msgid ""
@@ -702,14 +728,19 @@ msgid ""
 "completely wipe all records of it and it will be available for new "
 "registrations again."
 msgstr ""
+"Увага: ця дія незворотна, і її не можна скасувати. Якщо вимкнути обліковий "
+"запис, ваші дані електронної пошти буде видалено із сервера, але обліковий "
+"запис залишатиметься заблокованим у базі даних   протягом року, щоб ніхто "
+"інший не міг ним скористатися. Якщо видалити обліковий запис, усі записи про "
+"нього буде повністю стерто, і його знову можна буде зареєструвати."
 
 #: www/manage_account.php:405
 msgid "Disable account"
-msgstr ""
+msgstr "Вимкнути обліковий запис"
 
 #: www/manage_account.php:410
 msgid "Delete account"
-msgstr ""
+msgstr "Видалити обліковий запис"
 
 #: www/admin.php:72
 #, php-format
@@ -717,10 +748,12 @@ msgid ""
 "Warning: This will permanently delete the admin account \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Попередження: обліковий запис адміністратора \"%s\" буде видалено назавжди. "
+"Цю дію неможливо скасувати. Ви абсолютно впевнені?"
 
 #: www/admin.php:75
 msgid "Yes, I want to permanently delete this admin account"
-msgstr ""
+msgstr "Так, я хочу назавжди видалити цей обліковий запис адміністратора"
 
 #: www/admin.php:77
 #, php-format
@@ -728,10 +761,12 @@ msgid ""
 "Warning: This will permanently delete the domain \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Попередження: домен \"%s\" буде видалено назавжди. Цю дію не можна "
+"скасувати. Ви абсолютно впевнені?"
 
 #: www/admin.php:80
 msgid "Yes, I want to permanently delete this domain"
-msgstr ""
+msgstr "Так, я хочу назавжди видалити цей домен"
 
 #: www/admin.php:82
 #, php-format
@@ -739,10 +774,12 @@ msgid ""
 "Warning: This will permanently delete the alias domain \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Попередження: домен-аліас \"%s\" буде видалено назавжди. Цю дію неможливо "
+"скасувати. Ви абсолютно впевнені?"
 
 #: www/admin.php:85
 msgid "Yes, I want to permanently delete this alias domain"
-msgstr ""
+msgstr "Так, я хочу остаточно видалити цей домен псевдонімів"
 
 #: www/admin.php:87
 #, php-format
@@ -750,10 +787,12 @@ msgid ""
 "Warning: This will permanently delete the alias \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Увага: це назавжди видалить псевдонім \"%s\". Цю дію не можна скасувати. Ви "
+"абсолютно впевнені?"
 
 #: www/admin.php:90
 msgid "Yes, I want to permanently delete this alias"
-msgstr ""
+msgstr "Так, я хочу назавжди видалити цей аліас"
 
 #: www/admin.php:92
 #, php-format
@@ -761,169 +800,177 @@ msgid ""
 "Warning: This will permanently delete the mailbox \"%s\". It cannot be "
 "reversed. Are you absolutely sure?"
 msgstr ""
+"Увага: поштову скриньку \"%s\" буде видалено без можливості відновлення. Ви "
+"впевнені, що хочете продовжити?"
 
 #: www/admin.php:95
 msgid "Yes, I want to permanently delete this mailbox"
-msgstr ""
+msgstr "Так, я хочу назавжди видалити цю поштову скриньку"
 
 #: www/admin.php:98
 msgid "You can't delete your own admin account!"
-msgstr ""
+msgstr "Не можна видалити власний обліковий запис адміністратора!"
 
 #: www/admin.php:102
 msgid "Successfully deleted admin account."
-msgstr ""
+msgstr "Обліковий запис адміністратора успішно видалено."
 
 #: www/admin.php:107
 msgid "Successfully deleted domain."
-msgstr ""
+msgstr "Домен успішно видалено."
 
 #: www/admin.php:111
 msgid "Successfully deleted alias domain."
-msgstr ""
+msgstr "Домен-аліас успішно видалено."
 
 #: www/admin.php:116
 msgid "Successfully deleted alias."
-msgstr ""
+msgstr "Аліас успішно видалено."
 
 #: www/admin.php:122
 msgid "Successfully deleted mailbox."
-msgstr ""
+msgstr "Поштову скриньку успішно видалено."
 
 #: www/admin.php:128
 #, php-format
 msgid "Oops, it looks like the admin account \"%s\" doesn't exist."
-msgstr ""
+msgstr "Упс, схоже, облікового запису адміністратора \"%s\" не існує."
 
 #: www/admin.php:132
 msgid "Passwords don't match!"
-msgstr ""
+msgstr "Паролі не збігаються!"
 
 #: www/admin.php:137
 msgid "Successfully updated password."
-msgstr ""
+msgstr "Пароль успішно оновлено."
 
 #: www/admin.php:166
 msgid "Successfully edited admin account."
-msgstr ""
+msgstr "Обліковий запис адміністратора успішно змінено."
 
 #: www/admin.php:172
 #, php-format
 msgid "Oops, it looks like the admin account \"%s\" already exists."
-msgstr ""
+msgstr "Ой, схоже, обліковий запис адміністратора \"%s\" уже існує."
 
 #: www/admin.php:182
 msgid "Successfully created admin account."
-msgstr ""
+msgstr "Обліковий запис адміністратора успішно створено."
 
 #: www/admin.php:189
 #, php-format
 msgid "Oops, it looks like the domain \"%s\" doesn't exists."
-msgstr ""
+msgstr "Ой, схоже, домен \"%s\" не існує."
 
 #: www/admin.php:194
 msgid "Successfully updated domain."
-msgstr ""
+msgstr "Домен успішно оновлено."
 
 #: www/admin.php:200
 #, php-format
 msgid "Oops, it looks like the alias domain \"%s\" doesn't exists."
-msgstr ""
+msgstr "Ой, схоже, домен псевдонімів \"%s\" не існує."
 
 #: www/admin.php:205
 msgid "Successfully updated alias domain."
-msgstr ""
+msgstr "Домен-аліас успішно оновлено."
 
 #: www/admin.php:211
 #, php-format
 msgid "Oops, it looks like the domain \"%s\" already exists."
-msgstr ""
+msgstr "Ой, схоже, домен \"%s\" уже існує."
 
 #: www/admin.php:222
 msgid "Successfully created domain."
-msgstr ""
+msgstr "Домен успішно створено."
 
 #: www/admin.php:228
 #, php-format
 msgid "Oops, it looks like the alias domain \"%s\" already exists."
-msgstr ""
+msgstr "Ой, схоже, домен псевдонімів \"%s\" уже існує."
 
 #: www/admin.php:239
 msgid "Successfully created alias domain."
-msgstr ""
+msgstr "Домен аліасів успішно створено."
 
 #: www/admin.php:252
 #, php-format
 msgid "Oops, it looks like the alias \"%s\" already exists."
-msgstr ""
+msgstr "Ой, схоже, псевдонім \"%s\" уже існує."
 
 #: www/admin.php:261
 msgid "Successfully added alias."
-msgstr ""
+msgstr "Аліас успішно додано."
 
 #: www/admin.php:276
 msgid "Successfully updated alias."
-msgstr ""
+msgstr "Псевдонім успішно оновлено."
 
 #: www/admin.php:297
 msgid "Successfully updated mailbox."
-msgstr ""
+msgstr "Поштову скриньку успішно оновлено."
 
 #: www/admin.php:357
 msgid "Successfully disabled two-factor authentication"
-msgstr ""
+msgstr "Двофакторну автентифікацію успішно вимкнено"
 
 #: www/admin.php:367 www/admin.php:376 www/admin.php:380 www/admin.php:383
 msgid "E-Mail and XMPP - Admin management"
-msgstr ""
+msgstr "Електронна пошта та XMPP — керування адміністраторами"
 
 #: www/admin.php:371 www/admin.php:377 www/admin.php:380
 msgid "Lets domain owners manage their email domain and user accounts."
 msgstr ""
+"Дозволяє власникам доменів керувати своїм поштовим доменом і обліковими "
+"записами користувачів."
 
 #: www/admin.php:390
 msgid "Manage admins"
-msgstr ""
+msgstr "Керувати адміністраторами"
 
 #: www/admin.php:391
 msgid "Manage alias domains"
-msgstr ""
+msgstr "Керувати доменами псевдонімів"
 
 #: www/admin.php:393
 msgid "Manage your admin account"
-msgstr ""
+msgstr "Керування обліковим записом адміністратора"
 
 #: www/admin.php:395
 msgid "Manage domains"
-msgstr ""
+msgstr "Керувати доменами"
 
 #: www/admin.php:396
 msgid "Manage aliases"
-msgstr ""
+msgstr "Керувати псевдонімами"
 
 #: www/admin.php:397
 msgid "Manage mailboxes"
-msgstr ""
+msgstr "Керування поштовими скриньками"
 
 #: www/admin.php:420
 msgid ""
 "Welcome to the admin management interface. You can configure your domain(s) "
 "and accounts here. Please select an option from the menu."
 msgstr ""
+"Вітаємо в інтерфейсі керування адміністраторами. Тут можна налаштувати домен"
+"(и) та облікові записи. Виберіть пункт меню."
 
 #: www/admin.php:452
 msgid ""
 "Oops, it looks like the page you tried to access does not exist or you do "
 "not have permission to access it."
 msgstr ""
+"Ой, схоже, сторінки, до якої ви намагалися перейти, не існує або у вас немає "
+"дозволу на доступ до неї."
 
 #: www/admin.php:465 www/admin.php:481
 msgid "Create new admin"
-msgstr ""
+msgstr "Створити обліковий запис адміністратора"
 
 #: www/admin.php:470
 msgid "Admin"
-msgstr ""
+msgstr "Адміністратор"
 
 #: www/admin.php:471 www/admin.php:477 www/admin.php:517 www/admin.php:530
 #: www/admin.php:596 www/admin.php:620 www/admin.php:628 www/admin.php:652
@@ -932,20 +979,20 @@ msgstr ""
 #: www/admin.php:870 www/admin.php:906 www/admin.php:914 www/admin.php:954
 #: www/admin.php:999
 msgid "Active"
-msgstr ""
+msgstr "Активний"
 
 #: www/admin.php:472 www/admin.php:621 www/admin.php:711 www/admin.php:805
 #: www/admin.php:907
 msgid "Last modified"
-msgstr ""
+msgstr "Остання зміна"
 
 #: www/admin.php:473
 msgid "Edit account"
-msgstr ""
+msgstr "Редагувати обліковий запис"
 
 #: www/admin.php:477 www/admin.php:626 www/admin.php:716 www/admin.php:810
 msgid "Disabled"
-msgstr ""
+msgstr "Вимкнено"
 
 #: www/admin.php:478 www/admin.php:632 www/admin.php:717 www/admin.php:814
 #: www/admin.php:920
@@ -955,199 +1002,201 @@ msgstr "Редагувати"
 #: www/admin.php:493
 #, php-format
 msgid "Edit admin account %s"
-msgstr ""
+msgstr "Редагувати обліковий запис адміністратора %s"
 
 #: www/admin.php:511 www/admin.php:524 www/admin.php:592
 msgid "Superadmin"
-msgstr ""
+msgstr "Суперадміністратор"
 
 #: www/admin.php:513 www/admin.php:525 www/admin.php:593
 msgid "Superadmins can manage other admins"
-msgstr ""
+msgstr "Суперадміністратори можуть керувати іншими адміністраторами"
 
 #: www/admin.php:534
 msgid "Managed domains"
-msgstr ""
+msgstr "Домени під керуванням"
 
 #: www/admin.php:554 www/admin.php:681 www/admin.php:776 www/admin.php:879
 msgid "Save changes"
-msgstr ""
+msgstr "Зберегти зміни"
 
 #: www/admin.php:560
 msgid "Delete admin"
-msgstr ""
+msgstr "Видалити адміністратора"
 
 #: www/admin.php:567 www/admin.php:692
 msgid "Oops, this admin doesn't seem to exist."
-msgstr ""
+msgstr "Ой, схоже, такого адміністратора не існує."
 
 #: www/admin.php:574
 msgid "Create new admin account"
-msgstr ""
+msgstr "Створити обліковий запис нового адміністратора"
 
 #: www/admin.php:600
 msgid "Add admin"
-msgstr ""
+msgstr "Додати адміністратора"
 
 #: www/admin.php:613 www/admin.php:636 www/admin.php:644
 msgid "Create new domain"
-msgstr ""
+msgstr "Створити новий домен"
 
 #: www/admin.php:619 www/admin.php:648
 msgid "Domain"
-msgstr ""
+msgstr "Домен"
 
 #: www/admin.php:622
 msgid "Edit domain"
-msgstr ""
+msgstr "Редагувати домен"
 
 #: www/admin.php:630 www/admin.php:918
 msgid "Deleting"
-msgstr ""
+msgstr "Видалення"
 
 #: www/admin.php:656
 msgid "Add domain"
-msgstr ""
+msgstr "Додати домен"
 
 #: www/admin.php:670
 #, php-format
 msgid "Edit domain %s"
-msgstr ""
+msgstr "Редагувати домен %s"
 
 #: www/admin.php:686
 msgid "Delete domain"
-msgstr ""
+msgstr "Видалити домен"
 
 #: www/admin.php:702 www/admin.php:721 www/admin.php:729
 msgid "Create new alias domain"
-msgstr ""
+msgstr "Створити новий домен псевдонімів"
 
 #: www/admin.php:708 www/admin.php:733
 msgid "Alias Domain"
-msgstr ""
+msgstr "Домен аліасів"
 
 #: www/admin.php:709 www/admin.php:737 www/admin.php:765
 msgid "Target Domain"
-msgstr ""
+msgstr "Цільовий домен"
 
 #: www/admin.php:712
 msgid "Edit alias domain"
-msgstr ""
+msgstr "Редагувати домен псевдонімів"
 
 #: www/admin.php:745
 msgid "Add alias domain"
-msgstr ""
+msgstr "Додати домен-аліас"
 
 #: www/admin.php:759
 #, php-format
 msgid "Edit alias domain %s"
-msgstr ""
+msgstr "Редагувати домен-аліас %s"
 
 #: www/admin.php:781
 msgid "Delete alias domain"
-msgstr ""
+msgstr "Видалити домен псевдонімів"
 
 #: www/admin.php:787
 msgid "Oops, this alias domain doesn't seem to exist."
-msgstr ""
+msgstr "Упс, схоже, цього домену аліасу не існує."
 
 #: www/admin.php:797 www/admin.php:817 www/admin.php:824
 msgid "Create new alias"
-msgstr ""
+msgstr "Створити новий псевдонім"
 
 #: www/admin.php:802 www/admin.php:828
 msgid "Alias"
-msgstr ""
+msgstr "Аліас"
 
 #: www/admin.php:803 www/admin.php:832 www/admin.php:863
 msgid "Target"
-msgstr ""
+msgstr "Ціль"
 
 #: www/admin.php:806
 msgid "Edit alias"
-msgstr ""
+msgstr "Редагувати псевдонім"
 
 #: www/admin.php:839 www/admin.php:875
 msgid "Enforce encryption"
-msgstr ""
+msgstr "Вимагати шифрування"
 
 #: www/admin.php:844
 msgid "Add alias"
-msgstr ""
+msgstr "Додати псевдонім"
 
 #: www/admin.php:858
 #, php-format
 msgid "Edit alias %s"
-msgstr ""
+msgstr "Редагувати псевдонім %s"
 
 #: www/admin.php:884
 msgid "Delete alias"
-msgstr ""
+msgstr "Видалити псевдонім"
 
 #: www/admin.php:890
 msgid "Oops, this alias doesn't seem to exist."
-msgstr ""
+msgstr "Ой, схоже, такого псевдоніма не існує."
 
 #: www/admin.php:900 www/admin.php:923 www/admin.php:930
 msgid "Create new mailbox"
-msgstr ""
+msgstr "Створити нову поштову скриньку"
 
 #: www/admin.php:908
 msgid "Edit mailbox"
-msgstr ""
+msgstr "Редагувати поштову скриньку"
 
 #: www/admin.php:916
 msgid "Disabling"
-msgstr ""
+msgstr "Вимкнення"
 
 #: www/admin.php:966
 msgid "Add mailbox"
-msgstr ""
+msgstr "Додати поштову скриньку"
 
 #: www/admin.php:982
 #, php-format
 msgid "Edit mailbox %s"
-msgstr ""
+msgstr "Редагувати поштову скриньку %s"
 
 #: www/admin.php:1014
 msgid "Save mailbox"
-msgstr ""
+msgstr "Зберегти поштову скриньку"
 
 #: www/admin.php:1038
 msgid "Delete mailbox / Disable two-factor authentication"
-msgstr ""
+msgstr "Видалити поштову скриньку / вимкнути двофакторну автентифікацію"
 
 #: www/admin.php:1044
 msgid "Disable two-factor authentication"
-msgstr ""
+msgstr "Вимкнути двофакторну автентифікацію"
 
 #: www/admin.php:1049
 msgid "Delete mailbox"
-msgstr ""
+msgstr "Видалити поштову скриньку"
 
 #: www/admin.php:1055
 msgid "Oops, this mailbox doesn't seem to exist."
-msgstr ""
+msgstr "Ой, схоже, цієї поштової скриньки не існує."
 
 #: www/manage_account.php:149 www/admin.php:351
-#, fuzzy
-#| msgid "Invalid email address."
 msgid "Please enter a valid email address on each line."
-msgstr "Неправильна адреса електронної пошти."
+msgstr "Будь ласка, введіть дійсну адресу електронної пошти в кожному рядку."
 
 #: www/manage_account.php:151 www/admin.php:353
 msgid "An email address cannot be both blocked and whitelisted."
 msgstr ""
+"Адреса електронної пошти не може одночасно перебувати у списку заблокованих "
+"і білому списку."
 
 #: www/manage_account.php:155
 msgid ""
 "Successfully updated sender rules. Changes can take up to 10 minutes to take "
 "effect."
 msgstr ""
+"Правила для відправників успішно оновлено. Зміни можуть набути чинності "
+"протягом 10 хвилин."
 
 #: www/manage_account.php:481 www/admin.php:1236
 msgid "Sender rules"
-msgstr ""
+msgstr "Правила відправника"
 
 #: www/manage_account.php:482 www/admin.php:1237
 msgid ""
@@ -1155,19 +1204,23 @@ msgid ""
 "matching incoming mail. Whitelisting a sender makes Rspamd bypass all "
 "checks, including virus scanning, for matching mail."
 msgstr ""
+"Введіть одну точну адресу електронної пошти відправника в кожному рядку. "
+"Блокування відправника відхиляє відповідні вхідні листи. Додавання "
+"відправника до білого списку змушує Rspamd обходити всі перевірки, зокрема "
+"сканування на віруси, для відповідних листів."
 
 #: www/manage_account.php:485 www/admin.php:1239
 msgid "Blocked senders"
-msgstr ""
+msgstr "Заблоковані відправники"
 
 #: www/manage_account.php:489 www/admin.php:1243
 msgid "Whitelisted senders"
-msgstr ""
+msgstr "Відправники з білого списку"
 
 #: www/manage_account.php:492
 msgid "Update sender rules"
-msgstr ""
+msgstr "Оновити правила для відправників"
 
 #: www/manage_account.php www/admin.php
 msgid "Google Feedback Loop ID"
-msgstr ""
+msgstr "Ідентифікатор Google Feedback Loop"
