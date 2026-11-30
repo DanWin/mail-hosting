@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-08 15:47+0200\n"
-"PO-Revision-Date: 2026-11-30 21:05+0000\n"
+"PO-Revision-Date: 2026-11-30 21:09+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Azerbaijani <https://weblate.danwin1210.de/projects/DanWin/"
 "mail-hosting/az/>\n"
@@ -177,6 +177,9 @@ msgid ""
 "Dealing with law enforcement requests related to such incidents consumes a "
 "significant amount of time."
 msgstr ""
+"Zorakılıq təhdidləri və ya hər hansı zərərli məzmun göndərməyin. Belə "
+"hadisələrlə bağlı hüquq-mühafizə orqanlarının sorğularının araşdırılması "
+"xeyli vaxt aparır."
 
 #: www/terms.php:30
 msgid ""
@@ -184,10 +187,14 @@ msgid ""
 "ownership of the account. You could do so by signing an email with the same "
 "PGP key that you use in your account."
 msgstr ""
+"Şifrənizi itirsəniz, hesabın sahibi olduğunuzu sübut edə bilmədiyiniz halda "
+"onu sıfırlamayacağam. Bunu hesabınızda istifadə etdiyiniz eyni PGP açarı ilə "
+"e-poçtu imzalayaraq edə bilərsiniz."
 
 #: www/terms.php:31
 msgid "You are responsible for the security of your account and password."
 msgstr ""
+"Hesabınızın və parolunuzun təhlükəsizliyinə görə məsuliyyət daşıyırsınız."
 
 #: www/terms.php:33
 #, php-format
@@ -195,10 +202,12 @@ msgid ""
 "Your email account has %1$s of disk space by default. If you need more, you "
 "can %2$s, and I will increase it for free."
 msgstr ""
+"E-poçt hesabınızda standart olaraq %1$s disk sahəsi var. Daha çoxuna "
+"ehtiyacınız varsa, %2$s edə bilərsiniz və mən onu pulsuz artıracağam."
 
 #: www/terms.php:33 www/index.php:26
 msgid "contact me"
-msgstr ""
+msgstr "mənimlə əlaqə saxla"
 
 #: www/terms.php:35
 msgid ""
@@ -206,65 +215,74 @@ msgid ""
 "your messages and files for up to 1 week. Up to 100MB of file storage is "
 "available per user."
 msgstr ""
+"XMPP xidməti mesajların arxivləşdirilməsini və HTTP vasitəsilə fayl "
+"yüklənməsini təmin edir; bununla mesajlarınızı və fayllarınızı 1 həftəyədək "
+"saxlaya bilərsiniz. Hər istifadəçi üçün 100 MB-a qədər fayl yaddaşı "
+"mövcuddur."
 
 #: www/terms.php:36
 msgid ""
 "I reserve the right to block or delete your account without prior notice."
 msgstr ""
+"Hesabınızı əvvəlcədən xəbərdarlıq etmədən bloklamaq və ya silmək hüququmu "
+"özümdə saxlayıram."
 
 #: www/terms.php:37
 msgid "I reserve the right to change these terms without prior notice."
 msgstr ""
+"Bu şərtləri əvvəlcədən xəbərdarlıq etmədən dəyişdirmək hüququmu özümə "
+"saxlayıram."
 
 #: www/terms.php:38
 msgid "Continued violations may necessitate the closure of registration."
-msgstr ""
+msgstr "Pozuntular davam edərsə, qeydiyyatın bağlanması zəruri ola bilər."
 
 #: www/register.php:18 www/register.php:103
 #, php-format
 msgid "Registration is disabled due to too many violations of the %s"
-msgstr ""
+msgstr "Qeydiyyat %s-nin çoxsaylı pozuntularına görə deaktiv edilib"
 
 #: www/register.php:18 www/register.php:103 www/register.php:124
 msgid "Terms of Service"
-msgstr ""
+msgstr "Xidmət şərtləri"
 
 #: www/register.php:22
 msgid "Invalid CSRF token"
-msgstr ""
+msgstr "Yanlış CSRF tokeni"
 
 #: www/register.php:26 www/manage_account.php:43
 msgid "Invalid captcha"
-msgstr ""
+msgstr "Yanlış captcha"
 
 #: www/register.php:31
 msgid "Invalid username. It may not contain a +, ', \" or /."
 msgstr ""
+"İstifadəçi adı yanlışdır. O, +, ', \" və ya / simvollarını ehtiva edə bilməz."
 
 #: www/register.php:37 www/manage_account.php:100 www/admin.php:175
 #: www/admin.php:341
 msgid "Passwords empty or don't match"
-msgstr ""
+msgstr "Parollar boşdur və ya uyğun gəlmir"
 
 #: www/register.php:48
 msgid "The domain you specified is not allowed"
-msgstr ""
+msgstr "Göstərdiyiniz domenə icazə verilmir"
 
 #: www/register.php:53
 msgid "The email address you specified is not valid"
-msgstr ""
+msgstr "Göstərdiyiniz e-poçt ünvanı etibarlı deyil"
 
 #: www/register.php:56
 msgid "The username you specified is reserved"
-msgstr ""
+msgstr "Göstərdiyiniz istifadəçi adı rezerv edilib"
 
 #: www/register.php:66 www/admin.php:310
 msgid "Sorry, this user already exists"
-msgstr ""
+msgstr "Təəssüf ki, bu istifadəçi artıq mövcuddur"
 
 #: www/register.php:74 www/admin.php:331
 msgid "Successfully created new mailbox!"
-msgstr ""
+msgstr "Yeni poçt qutusu uğurla yaradıldı!"
 
 #: www/register.php:82 www/register.php:91 www/register.php:95
 msgid "E-Mail and XMPP - Register"
