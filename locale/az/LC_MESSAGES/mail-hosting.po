@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-08 15:47+0200\n"
-"PO-Revision-Date: 2026-11-30 21:09+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-12-01 00:49+0000\n"
+"Last-Translator: Nix Hartogh <nix@nixie.online>\n"
 "Language-Team: Azerbaijani <https://weblate.danwin1210.de/projects/DanWin/"
 "mail-hosting/az/>\n"
 "Language: az\n"
@@ -615,7 +615,7 @@ msgstr "Daxil ol"
 
 #: www/manage_account.php:283
 msgid "Settings"
-msgstr "Ayarlar"
+msgstr "Tənzimləmələr"
 
 #: www/manage_account.php:284
 msgid "Delivery"
@@ -997,7 +997,7 @@ msgstr "Hesabı redaktə et"
 
 #: www/admin.php:477 www/admin.php:626 www/admin.php:716 www/admin.php:810
 msgid "Disabled"
-msgstr "Deaktiv"
+msgstr "Əlil"
 
 #: www/admin.php:478 www/admin.php:632 www/admin.php:717 www/admin.php:814
 #: www/admin.php:920
