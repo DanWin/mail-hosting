@@ -566,16 +566,16 @@ function validate_email_list( array $targets, string &$msg = '' ): string
 
 function check_domain_access( string &$email, string &$msg = '' ): bool
 {
+	$db = get_db_instance();
+	$parser = new EmailParser( new EmailLexer() );
+	$parser->parse( $email );
+	$domain = $parser->getDomainPart();
 	if ( ! $_SESSION[ 'email_admin_superadmin' ] ) {
-		$db = get_db_instance();
-		$parser = new EmailParser( new EmailLexer() );
-		$parser->parse( $email );
-		$domain = $parser->getDomainPart();
 		$stmt = $db->prepare( 'SELECT target_domain FROM alias_domain WHERE alias_domain = ? AND active=1;' );
 		$stmt->execute( [ $domain ] );
 		if ( $tmp = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 			$domain = $tmp[ 'target_domain' ];
-			$email = preg_replace( '~@[^@+]$~iu', "@$domain", $email );
+			$email = preg_replace( '~@[^@+]+$~iu', "@$domain", $email );
 		}
 		$managed_domains = [];
 		$stmt = $db->prepare( 'SELECT domain FROM domain_admins WHERE username = ?;' );
@@ -587,8 +587,24 @@ function check_domain_access( string &$email, string &$msg = '' ): bool
 			$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('You are not allowed to manage this domain.')).'</div>';
 			return false;
 		}
+		return true;
 	}
-	return true;
+	// check domain exists for superadmin
+	$utf8_domain = idn_to_utf8( $domain, IDNA_NONTRANSITIONAL_TO_UNICODE );
+	$ascii_domain = idn_to_ascii( $domain, IDNA_NONTRANSITIONAL_TO_ASCII );
+	if ( ! is_string( $utf8_domain ) || ! is_string( $ascii_domain ) ) {
+		return false;
+	}
+	$stmt = $db->prepare( 'SELECT domain FROM domain WHERE domain = ?;' );
+	$stmt->execute( [ $utf8_domain ] );
+	$existing_domain = $stmt->fetchColumn();
+	if ( is_string( $existing_domain ) ) {
+		return true;
+	}
+	$stmt = $db->prepare( 'SELECT d.domain FROM alias_domain AS ad INNER JOIN domain AS d ON d.domain = ad.target_domain WHERE ad.alias_domain IN (?, ?) AND ad.active = 1 LIMIT 1;' );
+	$stmt->execute( [ $utf8_domain, $ascii_domain ] );
+	$existing_domain = $stmt->fetchColumn();
+	return is_string( $existing_domain );
 }
 
 function check_email_valid( string $email, string &$msg = '' ): bool

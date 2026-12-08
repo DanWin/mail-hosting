@@ -307,14 +307,15 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 					$stmt->execute( [ $active, $_POST[ 'alias_domain' ] ] );
 					$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully updated alias domain.')).'</div>';
 				}
-			} elseif ( $_POST[ 'action' ] === 'save_new_domain' && ! empty( $_POST[ 'domain' ] ) && $_SESSION[ 'email_admin_superadmin' ] ) {
+			} elseif ( $_POST[ 'action' ] === 'save_new_domain' && isset( $_POST[ 'domain' ] ) && is_string( $_POST[ 'domain' ] ) && trim( $_POST[ 'domain' ] ) !== '' && $_SESSION[ 'email_admin_superadmin' ] ) {
+				$domain = trim( $_POST[ 'domain' ] );
 				$stmt = $db->prepare( 'SELECT null FROM domain WHERE domain = ? UNION SELECT null FROM alias_domain WHERE alias_domain = ?;' );
-				$stmt->execute( [ $_POST[ 'domain' ], $_POST[ 'domain' ] ] );
+				$stmt->execute( [ $domain, $domain ] );
 				if ( $stmt->fetch() ) {
-					$msg .= '<div class="red" role="alert">'.sprintf(htmlspecialchars(_('Oops, it looks like the domain "%s" already exists.')), htmlspecialchars( $_POST[ 'domain' ] ) ).'</div>';
+					$msg .= '<div class="red" role="alert">'.sprintf(htmlspecialchars(_('Oops, it looks like the domain "%s" already exists.')), htmlspecialchars( $domain ) ).'</div>';
 				} else {
-					$ascii_domain = idn_to_ascii($_POST['domain'], IDNA_NONTRANSITIONAL_TO_ASCII);
-					$utf8_domain = idn_to_utf8($_POST['domain'], IDNA_NONTRANSITIONAL_TO_UNICODE);
+					$ascii_domain = idn_to_ascii( $domain, IDNA_NONTRANSITIONAL_TO_ASCII );
+					$utf8_domain = idn_to_utf8( $domain, IDNA_NONTRANSITIONAL_TO_UNICODE );
 					$active = isset( $_POST[ 'active' ] ) ? 1 : 0;
 					$dkim = null;
 					try {
