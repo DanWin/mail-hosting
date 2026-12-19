@@ -151,6 +151,19 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 				$stmt->execute( [ $inactivity_period, $_SESSION[ 'email_user' ] ] );
 				$msg .= '<div class="green" role="status">'.htmlspecialchars(_('Successfully updated the inactivity period.')).'</div>';
 			}
+		} elseif ( ! empty( $_SESSION[ 'email_user' ] ) && $_POST[ 'action' ] === 'update_retention_periods' ) {
+			$sent_days = filter_var( $_POST[ 'mail_delete_sent_days' ] ?? null, FILTER_VALIDATE_INT );
+			$inbox_days = filter_var( $_POST[ 'mail_delete_inbox_days' ] ?? null, FILTER_VALIDATE_INT );
+			if (
+				! in_array( $sent_days, RETENTION_PERIOD_DAYS, true )
+				|| ! in_array( $inbox_days, RETENTION_PERIOD_DAYS, true )
+			) {
+				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Please select valid retention periods.')).'</div>';
+			} else {
+				$stmt = $db->prepare( 'UPDATE mailbox SET mail_delete_sent_days = ?, mail_delete_inbox_days = ? WHERE username = ? AND active = 1;' );
+				$stmt->execute( [ $sent_days, $inbox_days, $_SESSION[ 'email_user' ] ] );
+				$msg .= '<div class="green" role="status">'.htmlspecialchars(_('Successfully updated data retention settings.')).'</div>';
+			}
 		} elseif ( ! empty( $_SESSION[ 'email_user' ] ) && $_POST[ 'action' ] === 'update_spam_settings' ) {
 			$spam_reject_score = filter_var( $_POST[ 'spam_reject_score' ] ?? null, FILTER_VALIDATE_INT );
 			if ( ! in_array( $spam_reject_score, SPAM_REJECT_SCORE_OPTIONS, true ) ) {
@@ -416,7 +429,7 @@ if ( empty( $_SESSION[ 'email_user' ] ) ) { ?>
 		$aliases = explode( ',', $tmp[ 'goto' ] );
 	}
 	$aliases_to = implode( "\n", array_diff( $aliases, [ $_SESSION[ 'email_user' ] ] ) );
-	$stmt = $db->prepare( 'SELECT enforce_tls_in, enforce_tls_out, inactivity_period, spam_reject_score, blocked_senders, whitelisted_senders FROM mailbox WHERE username = ?;' );
+	$stmt = $db->prepare( 'SELECT enforce_tls_in, enforce_tls_out, inactivity_period, spam_reject_score, mail_delete_sent_days, mail_delete_inbox_days, blocked_senders, whitelisted_senders FROM mailbox WHERE username = ?;' );
 	$stmt->execute( [ $_SESSION[ 'email_user' ] ] );
 	$mailbox_options = $stmt->fetch( PDO::FETCH_ASSOC );
 	?>
@@ -550,6 +563,33 @@ if ( empty( $_SESSION[ 'email_user' ] ) ) { ?>
             </div>
         </div>
         <button name="action" value="update_inactivity_period" type="submit"><?php echo htmlspecialchars(_('Update inactivity period')); ?></button>
+    </form>
+
+    <form class="form_limit" action="manage_account.php" method="post">
+        <h3><?php echo htmlspecialchars(_('Automatic data deletion')); ?></h3>
+        <p><?php echo htmlspecialchars(_('Optionally delete older messages or XMPP uploads automatically. Set to "Never" to disable automatic deletion.')); ?></p>
+        <input type="hidden" name="csrf_token" value="<?php echo $_SESSION[ 'csrf_token' ]; ?>">
+        <div class="row">
+            <div class="col"><label for="mail_delete_sent_days"><?php echo htmlspecialchars(_('Mail: Delete Sent older than')); ?></label></div>
+            <div class="col">
+                <select name="mail_delete_sent_days" id="mail_delete_sent_days">
+					<?php foreach ( RETENTION_PERIOD_DAYS as $days ) { ?>
+                        <option value="<?php echo $days; ?>"<?php echo (int) $mailbox_options[ 'mail_delete_sent_days' ] === $days ? ' selected' : ''; ?>><?php echo $days === 0 ? htmlspecialchars(_('Never')) : htmlspecialchars( sprintf( _('%d days'), $days ) ); ?></option>
+					<?php } ?>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col"><label for="mail_delete_inbox_days"><?php echo htmlspecialchars(_('Mail: Delete Inbox older than')); ?></label></div>
+            <div class="col">
+                <select name="mail_delete_inbox_days" id="mail_delete_inbox_days">
+					<?php foreach ( RETENTION_PERIOD_DAYS as $days ) { ?>
+                        <option value="<?php echo $days; ?>"<?php echo (int) $mailbox_options[ 'mail_delete_inbox_days' ] === $days ? ' selected' : ''; ?>><?php echo $days === 0 ? htmlspecialchars(_('Never')) : htmlspecialchars( sprintf( _('%d days'), $days ) ); ?></option>
+					<?php } ?>
+                </select>
+            </div>
+        </div>
+        <button name="action" value="update_retention_periods" type="submit"><?php echo htmlspecialchars(_('Update retention settings')); ?></button>
     </form>
 
     <form class="form_limit" action="manage_account.php" method="post">
