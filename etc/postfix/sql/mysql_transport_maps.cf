@@ -2,4 +2,4 @@ user = postfix_readonly
 password = YOUR_PASSWORD
 hosts = localhost
 dbname = postfix
-query = SELECT ':' FROM domain WHERE domain='%d' AND active = '1'
+query = SELECT ':' FROM domain WHERE domain='%d' AND active = '1' AND send_only = '0'

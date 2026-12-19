@@ -291,8 +291,9 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 					$msg .= '<div class="red" role="alert">'.sprintf(htmlspecialchars(_('Oops, it looks like the domain "%s" doesn\'t exists.')), htmlspecialchars( $_POST[ 'domain' ] ) ).'</div>';
 				} else {
 					$active = isset( $_POST[ 'active' ] ) ? 1 : 0;
-					$stmt = $db->prepare( 'UPDATE domain SET active = ?, modified = NOW() WHERE domain = ?;' );
-					$stmt->execute( [ $active, $_POST[ 'domain' ] ] );
+					$send_only = isset( $_POST[ 'send_only' ] ) ? 1 : 0;
+					$stmt = $db->prepare( 'UPDATE domain SET active = ?, send_only = ?, modified = NOW() WHERE domain = ?;' );
+					$stmt->execute( [ $active, $send_only, $_POST[ 'domain' ] ] );
 					$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully updated domain.')).'</div>';
 					$msg .= sync_admin_dkim_keys_alert();
 				}
@@ -317,6 +318,7 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 					$ascii_domain = idn_to_ascii( $domain, IDNA_NONTRANSITIONAL_TO_ASCII );
 					$utf8_domain = idn_to_utf8( $domain, IDNA_NONTRANSITIONAL_TO_UNICODE );
 					$active = isset( $_POST[ 'active' ] ) ? 1 : 0;
+					$send_only = isset( $_POST[ 'send_only' ] ) ? 1 : 0;
 					$dkim = null;
 					try {
 						$dkim = generate_rsa_dkim_key();
@@ -325,8 +327,8 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 						$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Unable to generate a DKIM key for the new domain.')).'</div>';
 					}
 					if ( $dkim !== null ) {
-						$stmt = $db->prepare( 'INSERT INTO domain (active, domain, dkim_key, dkim_selector, created, modified) VALUES (?, ?, ?, ?, NOW(), NOW());' );
-						$stmt->execute( [ $active, $utf8_domain, $dkim[ 'key' ], $dkim[ 'selector' ] ] );
+						$stmt = $db->prepare( 'INSERT INTO domain (active, send_only, domain, dkim_key, dkim_selector, created, modified) VALUES (?, ?, ?, ?, ?, NOW(), NOW());' );
+						$stmt->execute( [ $active, $send_only, $utf8_domain, $dkim[ 'key' ], $dkim[ 'selector' ] ] );
 						if($ascii_domain !== $utf8_domain){
 							$stmt = $db->prepare( 'INSERT INTO alias_domain (active, alias_domain, target_domain, created, modified) VALUES (1, ?, ?, NOW(), NOW());' );
 							$stmt->execute( [ $ascii_domain, $utf8_domain ] );
@@ -957,7 +959,7 @@ function send_manage_domains(): void
 	}
 	$total = (int) $countStmt->fetchColumn();
 	$totalPages = max( 1, (int) ceil( $total / ADMIN_LIST_PAGE_SIZE ) );
-	$stmt = $db->prepare( 'SELECT domain, modified, active FROM domain' . $search_clause . ' ORDER BY domain LIMIT :limit OFFSET :offset;' );
+	$stmt = $db->prepare( 'SELECT domain, modified, active, send_only FROM domain' . $search_clause . ' ORDER BY domain LIMIT :limit OFFSET :offset;' );
 	if ( $search_pattern !== null ) {
 		$stmt->bindValue( ':search', $search_pattern, PDO::PARAM_STR );
 	}
@@ -982,7 +984,7 @@ function send_manage_domains(): void
 		while ( $tmp = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 			$active = _('Disabled');
 			if ( $tmp[ 'active' ] === 1 ) {
-				$active = _('Active');
+				$active = ( (int) $tmp[ 'send_only' ] === 1 ) ? _('Active (send-only)') : _('Active');
 			} elseif ( $tmp[ 'active' ] === -1 ) {
 				$active = _('Deleting');
 			}
@@ -1010,6 +1012,9 @@ function send_new_domain(): void
             <div class="col"><label><input type="checkbox" name="active" value="1"><?php echo htmlspecialchars(_('Active')); ?></label></div>
         </div>
         <div class="row">
+            <div class="col"><label><input type="checkbox" name="send_only" value="1"><?php echo htmlspecialchars(_('Send-only domain (deliver mail via MX records instead of local mailboxes)')); ?></label></div>
+        </div>
+        <div class="row">
             <div class="col">
                 <button name="action" value="save_new_domain" type="submit"><?php echo htmlspecialchars(_('Add domain')); ?></button>
             </div>
@@ -1021,7 +1026,7 @@ function send_new_domain(): void
 function send_edit_domain(): void
 {
 	$db = get_db_instance();
-	$stmt = $db->prepare( 'SELECT domain, active, dkim_key, dkim_selector FROM domain WHERE domain = ?;' );
+	$stmt = $db->prepare( 'SELECT domain, active, send_only, dkim_key, dkim_selector FROM domain WHERE domain = ?;' );
 	$stmt->execute( [ $_POST[ 'domain' ] ] );
 	if ( $admin = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 		?>
@@ -1032,6 +1037,11 @@ function send_edit_domain(): void
             <div class="row">
                 <div class="col"><label><input type="checkbox" name="active"
                                                value="1"<?php echo $admin[ 'active' ] ? ' checked' : ''; ?>><?php echo htmlspecialchars(_('Active')); ?></label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col"><label><input type="checkbox" name="send_only"
+                                               value="1"<?php echo $admin[ 'send_only' ] ? ' checked' : ''; ?>><?php echo htmlspecialchars(_('Send-only domain (deliver mail via MX records instead of local mailboxes)')); ?></label>
                 </div>
             </div>
 			<?php if(!str_ends_with( $admin[ 'domain' ], '.onion' )) { ?>
