@@ -154,14 +154,18 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 		} elseif ( ! empty( $_SESSION[ 'email_user' ] ) && $_POST[ 'action' ] === 'update_retention_periods' ) {
 			$sent_days = filter_var( $_POST[ 'mail_delete_sent_days' ] ?? null, FILTER_VALIDATE_INT );
 			$inbox_days = filter_var( $_POST[ 'mail_delete_inbox_days' ] ?? null, FILTER_VALIDATE_INT );
+			$trash_days = filter_var( $_POST[ 'mail_delete_trash_days' ] ?? null, FILTER_VALIDATE_INT );
+			$junk_days = filter_var( $_POST[ 'mail_delete_junk_days' ] ?? null, FILTER_VALIDATE_INT );
 			if (
 				! in_array( $sent_days, RETENTION_PERIOD_DAYS, true )
 				|| ! in_array( $inbox_days, RETENTION_PERIOD_DAYS, true )
+				|| ! in_array( $trash_days, RETENTION_PERIOD_DAYS, true )
+				|| ! in_array( $junk_days, RETENTION_PERIOD_DAYS, true )
 			) {
 				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Please select valid retention periods.')).'</div>';
 			} else {
-				$stmt = $db->prepare( 'UPDATE mailbox SET mail_delete_sent_days = ?, mail_delete_inbox_days = ? WHERE username = ? AND active = 1;' );
-				$stmt->execute( [ $sent_days, $inbox_days, $_SESSION[ 'email_user' ] ] );
+				$stmt = $db->prepare( 'UPDATE mailbox SET mail_delete_sent_days = ?, mail_delete_inbox_days = ?, mail_delete_trash_days = ?, mail_delete_junk_days = ? WHERE username = ? AND active = 1;' );
+				$stmt->execute( [ $sent_days, $inbox_days, $trash_days, $junk_days, $_SESSION[ 'email_user' ] ] );
 				$msg .= '<div class="green" role="status">'.htmlspecialchars(_('Successfully updated data retention settings.')).'</div>';
 			}
 		} elseif ( ! empty( $_SESSION[ 'email_user' ] ) && $_POST[ 'action' ] === 'update_spam_settings' ) {
@@ -429,7 +433,7 @@ if ( empty( $_SESSION[ 'email_user' ] ) ) { ?>
 		$aliases = explode( ',', $tmp[ 'goto' ] );
 	}
 	$aliases_to = implode( "\n", array_diff( $aliases, [ $_SESSION[ 'email_user' ] ] ) );
-	$stmt = $db->prepare( 'SELECT enforce_tls_in, enforce_tls_out, inactivity_period, spam_reject_score, mail_delete_sent_days, mail_delete_inbox_days, blocked_senders, whitelisted_senders FROM mailbox WHERE username = ?;' );
+	$stmt = $db->prepare( 'SELECT enforce_tls_in, enforce_tls_out, inactivity_period, spam_reject_score, mail_delete_sent_days, mail_delete_inbox_days, mail_delete_trash_days, mail_delete_junk_days, blocked_senders, whitelisted_senders FROM mailbox WHERE username = ?;' );
 	$stmt->execute( [ $_SESSION[ 'email_user' ] ] );
 	$mailbox_options = $stmt->fetch( PDO::FETCH_ASSOC );
 	?>
@@ -585,6 +589,26 @@ if ( empty( $_SESSION[ 'email_user' ] ) ) { ?>
                 <select name="mail_delete_inbox_days" id="mail_delete_inbox_days">
 					<?php foreach ( RETENTION_PERIOD_DAYS as $days ) { ?>
                         <option value="<?php echo $days; ?>"<?php echo (int) $mailbox_options[ 'mail_delete_inbox_days' ] === $days ? ' selected' : ''; ?>><?php echo $days === 0 ? htmlspecialchars(_('Never')) : htmlspecialchars( sprintf( _('%d days'), $days ) ); ?></option>
+					<?php } ?>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col"><label for="mail_delete_trash_days"><?php echo htmlspecialchars(_('Mail: Delete Trash older than')); ?></label></div>
+            <div class="col">
+                <select name="mail_delete_trash_days" id="mail_delete_trash_days">
+					<?php foreach ( RETENTION_PERIOD_DAYS as $days ) { ?>
+                        <option value="<?php echo $days; ?>"<?php echo (int) $mailbox_options[ 'mail_delete_trash_days' ] === $days ? ' selected' : ''; ?>><?php echo $days === 0 ? htmlspecialchars(_('Never')) : htmlspecialchars( sprintf( _('%d days'), $days ) ); ?></option>
+					<?php } ?>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col"><label for="mail_delete_junk_days"><?php echo htmlspecialchars(_('Mail: Delete Junk older than')); ?></label></div>
+            <div class="col">
+                <select name="mail_delete_junk_days" id="mail_delete_junk_days">
+					<?php foreach ( RETENTION_PERIOD_DAYS as $days ) { ?>
+                        <option value="<?php echo $days; ?>"<?php echo (int) $mailbox_options[ 'mail_delete_junk_days' ] === $days ? ' selected' : ''; ?>><?php echo $days === 0 ? htmlspecialchars(_('Never')) : htmlspecialchars( sprintf( _('%d days'), $days ) ); ?></option>
 					<?php } ?>
                 </select>
             </div>

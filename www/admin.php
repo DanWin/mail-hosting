@@ -406,8 +406,12 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 					$valid_spam_settings = in_array( $spam_reject_score, SPAM_REJECT_SCORE_OPTIONS, true );
 					$mail_delete_sent_days = filter_var( $_POST[ 'mail_delete_sent_days' ] ?? null, FILTER_VALIDATE_INT );
 					$mail_delete_inbox_days = filter_var( $_POST[ 'mail_delete_inbox_days' ] ?? null, FILTER_VALIDATE_INT );
+					$mail_delete_trash_days = filter_var( $_POST[ 'mail_delete_trash_days' ] ?? null, FILTER_VALIDATE_INT );
+					$mail_delete_junk_days = filter_var( $_POST[ 'mail_delete_junk_days' ] ?? null, FILTER_VALIDATE_INT );
 					$valid_retention_settings = in_array( $mail_delete_sent_days, RETENTION_PERIOD_DAYS, true )
-						&& in_array( $mail_delete_inbox_days, RETENTION_PERIOD_DAYS, true );
+						&& in_array( $mail_delete_inbox_days, RETENTION_PERIOD_DAYS, true )
+						&& in_array( $mail_delete_trash_days, RETENTION_PERIOD_DAYS, true )
+						&& in_array( $mail_delete_junk_days, RETENTION_PERIOD_DAYS, true );
 					$blocked_senders = is_string( $_POST[ 'blocked_senders' ] ?? null ) ? parse_sender_address_list( $_POST[ 'blocked_senders' ] ) : null;
 					$whitelisted_senders = is_string( $_POST[ 'whitelisted_senders' ] ?? null ) ? parse_sender_address_list( $_POST[ 'whitelisted_senders' ] ) : null;
 					$valid_sender_addresses = $blocked_senders !== null && $whitelisted_senders !== null;
@@ -432,8 +436,8 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 						$stmt->execute( [ $alias_goto, ( isset( $_POST[ 'enforce_tls_in' ] ) ? 1 : 0 ), ( isset( $_POST[ 'active' ] ) ? 1 : 0 ), $_POST[ 'user' ] ] );
 						$stmt = $db->prepare( 'UPDATE alias SET active = ? WHERE identity = ?;' );
 						$stmt->execute( [ ( isset( $_POST[ 'active' ] ) ? 1 : 0 ), $_POST[ 'user' ] ] );
-						$stmt = $db->prepare( 'UPDATE mailbox SET enforce_tls_in = ?, enforce_tls_out = ?, active = ?, trusted = ?, quota = ?, inactivity_period = ?, spam_reject_score = ?, mail_delete_sent_days = ?, mail_delete_inbox_days = ?, blocked_senders = ?, whitelisted_senders = ?, modified = NOW() WHERE username = ?;' );
-						$stmt->execute( [ ( isset( $_POST[ 'enforce_tls_in' ] ) ? 1 : 0 ), ( isset( $_POST[ 'enforce_tls_out' ] ) ? 1 : 0 ), ( isset( $_POST[ 'active' ] ) ? 1 : 0 ), ( isset( $_POST[ 'trusted' ] ) ? 1 : 0 ), DEFAULT_QUOTA, $inactivity_period, $spam_reject_score, $mail_delete_sent_days, $mail_delete_inbox_days, implode( "\n", $blocked_senders ), implode( "\n", $whitelisted_senders ), $_POST[ 'user' ] ] );
+						$stmt = $db->prepare( 'UPDATE mailbox SET enforce_tls_in = ?, enforce_tls_out = ?, active = ?, trusted = ?, quota = ?, inactivity_period = ?, spam_reject_score = ?, mail_delete_sent_days = ?, mail_delete_inbox_days = ?, mail_delete_trash_days = ?, mail_delete_junk_days = ?, blocked_senders = ?, whitelisted_senders = ?, modified = NOW() WHERE username = ?;' );
+						$stmt->execute( [ ( isset( $_POST[ 'enforce_tls_in' ] ) ? 1 : 0 ), ( isset( $_POST[ 'enforce_tls_out' ] ) ? 1 : 0 ), ( isset( $_POST[ 'active' ] ) ? 1 : 0 ), ( isset( $_POST[ 'trusted' ] ) ? 1 : 0 ), DEFAULT_QUOTA, $inactivity_period, $spam_reject_score, $mail_delete_sent_days, $mail_delete_inbox_days, $mail_delete_trash_days, $mail_delete_junk_days, implode( "\n", $blocked_senders ), implode( "\n", $whitelisted_senders ), $_POST[ 'user' ] ] );
 						$msg .= '<div class="green" role="status">'.htmlspecialchars(_('Successfully updated mailbox.')).'</div>';
 					}
 				}
@@ -1441,7 +1445,7 @@ function send_new_mailbox(): void
 function send_edit_mailbox(): void
 {
 	$db = get_db_instance();
-	$stmt = $db->prepare( 'SELECT a.goto, m.active, m.trusted, m.enforce_tls_in, m.enforce_tls_out, m.inactivity_period, m.spam_reject_score, m.mail_delete_sent_days, m.mail_delete_inbox_days, m.blocked_senders, m.whitelisted_senders, m.feedback_id FROM alias AS a INNER JOIN mailbox AS m ON (m.username=a.address) WHERE m.username = ?;' );
+	$stmt = $db->prepare( 'SELECT a.goto, m.active, m.trusted, m.enforce_tls_in, m.enforce_tls_out, m.inactivity_period, m.spam_reject_score, m.mail_delete_sent_days, m.mail_delete_inbox_days, m.mail_delete_trash_days, m.mail_delete_junk_days, m.blocked_senders, m.whitelisted_senders, m.feedback_id FROM alias AS a INNER JOIN mailbox AS m ON (m.username=a.address) WHERE m.username = ?;' );
 	$stmt->execute( [ $_REQUEST[ 'user' ] ] );
 	if ( $email = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 		$aliases = explode( ',', $email[ 'goto' ] );
@@ -1525,6 +1529,26 @@ function send_edit_mailbox(): void
                     <select name="mail_delete_inbox_days" id="mail_delete_inbox_days">
 						<?php foreach ( RETENTION_PERIOD_DAYS as $days ) { ?>
                             <option value="<?php echo $days; ?>"<?php echo (int) $email[ 'mail_delete_inbox_days' ] === $days ? ' selected' : ''; ?>><?php echo $days === 0 ? htmlspecialchars(_('Never')) : htmlspecialchars( sprintf( _('%d days'), $days ) ); ?></option>
+						<?php } ?>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col"><label for="mail_delete_trash_days"><?php echo htmlspecialchars(_('Mail: Delete Trash older than')); ?></label></div>
+                <div class="col">
+                    <select name="mail_delete_trash_days" id="mail_delete_trash_days">
+						<?php foreach ( RETENTION_PERIOD_DAYS as $days ) { ?>
+                            <option value="<?php echo $days; ?>"<?php echo (int) $email[ 'mail_delete_trash_days' ] === $days ? ' selected' : ''; ?>><?php echo $days === 0 ? htmlspecialchars(_('Never')) : htmlspecialchars( sprintf( _('%d days'), $days ) ); ?></option>
+						<?php } ?>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col"><label for="mail_delete_junk_days"><?php echo htmlspecialchars(_('Mail: Delete Junk older than')); ?></label></div>
+                <div class="col">
+                    <select name="mail_delete_junk_days" id="mail_delete_junk_days">
+						<?php foreach ( RETENTION_PERIOD_DAYS as $days ) { ?>
+                            <option value="<?php echo $days; ?>"<?php echo (int) $email[ 'mail_delete_junk_days' ] === $days ? ' selected' : ''; ?>><?php echo $days === 0 ? htmlspecialchars(_('Never')) : htmlspecialchars( sprintf( _('%d days'), $days ) ); ?></option>
 						<?php } ?>
                     </select>
                 </div>
