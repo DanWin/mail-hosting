@@ -199,6 +199,7 @@ _imaps._tcp	IN	SRV	0 0 993 yourdomain.
 _pop3._tcp	IN	SRV	0 0 110 yourdomain.
 _pop3s._tcp	IN	SRV	0 0 995 yourdomain.
 _submission._tcp	IN	SRV	0 0 587 yourdomain.
+_submissions._tcp	IN	SRV	0 0 465 yourdomain.
 @	IN	MX	0 yourdomain.
 @	IN	A	your.ip.v4.address
 @	IN	AAAA	your:ip:v6:address
@@ -208,6 +209,8 @@ mta-sts	IN	A	your.ip.v4.address
 mta-sts	IN	AAAA	your:ip:v6:address
 autoconfig	IN	A	your.ip.v4.address
 autoconfig	IN	AAAA	your:ip:v6:address
+autocdiscover	IN	A	your.ip.v4.address
+autocdiscover	IN	AAAA	your:ip:v6:address
 conference	IN	A	your.ip.v4.address
 conference	IN	AAAA	your:ip:v6:address
 proxy	IN	A	your.ip.v4.address
