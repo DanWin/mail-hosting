@@ -1391,7 +1391,10 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	$check_dns( '_smtp._tls.' . $domain, DNS_TXT, [ 'v=TLSRPTv1', 'rua=mailto:' . $postmaster_email ], 'TLSRPT record', null, 'v=TLSRPTv1', 'v=TLSRPTv1; rua=mailto:' . $postmaster_email );
 	
 	// SRV records
-	$check_dns( '_imaps._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 993 ] ], 'IMAPS SRV record', null, null, '0 0 993 ' . SERVER_MX . '.' );
+	$check_dns( '_imap._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 143 ] ], 'IMAP SRV record', null, null, '0 0 143 ' . SERVER_MX . '.' );
+	$check_dns( '_imaps._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 993 ] ], 'IMAPS SRV record', null, null, '0 0 993 ' . SERVER_MX . '.' );#
+	$check_dns( '_pop3._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 110 ] ], 'POP3 SRV record', null, null, '0 0 110 ' . SERVER_MX . '.' );
+	$check_dns( '_pop3s._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 995 ] ], 'POP3S SRV record', null, null, '0 0 995 ' . SERVER_MX . '.' );
 	$check_dns( '_submission._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 587 ] ], 'Submission SRV record', null, null, '0 0 587 ' . SERVER_MX . '.' );
 	
 	// MX record
