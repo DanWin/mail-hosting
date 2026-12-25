@@ -1412,18 +1412,18 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
     <style>
 		.dns-check-table { border-collapse:collapse; width:100%; table-layout:fixed; }
 		.dns-check-table th, .dns-check-table td { padding:8px; border:1px solid #ddd; vertical-align:top; overflow-wrap:break-word; word-wrap:break-word; }
-		.dns-check-table th:nth-child(1), .dns-check-table td:nth-child(1) { width:15%; }
-		.dns-check-table th:nth-child(2), .dns-check-table td:nth-child(2) { width:20%; }
-		.dns-check-table th:nth-child(3), .dns-check-table td:nth-child(3) { width:10%; }
-		.dns-check-table th:nth-child(4), .dns-check-table td:nth-child(4) { width:35%; }
-		.dns-check-table th:nth-child(5), .dns-check-table td:nth-child(5) { width:20%; }
+		.dns-check-table th:nth-child(1), .dns-check-table td:nth-child(1) { width:20%; }
+		.dns-check-table th:nth-child(2), .dns-check-table td:nth-child(2) { width:25%; }
+		.dns-check-table th:nth-child(3), .dns-check-table td:nth-child(3) { width:15%; }
+		.dns-check-table th:nth-child(4), .dns-check-table td:nth-child(4) { width:40%; }
 		.dns-check-table code { display:block; white-space:normal; word-break:break-all; }
+		.dns-check-table thead tr { background:#f5f5f5; }
 		.dns-status-ok { color:#4CAF50; font-weight:bold; }
 		.dns-status-missing { color:#f44336; font-weight:bold; }
+		.dns-status-invalid { color:#f44336; font-weight:bold; }
 		.dns-expected { color:#2196F3; }
 		.dns-muted { color:#999; }
-		.dns-validation-error { color:#f44336; }
-		.dns-valid { color:#4CAF50; }
+		.dns-validation-error { color:#f44336; margin-top:5px; }
     </style>
     <table class="dns-check-table">
         <thead>
@@ -1432,7 +1432,6 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
                 <th><?php echo htmlspecialchars(_('Name')); ?></th>
                 <th><?php echo htmlspecialchars(_('Status')); ?></th>
                 <th><?php echo htmlspecialchars(_('Details')); ?></th>
-                <th><?php echo htmlspecialchars(_('Validation')); ?></th>
             </tr>
         </thead>
         <tbody>
@@ -1441,7 +1440,9 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
                 <td><?php echo htmlspecialchars( $check[ 'label' ] ); ?></td>
                 <td><code><?php echo htmlspecialchars( $check[ 'name' ] ); ?></code></td>
                 <td>
-					<?php if ( $check[ 'found' ] ) { ?>
+					<?php if ( ! empty( $check[ 'validation_errors' ] ) ) { ?>
+                        <span class="dns-status-invalid">✗ <?php echo htmlspecialchars(_('Invalid')); ?></span>
+					<?php } elseif ( $check[ 'found' ] ) { ?>
                         <span class="dns-status-ok">✓ <?php echo htmlspecialchars(_('OK')); ?></span>
 					<?php } else { ?>
                         <span class="dns-status-missing">✗ <?php echo htmlspecialchars(_('Missing')); ?></span>
@@ -1458,18 +1459,12 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 					<?php } else { ?>
                         <small class="dns-muted"><?php echo htmlspecialchars(_('No records found')); ?></small>
 					<?php } ?>
-                </td>
-                <td>
 					<?php if ( ! empty( $check[ 'validation_errors' ] ) ) { ?>
                         <div class="dns-validation-error">
 							<?php foreach ( $check[ 'validation_errors' ] as $error ) { ?>
                                 <div>• <?php echo htmlspecialchars( $error ); ?></div>
 							<?php } ?>
                         </div>
-					<?php } elseif ( $check[ 'found' ] && in_array( $check[ 'label' ], [ 'SPF record', 'DMARC record', 'DKIM public key' ], true ) ) { ?>
-                        <span class="dns-valid">✓ <?php echo htmlspecialchars(_('Valid')); ?></span>
-					<?php } else { ?>
-                        <span class="dns-muted">—</span>
 					<?php } ?>
                 </td>
             </tr>
