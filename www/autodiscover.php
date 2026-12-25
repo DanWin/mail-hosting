@@ -68,36 +68,68 @@ echo '<?xml version="1.0" encoding="utf-8"?>' . "\n";
         <Server><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Server>
         <Port>993</Port>
         <Domain><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Domain>
-        <ASpecial>FALSE</ASpecial>
-        <UseSSL>TRUE</UseSSL>
+        <SSL>on</SSL>
+        <Encryption>SSL</Encryption>
         <Authentication>PlainText</Authentication>
+        <AuthRequired>on</AuthRequired>
+        <SPA>off</SPA>
       </Protocol>
       <Protocol>
         <Type>IMAP</Type>
         <Server><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Server>
         <Port>143</Port>
         <Domain><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Domain>
-        <ASpecial>FALSE</ASpecial>
-        <UseSSL>FALSE</UseSSL>
+        <SSL>off</SSL>
+        <Encryption>TLS</Encryption>
         <Authentication>PlainText</Authentication>
+        <AuthRequired>on</AuthRequired>
+        <SPA>off</SPA>
       </Protocol>
       <Protocol>
         <Type>POP3</Type>
         <Server><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Server>
         <Port>995</Port>
         <Domain><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Domain>
-        <ASpecial>FALSE</ASpecial>
-        <UseSSL>TRUE</UseSSL>
+        <SSL>on</SSL>
+        <Encryption>SSL</Encryption>
         <Authentication>PlainText</Authentication>
+        <AuthRequired>on</AuthRequired>
+        <SPA>off</SPA>
+      </Protocol>
+      <Protocol>
+        <Type>POP3</Type>
+        <Server><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Server>
+        <Port>110</Port>
+        <Domain><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Domain>
+        <SSL>off</SSL>
+        <Encryption>TLS</Encryption>
+        <Authentication>PlainText</Authentication>
+        <AuthRequired>on</AuthRequired>
+        <SPA>off</SPA>
       </Protocol>
       <Protocol>
         <Type>SMTP</Type>
         <Server><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Server>
         <Port>587</Port>
         <Domain><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Domain>
-        <ASpecial>FALSE</ASpecial>
-        <UseSSL>TRUE</UseSSL>
+        <SSL>off</SSL>
+        <Encryption>TLS</Encryption>
         <Authentication>PlainText</Authentication>
+        <AuthRequired>on</AuthRequired>
+        <SPA>off</SPA>
+        <UsePOPAuth>on</UsePOPAuth>
+      </Protocol>
+      <Protocol>
+        <Type>SMTP</Type>
+        <Server><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Server>
+        <Port>465</Port>
+        <Domain><?php echo htmlspecialchars( $domain, ENT_XML1 ); ?></Domain>
+        <SSL>on</SSL>
+        <Encryption>SSL</Encryption>
+        <Authentication>PlainText</Authentication>
+        <AuthRequired>on</AuthRequired>
+        <SPA>off</SPA>
+        <UsePOPAuth>on</UsePOPAuth>
       </Protocol>
     </Account>
   </Response>

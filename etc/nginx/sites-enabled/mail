@@ -19,6 +19,7 @@ server {
 	}
 	rewrite /.well-known/openpgpkey/hu /openpgpkey_wkd.php last;
 	rewrite /.well-known/autoconfig/mail/config-v1.1.xml /autoconfig.php last;
+	rewrite /autodiscover/autodiscover.xml /autoconfig.php last;
 	location ~ ^/squirrelmail/.*\.php$ {
 		add_header Content-Security-Policy "base-uri 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; child-src 'self'; default-src 'none'; img-src 'self' data: https://*; frame-ancestors 'self'; form-action 'self'; require-trusted-types-for 'script'" always;
 		add_header X-Content-Type-Options nosniff always;
@@ -64,6 +65,7 @@ server {
 	}
 	rewrite /.well-known/openpgpkey/hu /openpgpkey_wkd.php last;
 	rewrite /.well-known/autoconfig/mail/config-v1.1.xml /autoconfig.php last;
+	rewrite /autodiscover/autodiscover.xml /autoconfig.php last;
 	location ~ ^/squirrelmail/.*\.php$ {
 		add_header Content-Security-Policy "base-uri 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; child-src 'self'; default-src 'none'; img-src 'self' data: https://*; frame-ancestors 'self'; form-action 'self'; require-trusted-types-for 'script'" always;
 		add_header X-Content-Type-Options nosniff always;

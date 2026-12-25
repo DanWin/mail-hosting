@@ -1396,6 +1396,7 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	$check_dns( '_pop3._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 110 ] ], 'POP3 SRV record', null, null, '0 0 110 ' . SERVER_MX . '.' );
 	$check_dns( '_pop3s._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 995 ] ], 'POP3S SRV record', null, null, '0 0 995 ' . SERVER_MX . '.' );
 	$check_dns( '_submission._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 587 ] ], 'Submission SRV record', null, null, '0 0 587 ' . SERVER_MX . '.' );
+	$check_dns( '_autodiscover._tcp.' . $domain, DNS_SRV, [ [ 'target' => 'autodiscover.' . $domain, 'port' => 443 ] ], 'Autodiscover SRV record', null, null, '0 0 443 ' . 'autodiscover.' . $domain . '.' );
 	
 	// MX record
 	$check_dns( $domain, DNS_MX, [ SERVER_MX ], 'MX record', null, null, '0 ' . SERVER_MX . '.' );
