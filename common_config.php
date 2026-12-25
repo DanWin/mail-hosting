@@ -33,6 +33,7 @@ const CLEARNET_SERVER = 'danwin1210.de'; // Clearnet domain of the mail server
 const ONION_SERVER = 'danielas3rtn54uwmofdo3x2bsdifr47huasnmbgqzfrec5ubupvtpid.onion'; // Onion domain of the mail server
 const SERVER_IPV4 = 'YOUR_IPV4_ADDRESS'; // Proxy server IPv4 address for DNS records
 const SERVER_IPV6 = 'YOUR_IPV6_ADDRESS'; // Proxy server IPv6 address for DNS records
+const SERVER_MX = 'YOUR_MX_ADDRESS'; // Proxy server MX address for DNS records
 const DBHOST_PROSODY = 'localhost'; // Database host
 const DBUSER_PROSODY = 'prosody'; // Database user
 const DBPASS_PROSODY = 'YOUR_PASSWORD'; // Database password

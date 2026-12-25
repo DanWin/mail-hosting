@@ -1299,7 +1299,7 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	$checks = [];
 	
 	// Helper to query DNS and compare
-	$check_dns = function( string $name, int $type, array $expected, string $label, ?callable $validator = null ) use ( &$checks ): void {
+	$check_dns = function( string $name, int $type, array $expected, string $label, ?callable $validator = null, ?string $record_identifier = null, ?string $expected_display = null ) use ( &$checks ): void {
 		$records = @dns_get_record( $name, $type );
 		$found = false;
 		$actual_values = [];
@@ -1307,6 +1307,10 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 		if ( is_array( $records ) ) {
 			foreach ( $records as $record ) {
 				if ( $type === DNS_TXT && isset( $record[ 'txt' ] ) ) {
+					// Only process records matching the expected identifier
+					if ( $record_identifier !== null && stripos( $record[ 'txt' ], $record_identifier ) === false ) {
+						continue;
+					}
 					$actual_values[] = $record[ 'txt' ];
 					foreach ( $expected as $exp ) {
 						if ( stripos( $record[ 'txt' ], $exp ) !== false ) {
@@ -1351,6 +1355,7 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 			'label' => $label,
 			'name' => $name,
 			'expected' => $expected,
+			'expected_display' => $expected_display,
 			'actual' => $actual_values,
 			'found' => $found,
 			'validation_errors' => $validation_errors,
@@ -1360,28 +1365,27 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	$postmaster_email = 'postmaster@' . $domain;
 	
 	// TXT records
-	$check_dns( $domain, DNS_TXT, [ 'v=spf1', 'ip4:' . SERVER_IPV4, 'ip6:' . SERVER_IPV6, '-all' ], 'SPF record', 'validate_spf_record' );
-	$check_dns( '_dmarc.' . $domain, DNS_TXT, [ 'v=DMARC1', 'rua=mailto:' . $postmaster_email ], 'DMARC record', 'validate_dmarc_record' );
-	$check_dns( '_adsp._domainkey.' . $domain, DNS_TXT, [ 'dkim=all' ], 'ADSP record' );
-	$check_dns( '_domainkey.' . $domain, DNS_TXT, [ 'o=-', 'r=' . $postmaster_email ], 'DKIM policy record' );
-	$check_dns( '*._report._dmarc.' . $domain, DNS_TXT, [ 'v=DMARC1' ], 'DMARC report record' );
-	$check_dns( '_mta-sts.' . $domain, DNS_TXT, [ 'v=STSv1' ], 'MTA-STS record' );
-	$check_dns( '_smtp._tls.' . $domain, DNS_TXT, [ 'v=TLSRPTv1', 'rua=mailto:' . $postmaster_email ], 'TLSRPT record' );
+	$check_dns( $domain, DNS_TXT, [ 'v=spf1', 'ip4:' . SERVER_IPV4, 'ip6:' . SERVER_IPV6, '-all' ], 'SPF record', 'validate_spf_record', 'v=spf1', 'v=spf1 ip4:' . SERVER_IPV4 . ' ip6:' . SERVER_IPV6 . ' -all' );
+	$check_dns( '_dmarc.' . $domain, DNS_TXT, [ 'v=DMARC1', 'rua=mailto:' . $postmaster_email ], 'DMARC record', 'validate_dmarc_record', 'v=DMARC1', 'v=DMARC1; p=quarantine; adkim=r; aspf=r; fo=1; rua=mailto:' . $postmaster_email . '; ruf=mailto:' . $postmaster_email );
+	$check_dns( '_adsp._domainkey.' . $domain, DNS_TXT, [ 'dkim=all' ], 'ADSP record', null, 'dkim=', 'dkim=all;' );
+	$check_dns( '_domainkey.' . $domain, DNS_TXT, [ 'o=-', 'r=' . $postmaster_email ], 'DKIM policy record', null, 'o=', 'o=-; r=' . $postmaster_email );
+	$check_dns( '_mta-sts.' . $domain, DNS_TXT, [ 'v=STSv1' ], 'MTA-STS record', null, 'v=STSv1', 'v=STSv1; id='.date('Ymdh') );
+	$check_dns( '_smtp._tls.' . $domain, DNS_TXT, [ 'v=TLSRPTv1', 'rua=mailto:' . $postmaster_email ], 'TLSRPT record', null, 'v=TLSRPTv1', 'v=TLSRPTv1; rua=mailto:' . $postmaster_email );
 	
 	// SRV records
-	$check_dns( '_imaps._tcp.' . $domain, DNS_SRV, [ [ 'target' => $domain, 'port' => 993 ] ], 'IMAPS SRV record' );
-	$check_dns( '_submission._tcp.' . $domain, DNS_SRV, [ [ 'target' => $domain, 'port' => 587 ] ], 'Submission SRV record' );
+	$check_dns( '_imaps._tcp.' . $domain, DNS_SRV, [ [ 'target' => $domain, 'port' => 993 ] ], 'IMAPS SRV record', null, null, '0 0 993 ' . $domain . '.' );
+	$check_dns( '_submission._tcp.' . $domain, DNS_SRV, [ [ 'target' => $domain, 'port' => 587 ] ], 'Submission SRV record', null, null, '0 0 587 ' . $domain . '.' );
 	
 	// MX record
-	$check_dns( $domain, DNS_MX, [ $domain ], 'MX record' );
+	$check_dns( $domain, DNS_MX, [ SERVER_MX ], 'MX record', null, null, '0 ' . $domain . '.' );
 	
 	// MTA-STS records
-	$check_dns( 'mta-sts.' . $domain, DNS_A, [ SERVER_IPV4 ], 'A record (mta-sts)' );
-	$check_dns( 'mta-sts.' . $domain, DNS_AAAA, [ SERVER_IPV6 ], 'AAAA record (mta-sts)' );
+	$check_dns( 'mta-sts.' . $domain, DNS_A, [ SERVER_IPV4 ], 'A record (mta-sts)', null, null, SERVER_IPV4 );
+	$check_dns( 'mta-sts.' . $domain, DNS_AAAA, [ SERVER_IPV6 ], 'AAAA record (mta-sts)', null, null, SERVER_IPV6 );
 	
 	// DKIM record
 	if ( $dkim_selector !== '' && $dkim_public_key !== '' ) {
-		$check_dns( $dkim_selector . '._domainkey.' . $domain, DNS_TXT, [ 'v=DKIM1', 'p=' . $dkim_public_key ], 'DKIM public key', 'validate_dkim_record' );
+		$check_dns( $dkim_selector . '._domainkey.' . $domain, DNS_TXT, [ 'v=DKIM1', 'p=' . $dkim_public_key ], 'DKIM public key', 'validate_dkim_record', 'v=DKIM1', 'v=DKIM1; k=rsa; p=' . $dkim_public_key );
 	}
 	
 	?>
@@ -1412,6 +1416,8 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
                 <td>
 					<?php if ( ! empty( $check[ 'actual' ] ) ) { ?>
                         <small><?php echo htmlspecialchars( implode( '; ', $check[ 'actual' ] ) ); ?></small>
+					<?php } elseif ( ! empty( $check[ 'expected_display' ] ) ) { ?>
+                        <small style="color:#2196F3;"><?php echo htmlspecialchars(_('Expected')); ?>: <code><?php echo htmlspecialchars( $check[ 'expected_display' ] ); ?></code></small>
 					<?php } else { ?>
                         <small style="color:#999;"><?php echo htmlspecialchars(_('No records found')); ?></small>
 					<?php } ?>
