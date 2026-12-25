@@ -1324,18 +1324,24 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 							$validation_errors = array_merge( $validation_errors, $errors );
 						}
 					}
-				} elseif ( $type === DNS_MX && isset( $record[ 'mx' ] ) ) {
-					$actual_values[] = $record[ 'mx' ] . ' (priority: ' . $record[ 'pri' ] . ')';
+				} elseif ( $type === DNS_MX && isset( $record[ 'target' ] ) ) {
+					$actual_values[] = $record[ 'target' ] . ' (priority: ' . $record[ 'pri' ] . ')';
 					foreach ( $expected as $exp ) {
-						if ( stripos( $record[ 'mx' ], $exp ) !== false ) {
+						$exp_normalized = rtrim( $exp, '.' );
+						$target_normalized = rtrim( $record[ 'target' ], '.' );
+						if ( strcasecmp( $target_normalized, $exp_normalized ) === 0 ) {
 							$found = true;
 						}
 					}
 				} elseif ( $type === DNS_SRV && isset( $record[ 'target' ] ) ) {
 					$actual_values[] = $record[ 'target' ] . ':' . $record[ 'port' ];
 					foreach ( $expected as $exp ) {
-						if ( is_array( $exp ) && stripos( $record[ 'target' ], $exp[ 'target' ] ) !== false && (int) $record[ 'port' ] === (int) $exp[ 'port' ] ) {
-							$found = true;
+						if ( is_array( $exp ) ) {
+							$exp_target = rtrim( $exp[ 'target' ], '.' );
+							$record_target = rtrim( $record[ 'target' ], '.' );
+							if ( strcasecmp( $record_target, $exp_target ) === 0 && (int) $record[ 'port' ] === (int) $exp[ 'port' ] ) {
+								$found = true;
+							}
 						}
 					}
 				} elseif ( $type === DNS_A && isset( $record[ 'ip' ] ) ) {
