@@ -1373,11 +1373,11 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	$check_dns( '_smtp._tls.' . $domain, DNS_TXT, [ 'v=TLSRPTv1', 'rua=mailto:' . $postmaster_email ], 'TLSRPT record', null, 'v=TLSRPTv1', 'v=TLSRPTv1; rua=mailto:' . $postmaster_email );
 	
 	// SRV records
-	$check_dns( '_imaps._tcp.' . $domain, DNS_SRV, [ [ 'target' => $domain, 'port' => 993 ] ], 'IMAPS SRV record', null, null, '0 0 993 ' . $domain . '.' );
-	$check_dns( '_submission._tcp.' . $domain, DNS_SRV, [ [ 'target' => $domain, 'port' => 587 ] ], 'Submission SRV record', null, null, '0 0 587 ' . $domain . '.' );
+	$check_dns( '_imaps._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 993 ] ], 'IMAPS SRV record', null, null, '0 0 993 ' . SERVER_MX . '.' );
+	$check_dns( '_submission._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 587 ] ], 'Submission SRV record', null, null, '0 0 587 ' . SERVER_MX . '.' );
 	
 	// MX record
-	$check_dns( $domain, DNS_MX, [ SERVER_MX ], 'MX record', null, null, '0 ' . $domain . '.' );
+	$check_dns( $domain, DNS_MX, [ SERVER_MX ], 'MX record', null, null, '0 ' . SERVER_MX . '.' );
 	
 	// MTA-STS records
 	$check_dns( 'mta-sts.' . $domain, DNS_A, [ SERVER_IPV4 ], 'A record (mta-sts)', null, null, SERVER_IPV4 );
