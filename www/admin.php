@@ -1418,10 +1418,17 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 		.dns-check-table th:nth-child(4), .dns-check-table td:nth-child(4) { width:35%; }
 		.dns-check-table th:nth-child(5), .dns-check-table td:nth-child(5) { width:20%; }
 		.dns-check-table code { display:block; white-space:normal; word-break:break-all; }
+		.dns-check-table thead tr { background:#f5f5f5; }
+		.dns-status-ok { color:#4CAF50; font-weight:bold; }
+		.dns-status-missing { color:#f44336; font-weight:bold; }
+		.dns-expected { color:#2196F3; }
+		.dns-muted { color:#999; }
+		.dns-validation-error { color:#f44336; }
+		.dns-valid { color:#4CAF50; }
     </style>
     <table class="dns-check-table">
         <thead>
-            <tr style="background:#f5f5f5;">
+            <tr>
                 <th><?php echo htmlspecialchars(_('Record')); ?></th>
                 <th><?php echo htmlspecialchars(_('Name')); ?></th>
                 <th><?php echo htmlspecialchars(_('Status')); ?></th>
@@ -1436,34 +1443,34 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
                 <td><code><?php echo htmlspecialchars( $check[ 'name' ] ); ?></code></td>
                 <td>
 					<?php if ( $check[ 'found' ] ) { ?>
-                        <span style="color:#4CAF50; font-weight:bold;">✓ <?php echo htmlspecialchars(_('OK')); ?></span>
+                        <span class="dns-status-ok">✓ <?php echo htmlspecialchars(_('OK')); ?></span>
 					<?php } else { ?>
-                        <span style="color:#f44336; font-weight:bold;">✗ <?php echo htmlspecialchars(_('Missing')); ?></span>
+                        <span class="dns-status-missing">✗ <?php echo htmlspecialchars(_('Missing')); ?></span>
 					<?php } ?>
                 </td>
                 <td>
 					<?php if ( ! empty( $check[ 'actual' ] ) ) { ?>
                         <small><?php echo htmlspecialchars( implode( '; ', $check[ 'actual' ] ) ); ?></small>
 					<?php } elseif ( ! empty( $check[ 'expected_display' ] ) ) { ?>
-                        <small style="color:#2196F3;">
+                        <small class="dns-expected">
 							<?php echo htmlspecialchars(_('Expected')); ?> (<?php echo htmlspecialchars( $check[ 'type_name' ] ); ?>):
 							<code><?php echo htmlspecialchars( $check[ 'expected_display' ] ); ?></code>
 						</small>
 					<?php } else { ?>
-                        <small style="color:#999;"><?php echo htmlspecialchars(_('No records found')); ?></small>
+                        <small class="dns-muted"><?php echo htmlspecialchars(_('No records found')); ?></small>
 					<?php } ?>
                 </td>
                 <td>
 					<?php if ( ! empty( $check[ 'validation_errors' ] ) ) { ?>
-                        <div style="color:#f44336;">
+                        <div class="dns-validation-error">
 							<?php foreach ( $check[ 'validation_errors' ] as $error ) { ?>
                                 <div>• <?php echo htmlspecialchars( $error ); ?></div>
 							<?php } ?>
                         </div>
 					<?php } elseif ( $check[ 'found' ] && in_array( $check[ 'label' ], [ 'SPF record', 'DMARC record', 'DKIM public key' ], true ) ) { ?>
-                        <span style="color:#4CAF50;">✓ <?php echo htmlspecialchars(_('Valid')); ?></span>
+                        <span class="dns-valid">✓ <?php echo htmlspecialchars(_('Valid')); ?></span>
 					<?php } else { ?>
-                        <span style="color:#999;">—</span>
+                        <span class="dns-muted">—</span>
 					<?php } ?>
                 </td>
             </tr>
@@ -2175,7 +2182,19 @@ function send_reports(): void
 	$num_days = count( $daily_data );
 	$x_step = $num_days > 1 ? $graph_width / ( $num_days - 1 ) : 0;
 	?>
-    <svg width="<?php echo $width; ?>" height="<?php echo $height; ?>" style="border:1px solid #ccc; margin:20px 0;">
+    <style>
+		.report-graph { border:1px solid #ccc; margin:20px 0; }
+		.report-legend { margin:10px 0; }
+		.report-legend-item { display:inline-block; margin-right:20px; }
+		.report-legend-color { display:inline-block; width:12px; height:12px; margin-right:5px; }
+		.report-legend-color-dmarc { background:#1a73e8; }
+		.report-legend-color-dkim { background:#ea4335; }
+		.report-legend-color-spf { background:#f9ab00; }
+		.report-table { border-collapse:collapse; width:100%; margin-top:20px; }
+		.report-table th, .report-table td { padding:8px; border:1px solid #ddd; }
+		.report-table thead tr { background:#f5f5f5; }
+    </style>
+    <svg class="report-graph" width="<?php echo $width; ?>" height="<?php echo $height; ?>">
 		<?php
 		// Grid lines and y-axis labels
 		for ( $i = 0; $i <= 10; $i++ ) {
@@ -2206,6 +2225,11 @@ function send_reports(): void
 			'dkim_rate' => 'DKIM',
 			'spf_rate' => 'SPF',
 		];
+		$color_classes = [
+			'dmarc_rate' => 'report-legend-color-dmarc',
+			'dkim_rate' => 'report-legend-color-dkim',
+			'spf_rate' => 'report-legend-color-spf',
+		];
 		foreach ( $colors as $key => $color ) {
 			$points = [];
 			foreach ( $daily_data as $idx => $data ) {
@@ -2232,10 +2256,10 @@ function send_reports(): void
 	<?php
 	// Legend
 	?>
-    <div style="margin:10px 0;">
+    <div class="report-legend">
 		<?php foreach ( $labels as $key => $label ) { ?>
-        <span style="display:inline-block; margin-right:20px;">
-            <span style="display:inline-block; width:12px; height:12px; background:<?php echo $colors[ $key ]; ?>; margin-right:5px;"></span>
+        <span class="report-legend-item">
+            <span class="report-legend-color <?php echo $color_classes[ $key ]; ?>"></span>
 			<?php echo htmlspecialchars( $label ); ?>
         </span>
 		<?php } ?>
@@ -2243,9 +2267,9 @@ function send_reports(): void
 	<?php
 	// Per-day table
 	?>
-    <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%; margin-top:20px;">
+    <table class="report-table">
         <thead>
-            <tr style="background:#f5f5f5;">
+            <tr>
                 <th><?php echo htmlspecialchars(_('Date')); ?></th>
                 <th><?php echo htmlspecialchars(_('DKIM success rate')); ?></th>
                 <th><?php echo htmlspecialchars(_('SPF success rate')); ?></th>

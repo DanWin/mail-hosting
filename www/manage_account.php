@@ -45,7 +45,7 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 			unset( $_SESSION[ '2fa_code' ] );
 			unset( $_SESSION[ 'pgp_key' ] );
 		} else {
-			$msg .= '<p style="color:red">'.htmlspecialchars(_('Wrong 2FA code')).'</p>';
+			$msg .= '<p class="red">'.htmlspecialchars(_('Wrong 2FA code')).'</p>';
 		}
 	}
 	if ( ! isset( $_SESSION[ '2fa_code' ] ) && ! isset( $_SESSION[ 'user_totp_pending' ] ) && isset( $_POST[ 'action' ] ) ) {
