@@ -1412,6 +1412,8 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	// Autoconfiguration records
 	$check_dns( 'autoconfig.' . $domain, DNS_A, [ SERVER_IPV4 ], 'Autoconfig A record', null, null, SERVER_IPV4 );
 	$check_dns( 'autoconfig.' . $domain, DNS_AAAA, [ SERVER_IPV6 ], 'Autoconfig AAAA record', null, null, SERVER_IPV6 );
+	$check_dns( 'autodiscover.' . $domain, DNS_A, [ SERVER_IPV4 ], 'Autodiscover A record', null, null, SERVER_IPV4 );
+	$check_dns( 'autodiscover.' . $domain, DNS_AAAA, [ SERVER_IPV6 ], 'Autodiscover AAAA record', null, null, SERVER_IPV6 );
 	
 	?>
     <h3><?php echo htmlspecialchars(_('DNS Record Checks')); ?></h3>

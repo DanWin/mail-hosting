@@ -1,0 +1,19 @@
+server {
+	listen [::]:443 ssl http2;
+	server_name autodiscover.danwin1210.de;
+	add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+	add_header X-Content-Type-Options nosniff always;
+	ssl_certificate /etc/ssl/certs/ssl-cert-snakeoil.pem;
+	ssl_certificate_key /etc/ssl/private/ssl-cert-snakeoil.key;
+	root /var/www/mail/www;
+	rewrite /autodiscover/autodiscover.xml autodiscover.php last;
+	location = /autodiscover.php {
+		include snippets/fastcgi-php.conf;
+		fastcgi_pass unix:/run/php/php8.5-fpm.sock;
+		expires off;
+	}
+
+	location / {
+		return 404;
+	}
+}
