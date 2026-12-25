@@ -188,7 +188,7 @@ Final step is to reboot the server and check that everything is working.
 Add the following DNS records to your domain, with the IPs of your proxy server:
 ```
 @    IN    TXT    "v=spf1 ip4:your.ip.v4.address ip6:your:ip:v6:address -all"
-_dmarc    IN    TXT "v=DMARC1;p=quarantine;adkim=r;aspf=r;fo=1;rua=mailto:postmaster@yourdomain;ruf=mailto:postmaster@yourdomain;rf=afrf;ri=86400;pct=100"
+_dmarc    IN    TXT "v=DMARC1;p=quarantine;adkim=r;aspf=r;fo=1;rua=mailto:postmaster@yourdomain;ruf=mailto:postmaster@yourdomain"
 _adsp._domainkey	IN	TXT	"dkim=all;"
 _domainkey	IN	TXT "o=-;r=postmaster@yourdomain"
 *._report._dmarc	IN	TXT "v=DMARC1"
