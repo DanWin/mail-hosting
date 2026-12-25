@@ -1300,6 +1300,17 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	
 	// Helper to query DNS and compare
 	$check_dns = function( string $name, int $type, array $expected, string $label, ?callable $validator = null, ?string $record_identifier = null, ?string $expected_display = null ) use ( &$checks ): void {
+		$type_names = [
+			DNS_A => 'A',
+			DNS_AAAA => 'AAAA',
+			DNS_MX => 'MX',
+			DNS_TXT => 'TXT',
+			DNS_SRV => 'SRV',
+			DNS_CNAME => 'CNAME',
+			DNS_NS => 'NS',
+			DNS_PTR => 'PTR',
+		];
+		$type_name = $type_names[ $type ] ?? 'UNKNOWN';
 		$records = @dns_get_record( $name, $type );
 		$found = false;
 		$actual_values = [];
@@ -1360,6 +1371,7 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 		$checks[] = [
 			'label' => $label,
 			'name' => $name,
+			'type_name' => $type_name,
 			'expected' => $expected,
 			'expected_display' => $expected_display,
 			'actual' => $actual_values,
@@ -1397,7 +1409,17 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	?>
     <h3><?php echo htmlspecialchars(_('DNS Record Checks')); ?></h3>
     <p><?php echo htmlspecialchars(_('The following DNS records should be configured for this domain:')); ?></p>
-    <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%;">
+    <style>
+		.dns-check-table { border-collapse:collapse; width:100%; table-layout:fixed; }
+		.dns-check-table th, .dns-check-table td { padding:8px; border:1px solid #ddd; vertical-align:top; overflow-wrap:break-word; word-wrap:break-word; }
+		.dns-check-table th:nth-child(1), .dns-check-table td:nth-child(1) { width:15%; }
+		.dns-check-table th:nth-child(2), .dns-check-table td:nth-child(2) { width:20%; }
+		.dns-check-table th:nth-child(3), .dns-check-table td:nth-child(3) { width:10%; }
+		.dns-check-table th:nth-child(4), .dns-check-table td:nth-child(4) { width:35%; }
+		.dns-check-table th:nth-child(5), .dns-check-table td:nth-child(5) { width:20%; }
+		.dns-check-table code { display:block; white-space:normal; word-break:break-all; }
+    </style>
+    <table class="dns-check-table">
         <thead>
             <tr style="background:#f5f5f5;">
                 <th><?php echo htmlspecialchars(_('Record')); ?></th>
@@ -1423,7 +1445,10 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 					<?php if ( ! empty( $check[ 'actual' ] ) ) { ?>
                         <small><?php echo htmlspecialchars( implode( '; ', $check[ 'actual' ] ) ); ?></small>
 					<?php } elseif ( ! empty( $check[ 'expected_display' ] ) ) { ?>
-                        <small style="color:#2196F3;"><?php echo htmlspecialchars(_('Expected')); ?>: <code><?php echo htmlspecialchars( $check[ 'expected_display' ] ); ?></code></small>
+                        <small style="color:#2196F3;">
+							<?php echo htmlspecialchars(_('Expected')); ?> (<?php echo htmlspecialchars( $check[ 'type_name' ] ); ?>):
+							<code><?php echo htmlspecialchars( $check[ 'expected_display' ] ); ?></code>
+						</small>
 					<?php } else { ?>
                         <small style="color:#999;"><?php echo htmlspecialchars(_('No records found')); ?></small>
 					<?php } ?>
