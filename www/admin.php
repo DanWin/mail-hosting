@@ -548,6 +548,7 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 			?> | <a href="?action=domains"><?php echo htmlspecialchars(_('Manage domains')); ?></a><?php
 			?> | <a href="?action=alias"><?php echo htmlspecialchars(_('Manage aliases')); ?></a><?php
 			?> | <a href="?action=mailbox"><?php echo htmlspecialchars(_('Manage mailboxes')); ?></a><?php
+			?> | <a href="?action=reports"><?php echo htmlspecialchars(_('Reports')); ?></a><?php
 			?></p></form><?php
 	}
 	echo "<p>$msg</p>";
@@ -595,6 +596,8 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 			send_manage_aliases();
 		} elseif ( in_array( $_REQUEST[ 'action' ], [ 'mailbox', 'delete_mailbox2' ], true ) ) {
 			send_manage_mailboxes();
+		} elseif ( in_array( $_REQUEST[ 'action' ], [ 'reports' ], true ) ) {
+			send_reports();
 		} elseif ( in_array( $_REQUEST[ 'action' ], [ 'new_admin', 'save_new_admin' ], true ) && $_SESSION[ 'email_admin_superadmin' ] ) {
 			send_new_admin();
 		} elseif ( in_array( $_REQUEST[ 'action' ], [ 'new_domain', 'save_new_domain' ], true ) && $_SESSION[ 'email_admin_superadmin' ] ) {
@@ -1634,4 +1637,192 @@ function send_edit_mailbox(): void
 	} else {
 		echo '<p>'.htmlspecialchars(_('Oops, this mailbox doesn\'t seem to exist.')).'</p>';
 	}
+}
+
+function send_reports(): void
+{
+	$db = get_db_instance();
+	$days = isset( $_GET[ 'days' ] ) ? (int) $_GET[ 'days' ] : 30;
+	if ( ! in_array( $days, [ 7, 30, 90 ], true ) ) {
+		$days = 30;
+	}
+	$date_from = date( 'Y-m-d H:i:s', strtotime( "-$days days" ) );
+	// Get managed domains for current user
+	$managed_domains_stmt = $db->prepare( "SELECT domain FROM domain_admins WHERE username = :username;" );
+	$managed_domains_stmt->bindValue( ':username', $_SESSION[ 'email_admin_user' ], PDO::PARAM_STR );
+	$managed_domains_stmt->execute();
+	$managed_domains = [];
+	while ( $row = $managed_domains_stmt->fetch( PDO::FETCH_ASSOC ) ) {
+		$managed_domains[] = $row[ 'domain' ];
+	}
+	if ( empty( $managed_domains ) ) {
+		echo '<p>' . htmlspecialchars(_('You are not managing any domains.')) . '</p>';
+		return;
+	}
+	$selected_domain = $_GET[ 'domain' ] ?? $managed_domains[0];
+	if ( ! in_array( $selected_domain, $managed_domains, true ) ) {
+		$selected_domain = $managed_domains[0];
+	}
+	?>
+    <h2><?php echo htmlspecialchars(_('DMARC Reports')); ?></h2>
+    <form action="admin.php" method="get">
+        <input type="hidden" name="action" value="reports">
+        <div class="row">
+            <div class="col"><label for="domain"><?php echo htmlspecialchars(_('Domain')); ?></label></div>
+            <div class="col">
+                <select name="domain" id="domain">
+					<?php foreach ( $managed_domains as $domain ) { ?>
+                    <option value="<?php echo htmlspecialchars( $domain ); ?>"<?php echo $selected_domain === $domain ? ' selected' : ''; ?>><?php echo htmlspecialchars( $domain ); ?></option>
+					<?php } ?>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col"><label for="days"><?php echo htmlspecialchars(_('Timeframe')); ?></label></div>
+            <div class="col">
+                <select name="days" id="days">
+					<?php foreach ( [ 7, 30, 90 ] as $d ) { ?>
+                    <option value="<?php echo $d; ?>"<?php echo $days === $d ? ' selected' : ''; ?>><?php echo sprintf( htmlspecialchars(_('%d days')), $d ); ?></option>
+					<?php } ?>
+                </select>
+            </div>
+            <div class="col">
+                <button type="submit"><?php echo htmlspecialchars(_('Update')); ?></button>
+            </div>
+        </div>
+    </form>
+	<?php
+	// Fetch per-day DMARC statistics
+	$stmt = $db->prepare( "SELECT 
+		DATE(dr.begin) as day,
+		SUM(CASE WHEN r.policy_evaluated_dkim = 'pass' THEN r.count ELSE 0 END) as dkim_pass,
+		SUM(CASE WHEN r.policy_evaluated_spf = 'pass' THEN r.count ELSE 0 END) as spf_pass,
+		SUM(CASE WHEN r.policy_evaluated_disposition = 'none' THEN r.count ELSE 0 END) as dmarc_pass,
+		SUM(r.count) as total
+	FROM dmarc_report dr
+	INNER JOIN dmarc_report_records r ON dr.id = r.report_id
+	WHERE dr.domain = ? AND dr.begin >= ?
+	GROUP BY DATE(dr.begin)
+	ORDER BY day;" );
+	$stmt->execute( [ $selected_domain, $date_from ] );
+	$daily_data = [];
+	while ( $row = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
+		$total = (int) $row[ 'total' ];
+		if ( $total > 0 ) {
+			$daily_data[] = [
+				'day' => $row[ 'day' ],
+				'dkim_rate' => round( ( (int) $row[ 'dkim_pass' ] / $total ) * 100, 2 ),
+				'spf_rate' => round( ( (int) $row[ 'spf_pass' ] / $total ) * 100, 2 ),
+				'dmarc_rate' => round( ( (int) $row[ 'dmarc_pass' ] / $total ) * 100, 2 ),
+				'total' => $total,
+			];
+		}
+	}
+	if ( empty( $daily_data ) ) {
+		echo '<p>' . htmlspecialchars(_('No DMARC reports found for the selected timeframe.')) . '</p>';
+		return;
+	}
+	?>
+    <h3><?php echo htmlspecialchars( $selected_domain ); ?></h3>
+	<?php
+	// Generate SVG line graph
+	$width = 800;
+	$height = 400;
+	$padding = 50;
+	$graph_width = $width - 2 * $padding;
+	$graph_height = $height - 2 * $padding;
+	$num_days = count( $daily_data );
+	$x_step = $num_days > 1 ? $graph_width / ( $num_days - 1 ) : 0;
+	?>
+    <svg width="<?php echo $width; ?>" height="<?php echo $height; ?>" style="border:1px solid #ccc; margin:20px 0;">
+		<?php
+		// Grid lines and y-axis labels
+		for ( $i = 0; $i <= 10; $i++ ) {
+			$y = $padding + $graph_height - ( $i * $graph_height / 10 );
+			?>
+        <line x1="<?php echo $padding; ?>" y1="<?php echo $y; ?>" x2="<?php echo $width - $padding; ?>" y2="<?php echo $y; ?>" stroke="#e0e0e0" stroke-width="1"/>
+        <text x="<?php echo $padding - 10; ?>" y="<?php echo $y + 5; ?>" text-anchor="end" font-size="12" fill="#666"><?php echo $i * 10; ?>%</text>
+			<?php
+		}
+		// X-axis labels (dates)
+		$label_interval = max( 1, (int) ( $num_days / 6 ) );
+		foreach ( $daily_data as $idx => $data ) {
+			if ( $idx % $label_interval === 0 || $idx === $num_days - 1 ) {
+				$x = $padding + $idx * $x_step;
+				?>
+        <text x="<?php echo $x; ?>" y="<?php echo $height - $padding + 20; ?>" text-anchor="middle" font-size="11" fill="#666"><?php echo date( 'M j', strtotime( $data[ 'day' ] ) ); ?></text>
+				<?php
+			}
+		}
+		// Draw lines for each metric
+		$colors = [
+			'dmarc_rate' => '#1a73e8', // blue
+			'dkim_rate' => '#ea4335',  // red
+			'spf_rate' => '#f9ab00',   // orange/yellow
+		];
+		$labels = [
+			'dmarc_rate' => 'DMARC',
+			'dkim_rate' => 'DKIM',
+			'spf_rate' => 'SPF',
+		];
+		foreach ( $colors as $key => $color ) {
+			$points = [];
+			foreach ( $daily_data as $idx => $data ) {
+				$x = $padding + $idx * $x_step;
+				$y = $padding + $graph_height - ( $data[ $key ] / 100 ) * $graph_height;
+				$points[] = "$x,$y";
+			}
+			if ( ! empty( $points ) ) {
+				?>
+        <polyline points="<?php echo implode( ' ', $points ); ?>" fill="none" stroke="<?php echo $color; ?>" stroke-width="2"/>
+				<?php
+				// Draw data points
+				foreach ( $daily_data as $idx => $data ) {
+					$x = $padding + $idx * $x_step;
+					$y = $padding + $graph_height - ( $data[ $key ] / 100 ) * $graph_height;
+					?>
+        <circle cx="<?php echo $x; ?>" cy="<?php echo $y; ?>" r="3" fill="<?php echo $color; ?>"/>
+					<?php
+				}
+			}
+		}
+		?>
+    </svg>
+	<?php
+	// Legend
+	?>
+    <div style="margin:10px 0;">
+		<?php foreach ( $labels as $key => $label ) { ?>
+        <span style="display:inline-block; margin-right:20px;">
+            <span style="display:inline-block; width:12px; height:12px; background:<?php echo $colors[ $key ]; ?>; margin-right:5px;"></span>
+			<?php echo htmlspecialchars( $label ); ?>
+        </span>
+		<?php } ?>
+    </div>
+	<?php
+	// Per-day table
+	?>
+    <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%; margin-top:20px;">
+        <thead>
+            <tr style="background:#f5f5f5;">
+                <th><?php echo htmlspecialchars(_('Date')); ?></th>
+                <th><?php echo htmlspecialchars(_('DKIM success rate')); ?></th>
+                <th><?php echo htmlspecialchars(_('SPF success rate')); ?></th>
+                <th><?php echo htmlspecialchars(_('DMARC success rate')); ?></th>
+                <th><?php echo htmlspecialchars(_('Total messages')); ?></th>
+            </tr>
+        </thead>
+        <tbody>
+			<?php foreach ( array_reverse( $daily_data ) as $data ) { ?>
+            <tr>
+                <td><?php echo htmlspecialchars( date( 'd M Y', strtotime( $data[ 'day' ] ) ) ); ?></td>
+                <td><?php echo $data[ 'dkim_rate' ]; ?>%</td>
+                <td><?php echo $data[ 'spf_rate' ]; ?>%</td>
+                <td><?php echo $data[ 'dmarc_rate' ]; ?>%</td>
+                <td><?php echo $data[ 'total' ]; ?></td>
+            </tr>
+			<?php } ?>
+        </tbody>
+    </table>
+	<?php
 }
