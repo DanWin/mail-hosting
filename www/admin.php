@@ -1418,7 +1418,6 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 		.dns-check-table th:nth-child(4), .dns-check-table td:nth-child(4) { width:35%; }
 		.dns-check-table th:nth-child(5), .dns-check-table td:nth-child(5) { width:20%; }
 		.dns-check-table code { display:block; white-space:normal; word-break:break-all; }
-		.dns-check-table thead tr { background:#f5f5f5; }
 		.dns-status-ok { color:#4CAF50; font-weight:bold; }
 		.dns-status-missing { color:#f44336; font-weight:bold; }
 		.dns-expected { color:#2196F3; }
