@@ -1408,6 +1408,10 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	if ( $dkim_selector !== '' && $dkim_public_key !== '' ) {
 		$check_dns( $dkim_selector . '._domainkey.' . $domain, DNS_TXT, [ 'v=DKIM1', 'p=' . $dkim_public_key ], 'DKIM public key', 'validate_dkim_record', 'v=DKIM1', 'v=DKIM1; k=rsa; p=' . $dkim_public_key );
 	}
+
+	// Autoconfiguration records
+	$check_dns( 'autoconfig.' . $domain, DNS_A, [ SERVER_IPV4 ], 'Autoconfig A record', null, null, SERVER_IPV4 );
+	$check_dns( 'autoconfig.' . $domain, DNS_AAAA, [ SERVER_IPV6 ], 'Autoconfig AAAA record', null, null, SERVER_IPV6 );
 	
 	?>
     <h3><?php echo htmlspecialchars(_('DNS Record Checks')); ?></h3>

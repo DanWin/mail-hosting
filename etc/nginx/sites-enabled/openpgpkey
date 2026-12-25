@@ -1,19 +1,19 @@
 server {
 	listen [::]:443 ssl http2;
 	add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
-	root /var/www/html;
-	location / {
-		try_files $uri $uri/ =404;
-	}
+	root /var/www/mail/www;
 	server_name openpgpkey.danwin1210.de;
 	location ~ ^/\.well-known/openpgpkey/(.*)/policy$ {
 		return 200 "";
 	}
-	rewrite /.well-known/openpgpkey/(.*)/hu /mail/openpgpkey_wkd.php?domain=$1 last;
-	location ~ \.php$ {
+	rewrite /.well-known/openpgpkey/(.*)/hu /openpgpkey_wkd.php?domain=$1 last;
+	location /openpgpkey_wkd.php {
 		include snippets/fastcgi-php.conf;
 		fastcgi_pass unix:/run/php/php8.5-fpm.sock;
 		expires off;
+	}
+	location / {
+		return 404;
 	}
 	ssl_certificate /etc/ssl/certs/ssl-cert-snakeoil.pem;
 	ssl_certificate_key /etc/ssl/private/ssl-cert-snakeoil.key;

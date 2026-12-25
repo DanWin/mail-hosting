@@ -206,6 +206,8 @@ www	IN	A	your.ip.v4.address
 www	IN	AAAA	your:ip:v6:address
 mta-sts	IN	A	your.ip.v4.address
 mta-sts	IN	AAAA	your:ip:v6:address
+autoconfig	IN	A	your.ip.v4.address
+autoconfig	IN	AAAA	your:ip:v6:address
 conference	IN	A	your.ip.v4.address
 conference	IN	AAAA	your:ip:v6:address
 proxy	IN	A	your.ip.v4.address
