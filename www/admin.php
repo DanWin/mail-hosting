@@ -1648,7 +1648,7 @@ function send_reports(): void
 	}
 	$date_from = date( 'Y-m-d H:i:s', strtotime( "-$days days" ) );
 	// Get managed domains for current user
-	$managed_domains_stmt = $db->prepare( "SELECT domain FROM domain_admins WHERE username = :username;" );
+	$managed_domains_stmt = $db->prepare( "SELECT domain FROM domain_admins WHERE username = :username ORDER BY domain;" );
 	$managed_domains_stmt->bindValue( ':username', $_SESSION[ 'email_admin_user' ], PDO::PARAM_STR );
 	$managed_domains_stmt->execute();
 	$managed_domains = [];
