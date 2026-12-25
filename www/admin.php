@@ -1034,6 +1034,408 @@ function send_new_domain(): void
 	<?php
 }
 
+function validate_spf_record( string $record ): array
+{
+	$errors = [];
+	$record = trim( $record );
+	
+	if ( stripos( $record, 'v=spf1' ) !== 0 ) {
+		$errors[] = _('Record must start with "v=spf1"');
+		return $errors;
+	}
+	
+	// Remove version and split by spaces
+	$parts = preg_split( '/\s+/', trim( substr( $record, 6 ) ) );
+	$mechanisms = [];
+	$modifiers = [];
+	$has_all = false;
+	$has_redirect = false;
+	
+	foreach ( $parts as $part ) {
+		if ( $part === '' ) continue;
+		
+		// Check for modifiers (name=value)
+		if ( strpos( $part, '=' ) !== false ) {
+			list( $name, $value ) = explode( '=', $part, 2 );
+			$name = strtolower( $name );
+			if ( ! in_array( $name, [ 'redirect', 'exp' ], true ) ) {
+				$errors[] = sprintf( _('Unknown modifier "%s"'), $name );
+			}
+			if ( $name === 'redirect' ) {
+				$has_redirect = true;
+			}
+			$modifiers[] = $part;
+			continue;
+		}
+		
+		// Check for qualifier
+		$qualifier = '+';
+		if ( in_array( $part[0], [ '+', '-', '~', '?' ], true ) ) {
+			$qualifier = $part[0];
+			$part = substr( $part, 1 );
+		}
+		
+		// Check mechanism
+		$mechanism = $part;
+		$mechanism_name = strtolower( preg_replace( '/:.*$/', '', $part ) );
+		
+		if ( ! in_array( $mechanism_name, [ 'ip4', 'ip6', 'a', 'mx', 'ptr', 'include', 'exists', 'all' ], true ) ) {
+			$errors[] = sprintf( _('Unknown mechanism "%s"'), $mechanism_name );
+		}
+		
+		if ( $mechanism_name === 'all' ) {
+			$has_all = true;
+			$mechanisms[] = $part;
+		} else {
+			$mechanisms[] = $qualifier . $part;
+		}
+	}
+	
+	if ( empty( $mechanisms ) && empty( $modifiers ) ) {
+		$errors[] = _('No mechanisms or modifiers defined');
+	}
+	
+	if ( $has_all && $has_redirect ) {
+		$errors[] = _('Cannot have both "all" mechanism and "redirect" modifier');
+	}
+	
+	if ( ! $has_all && ! $has_redirect ) {
+		$errors[] = _('Must have either "all" mechanism or "redirect" modifier');
+	}
+	
+	// Validate ip4 and ip6 mechanisms
+	foreach ( $mechanisms as $mechanism ) {
+		if ( preg_match( '/^[-+~?]?ip4:(.+)$/', $mechanism, $m ) ) {
+			if ( ! filter_var( $m[1], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) && strpos( $m[1], '/' ) === false ) {
+				$errors[] = sprintf( _('Invalid IPv4 address or CIDR in "%s"'), $mechanism );
+			}
+		}
+		if ( preg_match( '/^[-+~?]?ip6:(.+)$/', $mechanism, $m ) ) {
+			if ( ! filter_var( $m[1], FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) && strpos( $m[1], '/' ) === false ) {
+				$errors[] = sprintf( _('Invalid IPv6 address or CIDR in "%s"'), $mechanism );
+			}
+		}
+	}
+	
+	return $errors;
+}
+
+function validate_dmarc_record( string $record ): array
+{
+	$errors = [];
+	$record = trim( $record );
+	
+	if ( stripos( $record, 'v=DMARC1' ) !== 0 ) {
+		$errors[] = _('Record must start with "v=DMARC1"');
+		return $errors;
+	}
+	
+	// Remove version and split by semicolons
+	$parts = array_map( 'trim', explode( ';', substr( $record, 8 ) ) );
+	$tags = [];
+	
+	foreach ( $parts as $part ) {
+		if ( $part === '' ) continue;
+		if ( strpos( $part, '=' ) === false ) {
+			$errors[] = sprintf( _('Invalid tag format "%s" (expected name=value)'), $part );
+			continue;
+		}
+		list( $name, $value ) = explode( '=', $part, 2 );
+		$name = strtolower( trim( $name ) );
+		$value = trim( $value );
+		
+		if ( isset( $tags[ $name ] ) ) {
+			$errors[] = sprintf( _('Duplicate tag "%s"'), $name );
+		}
+		$tags[ $name ] = $value;
+	}
+	
+	// Required tag: p
+	if ( ! isset( $tags['p'] ) ) {
+		$errors[] = _('Missing required tag "p" (policy)');
+	} elseif ( ! in_array( $tags['p'], [ 'none', 'quarantine', 'reject' ], true ) ) {
+		$errors[] = sprintf( _('Invalid value for "p": "%s" (must be none, quarantine, or reject)'), $tags['p'] );
+	}
+	
+	// Optional tag validations
+	if ( isset( $tags['sp'] ) && ! in_array( $tags['sp'], [ 'none', 'quarantine', 'reject' ], true ) ) {
+		$errors[] = sprintf( _('Invalid value for "sp": "%s"'), $tags['sp'] );
+	}
+	if ( isset( $tags['adkim'] ) && ! in_array( $tags['adkim'], [ 'r', 's' ], true ) ) {
+		$errors[] = sprintf( _('Invalid value for "adkim": "%s" (must be r or s)'), $tags['adkim'] );
+	}
+	if ( isset( $tags['aspf'] ) && ! in_array( $tags['aspf'], [ 'r', 's' ], true ) ) {
+		$errors[] = sprintf( _('Invalid value for "aspf": "%s" (must be r or s)'), $tags['aspf'] );
+	}
+	if ( isset( $tags['pct'] ) ) {
+		if ( ! is_numeric( $tags['pct'] ) || (int) $tags['pct'] < 0 || (int) $tags['pct'] > 100 ) {
+			$errors[] = sprintf( _('Invalid value for "pct": "%s" (must be 0-100)'), $tags['pct'] );
+		}
+	}
+	if ( isset( $tags['fo'] ) ) {
+		$fo_values = str_split( $tags['fo'] );
+		foreach ( $fo_values as $fo ) {
+			if ( ! in_array( $fo, [ '0', '1', 'd', 's' ], true ) ) {
+				$errors[] = sprintf( _('Invalid value for "fo": "%s" (must be 0, 1, d, or s)'), $fo );
+			}
+		}
+	}
+	if ( isset( $tags['ri'] ) && ( ! is_numeric( $tags['ri'] ) || (int) $tags['ri'] <= 0 ) ) {
+		$errors[] = sprintf( _('Invalid value for "ri": "%s" (must be positive integer)'), $tags['ri'] );
+	}
+	if ( isset( $tags['rua'] ) ) {
+		$uris = explode( ',', $tags['rua'] );
+		foreach ( $uris as $uri ) {
+			$uri = trim( $uri );
+			if ( stripos( $uri, 'mailto:' ) !== 0 ) {
+				$errors[] = sprintf( _('Invalid URI in "rua": "%s" (must start with mailto:)'), $uri );
+			}
+		}
+	}
+	if ( isset( $tags['ruf'] ) ) {
+		$uris = explode( ',', $tags['ruf'] );
+		foreach ( $uris as $uri ) {
+			$uri = trim( $uri );
+			if ( stripos( $uri, 'mailto:' ) !== 0 ) {
+				$errors[] = sprintf( _('Invalid URI in "ruf": "%s" (must start with mailto:)'), $uri );
+			}
+		}
+	}
+	
+	// Check for unknown tags
+	$known_tags = [ 'p', 't', 'psd', 'sp', 'np', 'adkim', 'aspf', 'pct', 'rua', 'ruf', 'fo', 'ri', 'rf', 'v' ];
+	foreach ( $tags as $name => $value ) {
+		if ( ! in_array( $name, $known_tags, true ) ) {
+			$errors[] = sprintf( _('Unknown tag "%s"'), $name );
+		}
+	}
+	
+	return $errors;
+}
+
+function validate_dkim_record( string $record ): array
+{
+	$errors = [];
+	$record = trim( $record );
+	
+	if ( stripos( $record, 'v=DKIM1' ) !== 0 && stripos( $record, 'v=DKIM2' ) !== 0 ) {
+		$errors[] = _('Record must start with "v=DKIM1"');
+		return $errors;
+	}
+	
+	// Remove version and split by semicolons
+	$parts = array_map( 'trim', explode( ';', preg_replace( '/^v=DKIM[12]\s*;?\s*/i', '', $record ) ) );
+	$tags = [];
+	
+	foreach ( $parts as $part ) {
+		if ( $part === '' ) continue;
+		if ( strpos( $part, '=' ) === false ) {
+			$errors[] = sprintf( _('Invalid tag format "%s" (expected name=value)'), $part );
+			continue;
+		}
+		list( $name, $value ) = explode( '=', $part, 2 );
+		$name = strtolower( trim( $name ) );
+		$value = trim( $value );
+		
+		if ( isset( $tags[ $name ] ) ) {
+			$errors[] = sprintf( _('Duplicate tag "%s"'), $name );
+		}
+		$tags[ $name ] = $value;
+	}
+	
+	// Required tag: p (can be empty for revocation)
+	if ( ! isset( $tags['p'] ) ) {
+		$errors[] = _('Missing required tag "p" (public key)');
+	} elseif ( $tags['p'] !== '' && base64_decode( $tags['p'], true ) === false ) {
+		$errors[] = _('Tag "p" must be valid base64');
+	}
+	
+	// Optional tag validations
+	if ( isset( $tags['h'] ) ) {
+		$hashes = explode( ':', $tags['h'] );
+		foreach ( $hashes as $hash ) {
+			if ( ! in_array( strtolower( $hash ), [ 'sha256', 'sha1' ], true ) ) {
+				$errors[] = sprintf( _('Invalid hash algorithm in "h": "%s"'), $hash );
+			}
+		}
+	}
+	if ( isset( $tags['k'] ) && ! in_array( strtolower( $tags['k'] ), [ 'rsa', 'ed25519' ], true ) ) {
+		$errors[] = sprintf( _('Invalid key type in "k": "%s"'), $tags['k'] );
+	}
+	if ( isset( $tags['s'] ) && ! in_array( $tags['s'], [ 'email', '*' ], true ) ) {
+		$errors[] = sprintf( _('Invalid service type in "s": "%s"'), $tags['s'] );
+	}
+	if ( isset( $tags['t'] ) ) {
+		$flags = str_split( $tags['t'] );
+		foreach ( $flags as $flag ) {
+			if ( ! in_array( $flag, [ 'y', 's' ], true ) ) {
+				$errors[] = sprintf( _('Invalid flag in "t": "%s"'), $flag );
+			}
+		}
+	}
+	if ( isset( $tags['x'] ) && ( ! is_numeric( $tags['x'] ) || (int) $tags['x'] <= 0 ) ) {
+		$errors[] = sprintf( _('Invalid value for "x": "%s" (must be positive integer timestamp)'), $tags['x'] );
+	}
+	if ( isset( $tags['g'] ) && $tags['g'] !== '*' ) {
+		// g tag should be dot-separated list of domain parts
+		if ( preg_match( '/[^a-zA-Z0-9.*]/', $tags['g'] ) ) {
+			$errors[] = sprintf( _('Invalid value for "g": "%s"'), $tags['g'] );
+		}
+	}
+	
+	// Check for unknown tags
+	$known_tags = [ 'p', 'h', 'k', 's', 't', 'x', 'g', 'note' ];
+	foreach ( $tags as $name => $value ) {
+		if ( ! in_array( $name, $known_tags, true ) ) {
+			$errors[] = sprintf( _('Unknown tag "%s"'), $name );
+		}
+	}
+	
+	return $errors;
+}
+
+function render_dns_checks( string $domain, string $dkim_selector = '', string $dkim_public_key = '' ): void
+{
+	$checks = [];
+	
+	// Helper to query DNS and compare
+	$check_dns = function( string $name, int $type, array $expected, string $label, ?callable $validator = null ) use ( &$checks ): void {
+		$records = @dns_get_record( $name, $type );
+		$found = false;
+		$actual_values = [];
+		$validation_errors = [];
+		if ( is_array( $records ) ) {
+			foreach ( $records as $record ) {
+				if ( $type === DNS_TXT && isset( $record[ 'txt' ] ) ) {
+					$actual_values[] = $record[ 'txt' ];
+					foreach ( $expected as $exp ) {
+						if ( stripos( $record[ 'txt' ], $exp ) !== false ) {
+							$found = true;
+						}
+					}
+					// Run validator if provided
+					if ( $validator !== null ) {
+						$errors = $validator( $record[ 'txt' ] );
+						if ( ! empty( $errors ) ) {
+							$validation_errors = array_merge( $validation_errors, $errors );
+						}
+					}
+				} elseif ( $type === DNS_MX && isset( $record[ 'mx' ] ) ) {
+					$actual_values[] = $record[ 'mx' ] . ' (priority: ' . $record[ 'pri' ] . ')';
+					foreach ( $expected as $exp ) {
+						if ( stripos( $record[ 'mx' ], $exp ) !== false ) {
+							$found = true;
+						}
+					}
+				} elseif ( $type === DNS_SRV && isset( $record[ 'target' ] ) ) {
+					$actual_values[] = $record[ 'target' ] . ':' . $record[ 'port' ];
+					foreach ( $expected as $exp ) {
+						if ( is_array( $exp ) && stripos( $record[ 'target' ], $exp[ 'target' ] ) !== false && (int) $record[ 'port' ] === (int) $exp[ 'port' ] ) {
+							$found = true;
+						}
+					}
+				} elseif ( $type === DNS_A && isset( $record[ 'ip' ] ) ) {
+					$actual_values[] = $record[ 'ip' ];
+					if ( in_array( $record[ 'ip' ], $expected, true ) ) {
+						$found = true;
+					}
+				} elseif ( $type === DNS_AAAA && isset( $record[ 'ipv6' ] ) ) {
+					$actual_values[] = $record[ 'ipv6' ];
+					if ( in_array( $record[ 'ipv6' ], $expected, true ) ) {
+						$found = true;
+					}
+				}
+			}
+		}
+		$checks[] = [
+			'label' => $label,
+			'name' => $name,
+			'expected' => $expected,
+			'actual' => $actual_values,
+			'found' => $found,
+			'validation_errors' => $validation_errors,
+		];
+	};
+	
+	$postmaster_email = 'postmaster@' . $domain;
+	
+	// TXT records
+	$check_dns( $domain, DNS_TXT, [ 'v=spf1', 'ip4:' . SERVER_IPV4, 'ip6:' . SERVER_IPV6, '-all' ], 'SPF record', 'validate_spf_record' );
+	$check_dns( '_dmarc.' . $domain, DNS_TXT, [ 'v=DMARC1', 'rua=mailto:' . $postmaster_email ], 'DMARC record', 'validate_dmarc_record' );
+	$check_dns( '_adsp._domainkey.' . $domain, DNS_TXT, [ 'dkim=all' ], 'ADSP record' );
+	$check_dns( '_domainkey.' . $domain, DNS_TXT, [ 'o=-', 'r=' . $postmaster_email ], 'DKIM policy record' );
+	$check_dns( '*._report._dmarc.' . $domain, DNS_TXT, [ 'v=DMARC1' ], 'DMARC report record' );
+	$check_dns( '_mta-sts.' . $domain, DNS_TXT, [ 'v=STSv1' ], 'MTA-STS record' );
+	$check_dns( '_smtp._tls.' . $domain, DNS_TXT, [ 'v=TLSRPTv1', 'rua=mailto:' . $postmaster_email ], 'TLSRPT record' );
+	
+	// SRV records
+	$check_dns( '_imaps._tcp.' . $domain, DNS_SRV, [ [ 'target' => $domain, 'port' => 993 ] ], 'IMAPS SRV record' );
+	$check_dns( '_submission._tcp.' . $domain, DNS_SRV, [ [ 'target' => $domain, 'port' => 587 ] ], 'Submission SRV record' );
+	
+	// MX record
+	$check_dns( $domain, DNS_MX, [ $domain ], 'MX record' );
+	
+	// MTA-STS records
+	$check_dns( 'mta-sts.' . $domain, DNS_A, [ SERVER_IPV4 ], 'A record (mta-sts)' );
+	$check_dns( 'mta-sts.' . $domain, DNS_AAAA, [ SERVER_IPV6 ], 'AAAA record (mta-sts)' );
+	
+	// DKIM record
+	if ( $dkim_selector !== '' && $dkim_public_key !== '' ) {
+		$check_dns( $dkim_selector . '._domainkey.' . $domain, DNS_TXT, [ 'v=DKIM1', 'p=' . $dkim_public_key ], 'DKIM public key', 'validate_dkim_record' );
+	}
+	
+	?>
+    <h3><?php echo htmlspecialchars(_('DNS Record Checks')); ?></h3>
+    <p><?php echo htmlspecialchars(_('The following DNS records should be configured for this domain:')); ?></p>
+    <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%;">
+        <thead>
+            <tr style="background:#f5f5f5;">
+                <th><?php echo htmlspecialchars(_('Record')); ?></th>
+                <th><?php echo htmlspecialchars(_('Name')); ?></th>
+                <th><?php echo htmlspecialchars(_('Status')); ?></th>
+                <th><?php echo htmlspecialchars(_('Details')); ?></th>
+                <th><?php echo htmlspecialchars(_('Validation')); ?></th>
+            </tr>
+        </thead>
+        <tbody>
+			<?php foreach ( $checks as $check ) { ?>
+            <tr>
+                <td><?php echo htmlspecialchars( $check[ 'label' ] ); ?></td>
+                <td><code><?php echo htmlspecialchars( $check[ 'name' ] ); ?></code></td>
+                <td>
+					<?php if ( $check[ 'found' ] ) { ?>
+                        <span style="color:#4CAF50; font-weight:bold;">✓ <?php echo htmlspecialchars(_('OK')); ?></span>
+					<?php } else { ?>
+                        <span style="color:#f44336; font-weight:bold;">✗ <?php echo htmlspecialchars(_('Missing')); ?></span>
+					<?php } ?>
+                </td>
+                <td>
+					<?php if ( ! empty( $check[ 'actual' ] ) ) { ?>
+                        <small><?php echo htmlspecialchars( implode( '; ', $check[ 'actual' ] ) ); ?></small>
+					<?php } else { ?>
+                        <small style="color:#999;"><?php echo htmlspecialchars(_('No records found')); ?></small>
+					<?php } ?>
+                </td>
+                <td>
+					<?php if ( ! empty( $check[ 'validation_errors' ] ) ) { ?>
+                        <div style="color:#f44336;">
+							<?php foreach ( $check[ 'validation_errors' ] as $error ) { ?>
+                                <div>• <?php echo htmlspecialchars( $error ); ?></div>
+							<?php } ?>
+                        </div>
+					<?php } elseif ( $check[ 'found' ] && in_array( $check[ 'label' ], [ 'SPF record', 'DMARC record', 'DKIM public key' ], true ) ) { ?>
+                        <span style="color:#4CAF50;">✓ <?php echo htmlspecialchars(_('Valid')); ?></span>
+					<?php } else { ?>
+                        <span style="color:#999;">—</span>
+					<?php } ?>
+                </td>
+            </tr>
+			<?php } ?>
+        </tbody>
+    </table>
+	<?php
+}
+
 function send_edit_domain(): void
 {
 	$db = get_db_instance();
@@ -1075,7 +1477,9 @@ function send_edit_domain(): void
 					</div>
 				</div>
 				<?php }
-				if ( $_SESSION[ 'email_admin_superadmin' ] ) { ?>
+				?>
+				<?php render_dns_checks( $admin[ 'domain' ], $admin[ 'dkim_selector' ], $public_key ?? '' ); ?>
+				<?php if ( $_SESSION[ 'email_admin_superadmin' ] ) { ?>
 				<div class="row">
 					<div class="col">
 						<button type="submit" name="action" value="confirm_regenerate_dkim_key"><?php echo htmlspecialchars(_('Regenerate DKIM key')); ?></button>
