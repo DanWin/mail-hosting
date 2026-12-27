@@ -146,6 +146,8 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 				$stmt->execute( [ $utf8_domain, $dkim[ 'key' ], $dkim[ 'selector' ] ] );
 				$stmt = $db->prepare( 'INSERT INTO domain_admins (username, domain) VALUES (?, ?);' );
 				$stmt->execute( [ $_POST[ 'admin' ], $utf8_domain ] );
+				$stmt = $db->prepare( 'INSERT INTO alias (address, goto, domain, created, modified, active, enforce_tls_in) VALUES (?, ?, ?, NOW(), NOW(), 1, 1);' );
+				$stmt->execute( [ 'postmaster@' . $utf8_domain, POSTMASTER_EMAIL, $utf8_domain ] );
 				if ( $ascii_domain !== $utf8_domain ) {
 					$stmt = $db->prepare( 'INSERT INTO alias_domain (active, alias_domain, target_domain, created, modified) VALUES (1, ?, ?, NOW(), NOW());' );
 					$stmt->execute( [ $ascii_domain, $utf8_domain ] );
@@ -218,10 +220,14 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 				$msg .= '<input type="hidden" name="alias_domain" value="' . htmlspecialchars( $_POST[ 'alias_domain' ] ) . '">';
 				$msg .= '<button type="submit" name="action" value="delete_alias_domain2">'.htmlspecialchars(_('Yes, I want to permanently delete this alias domain')).'</button></form>';
 			} elseif ( $_POST[ 'action' ] === 'delete_alias' && ! empty( $_POST[ 'alias' ] ) ) {
-				$msg .= '<div class="red" role="alert">'.sprintf(htmlspecialchars(_('Warning: This will permanently delete the alias "%s". It cannot be reversed. Are you absolutely sure?')), htmlspecialchars( $_POST[ 'alias' ] ) ).'</div>';
-				$msg .= '<form method="post"><input type="hidden" name="csrf_token" value="' . $_SESSION[ 'csrf_token' ] . '">';
-				$msg .= '<input type="hidden" name="alias" value="' . htmlspecialchars( $_POST[ 'alias' ] ) . '">';
-				$msg .= '<button type="submit" name="action" value="delete_alias2">'.htmlspecialchars(_('Yes, I want to permanently delete this alias')).'</button></form>';
+				if ( ! $_SESSION[ 'email_admin_superadmin' ] && stripos( $_POST[ 'alias' ], 'postmaster@' ) === 0 ) {
+					$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('The postmaster alias cannot be deleted by domain admins.')).'</div>';
+				} else {
+					$msg .= '<div class="red" role="alert">'.sprintf(htmlspecialchars(_('Warning: This will permanently delete the alias "%s". It cannot be reversed. Are you absolutely sure?')), htmlspecialchars( $_POST[ 'alias' ] ) ).'</div>';
+					$msg .= '<form method="post"><input type="hidden" name="csrf_token" value="' . $_SESSION[ 'csrf_token' ] . '">';
+					$msg .= '<input type="hidden" name="alias" value="' . htmlspecialchars( $_POST[ 'alias' ] ) . '">';
+					$msg .= '<button type="submit" name="action" value="delete_alias2">'.htmlspecialchars(_('Yes, I want to permanently delete this alias')).'</button></form>';
+				}
 			} elseif ( $_POST[ 'action' ] === 'delete_mailbox' && ! empty( $_POST[ 'user' ] ) ) {
 				$msg .= '<div class="red" role="alert">'.sprintf(htmlspecialchars(_('Warning: This will permanently delete the mailbox "%s". It cannot be reversed. Are you absolutely sure?')), htmlspecialchars( $_POST[ 'user' ] ) ).'</div>';
 				$msg .= '<form method="post"><input type="hidden" name="csrf_token" value="' . $_SESSION[ 'csrf_token' ] . '">';
@@ -261,7 +267,9 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 				$stmt->execute( [ $_POST[ 'alias_domain' ] ] );
 				$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully deleted alias domain.')).'</div>';
 			} elseif ( $_POST[ 'action' ] === 'delete_alias2' && ! empty( $_POST[ 'alias' ] ) ) {
-				if ( check_domain_access( $_POST[ 'alias' ], $msg ) ) {
+				if ( ! $_SESSION[ 'email_admin_superadmin' ] && stripos( $_POST[ 'alias' ], 'postmaster@' ) === 0 ) {
+					$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('The postmaster alias cannot be deleted by domain admins.')).'</div>';
+				} elseif ( check_domain_access( $_POST[ 'alias' ], $msg ) ) {
 					$stmt = $db->prepare( 'DELETE FROM alias WHERE address = ? AND identity IS NULL;' );
 					$stmt->execute( [ $_POST[ 'alias' ] ] );
 					$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully deleted alias.')).'</div>';
@@ -412,6 +420,8 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 					if ( $dkim !== null ) {
 						$stmt = $db->prepare( 'INSERT INTO domain (active, send_only, public_registration, domain, dkim_key, dkim_selector, created, modified) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW());' );
 						$stmt->execute( [ $active, $send_only, $public_registration, $utf8_domain, $dkim[ 'key' ], $dkim[ 'selector' ] ] );
+						$stmt = $db->prepare( 'INSERT INTO alias (address, goto, domain, created, modified, active, enforce_tls_in) VALUES (?, ?, ?, NOW(), NOW(), 1, 1);' );
+						$stmt->execute( [ 'postmaster@' . $utf8_domain, POSTMASTER_EMAIL, $utf8_domain ] );
 						if($ascii_domain !== $utf8_domain){
 							$stmt = $db->prepare( 'INSERT INTO alias_domain (active, alias_domain, target_domain, created, modified) VALUES (1, ?, ?, NOW(), NOW());' );
 							$stmt->execute( [ $ascii_domain, $utf8_domain ] );
@@ -461,18 +471,22 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 					}
 				}
 			} elseif ( $_POST[ 'action' ] === 'save_edit_alias' && ! empty( $_POST[ 'alias' ] ) && ! empty( $_POST[ 'target' ] ) ) {
-				$ok = check_email_valid( $_POST[ 'alias' ], $msg );
-				if ( $ok ) {
-					$ok = check_domain_access( $_POST[ 'alias' ], $msg );
-				}
-				if ( $ok ) {
-					$targets = preg_split( "/[\s,]+/", $_POST[ 'target' ] );
-					$alias_goto = validate_email_list( $targets, $msg );
-					$active = isset( $_POST[ 'active' ] ) ? 1 : 0;
-					$enforce_tls_in = isset( $_POST[ 'enforce_tls_in' ] ) ? 1 : 0;
-					$stmt = $db->prepare( 'UPDATE alias SET goto = ?, active = ?, enforce_tls_in = ?, modified = NOW() WHERE address = ? AND identity IS NULL;' );
-					$stmt->execute( [ $alias_goto, $active, $enforce_tls_in, $_POST[ 'alias' ] ] );
-					$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully updated alias.')).'</div>';
+				if ( ! $_SESSION[ 'email_admin_superadmin' ] && stripos( $_POST[ 'alias' ], 'postmaster@' ) === 0 ) {
+					$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('The postmaster alias cannot be modified by domain admins.')).'</div>';
+				} else {
+					$ok = check_email_valid( $_POST[ 'alias' ], $msg );
+					if ( $ok ) {
+						$ok = check_domain_access( $_POST[ 'alias' ], $msg );
+					}
+					if ( $ok ) {
+						$targets = preg_split( "/[\s,]+/", $_POST[ 'target' ] );
+						$alias_goto = validate_email_list( $targets, $msg );
+						$active = isset( $_POST[ 'active' ] ) ? 1 : 0;
+						$enforce_tls_in = isset( $_POST[ 'enforce_tls_in' ] ) ? 1 : 0;
+						$stmt = $db->prepare( 'UPDATE alias SET goto = ?, active = ?, enforce_tls_in = ?, modified = NOW() WHERE address = ? AND identity IS NULL;' );
+						$stmt->execute( [ $alias_goto, $active, $enforce_tls_in, $_POST[ 'alias' ] ] );
+						$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully updated alias.')).'</div>';
+					}
 				}
 			} elseif ( $_POST[ 'action' ] === 'save_edit_mailbox' && ! empty( $_POST[ 'user' ] ) ) {
 				$ok = check_email_valid( $_POST[ 'user' ], $msg );
@@ -1924,7 +1938,13 @@ function send_manage_aliases(): void
 			if ( $tmp[ 'active' ] === 1 ) {
 				$active = _('Active');
 			}
-			echo '<div class="row"><div class="col">' . htmlspecialchars( $tmp[ 'address' ] ) . '</div><div class="col">' . htmlspecialchars( $tmp[ 'goto' ] ) . '</div><div class="col">' . htmlspecialchars($active) . '</div><div class="col">' . $tmp[ 'modified' ] . '</div><div class="col"><button type="submit" name="alias" value="' . htmlspecialchars( $tmp[ 'address' ] ) . '">'.htmlspecialchars(_('Edit')).'</button></div></div>';
+			$is_postmaster = stripos( $tmp[ 'address' ], 'postmaster@' ) === 0;
+			$can_edit = $_SESSION[ 'email_admin_superadmin' ] || ! $is_postmaster;
+			echo '<div class="row"><div class="col">' . htmlspecialchars( $tmp[ 'address' ] ) . '</div><div class="col">' . htmlspecialchars( $tmp[ 'goto' ] ) . '</div><div class="col">' . htmlspecialchars($active) . '</div><div class="col">' . $tmp[ 'modified' ] . '</div><div class="col">';
+			if ( $can_edit ) {
+				echo '<button type="submit" name="alias" value="' . htmlspecialchars( $tmp[ 'address' ] ) . '">'.htmlspecialchars(_('Edit')).'</button>';
+			}
+			echo '</div></div>';
 		}
 		?></form>
     <p><a href="?action=new_alias"><?php echo htmlspecialchars(_('Create new alias')); ?></a></p>
@@ -1969,36 +1989,45 @@ function send_edit_alias(): void
 	$stmt->bindValue( ':alias', $_POST[ 'alias' ], PDO::PARAM_STR );
 	$stmt->execute();
 	if ( $alias = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
+		$is_postmaster = stripos( $alias[ 'address' ], 'postmaster@' ) === 0;
+		$is_readonly = $is_postmaster && ! $_SESSION[ 'email_admin_superadmin' ];
 		?>
         <h2><?php printf(htmlspecialchars(_('Edit alias %s')), htmlspecialchars( $_POST[ 'alias' ] ) ); ?></h2>
+		<?php if ( $is_readonly ) { ?>
+        <p class="red"><?php echo htmlspecialchars(_('This is the postmaster alias for your domain. It cannot be modified or deleted by domain admins.')); ?></p>
+		<?php } ?>
         <form class="form_limit" action="admin.php" method="post">
             <input type="hidden" name="csrf_token" value="<?php echo $_SESSION[ 'csrf_token' ]; ?>">
             <input type="hidden" name="alias" value="<?php echo htmlspecialchars( $_POST[ 'alias' ] ); ?>">
             <div class="row">
                 <div class="col"><label for="target"><?php echo htmlspecialchars(_('Target')); ?></label></div>
                 <div class="col"><textarea name="target"
-                                           id="target"><?php echo str_replace( ',', "\n", htmlspecialchars( $alias[ 'goto' ] ) ); ?></textarea>
+                                           id="target"<?php echo $is_readonly ? ' readonly' : ''; ?>><?php echo str_replace( ',', "\n", htmlspecialchars( $alias[ 'goto' ] ) ); ?></textarea>
                 </div>
             </div>
             <div class="row">
                 <div class="col"><label><input type="checkbox" name="active"
-                                               value="1"<?php echo $alias[ 'active' ] ? ' checked' : ''; ?>><?php echo htmlspecialchars(_('Active')); ?></label>
+                                               value="1"<?php echo $alias[ 'active' ] ? ' checked' : ''; ?><?php echo $is_readonly ? ' disabled' : ''; ?>><?php echo htmlspecialchars(_('Active')); ?></label>
                 </div>
             </div>
             <div class="row">
                 <div class="col"><label><input type="checkbox" name="enforce_tls_in"
-                                               value="1"<?php echo $alias[ 'enforce_tls_in' ] ? ' checked' : ''; ?>><?php echo htmlspecialchars(_('Enforce encryption')); ?></label></div>
+                                               value="1"<?php echo $alias[ 'enforce_tls_in' ] ? ' checked' : ''; ?><?php echo $is_readonly ? ' disabled' : ''; ?>><?php echo htmlspecialchars(_('Enforce encryption')); ?></label></div>
             </div>
+			<?php if ( ! $is_readonly ) { ?>
             <div class="row">
                 <div class="col">
                     <button name="action" value="save_edit_alias" type="submit"><?php echo htmlspecialchars(_('Save changes')); ?></button>
                 </div>
             </div>
+			<?php } ?>
+			<?php if ( ! $is_readonly ) { ?>
             <div class="row">
                 <div class="col">
                     <button type="submit" name="action" value="delete_alias"><?php echo htmlspecialchars(_('Delete alias')); ?></button>
                 </div>
             </div>
+			<?php } ?>
         </form>
 		<?php
 	} else {
