@@ -1632,6 +1632,94 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	$check_dns( 'autodiscover.' . $domain, DNS_A, [ SERVER_IPV4 ], 'Autodiscover A record', null, null, SERVER_IPV4 );
 	$check_dns( 'autodiscover.' . $domain, DNS_AAAA, [ SERVER_IPV6 ], 'Autodiscover AAAA record', null, null, SERVER_IPV6 );
 	
+	// HTTP fetch checks: if the A/AAAA records for mta-sts, autodiscover, or autoconfig
+	// resolve to our server, verify the webserver actually serves the expected content.
+	$http_targets = [
+		'mta-sts' => [
+			'host' => 'mta-sts.' . $domain,
+			'url' => 'https://mta-sts.' . $domain . '/.well-known/mta-sts.txt',
+			'label' => 'MTA-STS HTTPS fetch',
+			'expect' => 'v=STSv1',
+		],
+		'autodiscover' => [
+			'host' => 'autodiscover.' . $domain,
+			'url' => 'https://autodiscover.' . $domain . '/autodiscover/autodiscover.xml',
+			'label' => 'Autodiscover HTTPS fetch',
+			'expect' => null,
+		],
+		'autoconfig' => [
+			'host' => 'autoconfig.' . $domain,
+			'url' => 'https://autoconfig.' . $domain . '/mail/config-v1.1.xml',
+			'label' => 'Autoconfig HTTPS fetch',
+			'expect' => null,
+		],
+	];
+	foreach ( $http_targets as $target ) {
+		$dns_found = false;
+		foreach ( $checks as $check ) {
+			if ( $check[ 'name' ] === $target[ 'host' ]
+				&& in_array( $check[ 'type_name' ], [ 'A', 'AAAA' ], true )
+				&& $check[ 'found' ] ) {
+				$dns_found = true;
+				break;
+			}
+		}
+		if ( ! $dns_found ) {
+			continue;
+		}
+		$context = stream_context_create( [
+			'http' => [
+				'timeout' => 10,
+				'follow_location' => 1,
+				'max_redirects' => 3,
+				'ignore_errors' => true,
+			],
+			'ssl' => [
+				'verify_peer' => true,
+				'verify_peer_name' => true,
+			],
+		] );
+		$body = @file_get_contents( $target[ 'url' ], false, $context );
+		$http_status = 0;
+		$http_error = '';
+		if ( isset( $http_response_header ) && is_array( $http_response_header ) ) {
+			foreach ( $http_response_header as $header ) {
+				if ( preg_match( '#^HTTP/\S+\s+(\d+)#', $header, $m ) ) {
+					$http_status = (int) $m[ 1 ];
+				}
+			}
+		}
+		$found = false;
+		$actual = [];
+		$validation_errors = [];
+		if ( $body === false ) {
+			$error = error_get_last();
+			$http_error = $error[ 'message' ] ?? _('Failed to fetch URL');
+			$validation_errors[] = $http_error;
+		} else {
+			$actual[] = 'HTTP ' . $http_status;
+			if ( $http_status >= 200 && $http_status < 300 ) {
+				if ( $target[ 'expect' ] === null || stripos( $body, $target[ 'expect' ] ) !== false ) {
+					$found = true;
+				} else {
+					$validation_errors[] = sprintf( _('Response does not contain expected content "%s"'), $target[ 'expect' ] );
+				}
+			} else {
+				$validation_errors[] = sprintf( _('Unexpected HTTP status: %d'), $http_status );
+			}
+		}
+		$checks[] = [
+			'label' => $target[ 'label' ],
+			'name' => $target[ 'url' ],
+			'type_name' => 'HTTPS',
+			'expected' => [],
+			'expected_display' => $target[ 'url' ],
+			'actual' => $actual,
+			'found' => $found,
+			'validation_errors' => $validation_errors,
+		];
+	}
+	
 	?>
     <h3><?php echo htmlspecialchars(_('DNS Record Checks')); ?></h3>
     <p><?php echo htmlspecialchars(_('The following DNS records should be configured for this domain:')); ?></p>
