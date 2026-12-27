@@ -292,8 +292,9 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 				} else {
 					$active = isset( $_POST[ 'active' ] ) ? 1 : 0;
 					$send_only = isset( $_POST[ 'send_only' ] ) ? 1 : 0;
-					$stmt = $db->prepare( 'UPDATE domain SET active = ?, send_only = ?, modified = NOW() WHERE domain = ?;' );
-					$stmt->execute( [ $active, $send_only, $_POST[ 'domain' ] ] );
+					$public_registration = isset( $_POST[ 'public_registration' ] ) ? 1 : 0;
+					$stmt = $db->prepare( 'UPDATE domain SET active = ?, send_only = ?, public_registration = ?, modified = NOW() WHERE domain = ?;' );
+					$stmt->execute( [ $active, $send_only, $public_registration, $_POST[ 'domain' ] ] );
 					$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully updated domain.')).'</div>';
 					$msg .= sync_admin_dkim_keys_alert();
 				}
@@ -319,6 +320,7 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 					$utf8_domain = idn_to_utf8( $domain, IDNA_NONTRANSITIONAL_TO_UNICODE );
 					$active = isset( $_POST[ 'active' ] ) ? 1 : 0;
 					$send_only = isset( $_POST[ 'send_only' ] ) ? 1 : 0;
+					$public_registration = isset( $_POST[ 'public_registration' ] ) ? 1 : 0;
 					$dkim = null;
 					try {
 						$dkim = generate_rsa_dkim_key();
@@ -327,8 +329,8 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 						$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Unable to generate a DKIM key for the new domain.')).'</div>';
 					}
 					if ( $dkim !== null ) {
-						$stmt = $db->prepare( 'INSERT INTO domain (active, send_only, domain, dkim_key, dkim_selector, created, modified) VALUES (?, ?, ?, ?, ?, NOW(), NOW());' );
-						$stmt->execute( [ $active, $send_only, $utf8_domain, $dkim[ 'key' ], $dkim[ 'selector' ] ] );
+						$stmt = $db->prepare( 'INSERT INTO domain (active, send_only, public_registration, domain, dkim_key, dkim_selector, created, modified) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW());' );
+						$stmt->execute( [ $active, $send_only, $public_registration, $utf8_domain, $dkim[ 'key' ], $dkim[ 'selector' ] ] );
 						if($ascii_domain !== $utf8_domain){
 							$stmt = $db->prepare( 'INSERT INTO alias_domain (active, alias_domain, target_domain, created, modified) VALUES (1, ?, ?, NOW(), NOW());' );
 							$stmt->execute( [ $ascii_domain, $utf8_domain ] );
@@ -970,7 +972,7 @@ function send_manage_domains(): void
 	}
 	$total = (int) $countStmt->fetchColumn();
 	$totalPages = max( 1, (int) ceil( $total / ADMIN_LIST_PAGE_SIZE ) );
-	$stmt = $db->prepare( 'SELECT domain, modified, active, send_only FROM domain' . $search_clause . ' ORDER BY domain LIMIT :limit OFFSET :offset;' );
+	$stmt = $db->prepare( 'SELECT domain, modified, active, send_only, public_registration FROM domain' . $search_clause . ' ORDER BY domain LIMIT :limit OFFSET :offset;' );
 	if ( $search_pattern !== null ) {
 		$stmt->bindValue( ':search', $search_pattern, PDO::PARAM_STR );
 	}
@@ -988,6 +990,7 @@ function send_manage_domains(): void
         <div class="row">
             <div class="col"><?php echo htmlspecialchars(_('Domain')); ?></div>
             <div class="col"><?php echo htmlspecialchars(_('Active')); ?></div>
+            <div class="col"><?php echo htmlspecialchars(_('Public registration')); ?></div>
             <div class="col"><?php echo htmlspecialchars(_('Last modified')); ?></div>
             <div class="col"><?php echo htmlspecialchars(_('Edit domain')); ?></div>
         </div>
@@ -999,7 +1002,8 @@ function send_manage_domains(): void
 			} elseif ( $tmp[ 'active' ] === -1 ) {
 				$active = _('Deleting');
 			}
-			echo '<div class="row"><div class="col">' . htmlspecialchars( $tmp[ 'domain' ] ) . '</div><div class="col">' . htmlspecialchars($active) . '</div><div class="col">' . $tmp[ 'modified' ] . '</div><div class="col"><button type="submit" name="domain" value="' . htmlspecialchars( $tmp[ 'domain' ] ) . '">'.htmlspecialchars(_('Edit')).'</button></div></div>';
+			$public_registration = (int) $tmp[ 'public_registration' ] === 1 ? _('Enabled') : _('Disabled');
+			echo '<div class="row"><div class="col">' . htmlspecialchars( $tmp[ 'domain' ] ) . '</div><div class="col">' . htmlspecialchars($active) . '</div><div class="col">' . htmlspecialchars( $public_registration ) . '</div><div class="col">' . $tmp[ 'modified' ] . '</div><div class="col"><button type="submit" name="domain" value="' . htmlspecialchars( $tmp[ 'domain' ] ) . '">'.htmlspecialchars(_('Edit')).'</button></div></div>';
 		}
 		?></form>
 	<?php if ( $_SESSION[ 'email_admin_superadmin' ] ) { ?>
@@ -1024,6 +1028,9 @@ function send_new_domain(): void
         </div>
         <div class="row">
             <div class="col"><label><input type="checkbox" name="send_only" value="1"><?php echo htmlspecialchars(_('Send-only domain (deliver mail via MX records instead of local mailboxes)')); ?></label></div>
+        </div>
+        <div class="row">
+            <div class="col"><label><input type="checkbox" name="public_registration" value="1" checked><?php echo htmlspecialchars(_('Allow public registration on this domain')); ?></label></div>
         </div>
         <div class="row">
             <div class="col">
@@ -1487,7 +1494,7 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 function send_edit_domain(): void
 {
 	$db = get_db_instance();
-	$stmt = $db->prepare( 'SELECT domain, active, send_only, dkim_key, dkim_selector FROM domain WHERE domain = ?;' );
+	$stmt = $db->prepare( 'SELECT domain, active, send_only, public_registration, dkim_key, dkim_selector FROM domain WHERE domain = ?;' );
 	$stmt->execute( [ $_POST[ 'domain' ] ] );
 	if ( $admin = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 		?>
@@ -1503,6 +1510,11 @@ function send_edit_domain(): void
             <div class="row">
                 <div class="col"><label><input type="checkbox" name="send_only"
                                                value="1"<?php echo $admin[ 'send_only' ] ? ' checked' : ''; ?>><?php echo htmlspecialchars(_('Send-only domain (deliver mail via MX records instead of local mailboxes)')); ?></label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col"><label><input type="checkbox" name="public_registration"
+                                               value="1"<?php echo $admin[ 'public_registration' ] ? ' checked' : ''; ?>><?php echo htmlspecialchars(_('Allow public registration on this domain')); ?></label>
                 </div>
             </div>
 			<?php if(!str_ends_with( $admin[ 'domain' ], '.onion' )) { ?>

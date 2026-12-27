@@ -45,7 +45,7 @@ if ( isset( $_POST[ 'user' ] ) ) {
 		$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Invalid username. It may not contain a +, \', " or /.')).'</div>';
 	}
 	$user = mb_strtolower( $match[ 1 ] ?? '' );
-	$domain = $match[ 3 ] ?? CLEARNET_SERVER;
+	$domain = $match[ 3 ] ?? ( is_string( $_POST[ 'domain' ] ?? null ) ? $_POST[ 'domain' ] : CLEARNET_SERVER );
 	if ( $ok && ( empty( $_POST[ 'pwd' ] ) || empty( $_POST[ 'pwd2' ] ) || $_POST[ 'pwd' ] !== $_POST[ 'pwd2' ] ) ) {
 		$ok = false;
 		$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Passwords empty or don\'t match')).'</div>';
@@ -55,12 +55,18 @@ if ( isset( $_POST[ 'user' ] ) ) {
 		if ( $tmp = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 			$domain = $tmp[ 'target_domain' ];
 		}
-		$stmt = $db->prepare( 'SELECT null FROM domain WHERE domain = ? AND active = 1;' );
+		$stmt = $db->prepare( 'SELECT public_registration FROM domain WHERE domain = ? AND active = 1 AND send_only = 0;' );
 		$stmt->execute( [ $domain ] );
-		if ( ! $stmt->fetch() ) {
+		if ( $tmp = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
+			if ( (int) $tmp[ 'public_registration' ] !== 1 ) {
+				$ok = false;
+				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Public registration is disabled for this domain. Please contact the domain administrator.')).'</div>';
+			}
+		} else {
 			$ok = false;
 			$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('The domain you specified is not allowed')).'</div>';
-		} else {
+		}
+		if ( $ok ) {
 			$validator = new EmailValidator();
 			if ( ! $validator->isValid( "$user@$domain", new NoRFCWarningsValidation() ) ) {
 				$ok = false;
@@ -153,6 +159,26 @@ if( ! REGISTRATION_ENABLED ) {
 		<div class="row">
 			<div class="col"><label for="user"><?php echo htmlspecialchars(_('Username')); ?></label></div>
 			<div class="col"><input type="text" name="user" id="user" autocomplete="username" required value="<?php echo htmlspecialchars( $_POST[ 'user' ] ?? '' ); ?>" autofocus></div>
+		</div>
+		<div class="row">
+			<div class="col"><label for="domain"><?php echo htmlspecialchars(_('Domain')); ?></label></div>
+			<div class="col">
+				<select name="domain" id="domain" required>
+					<?php
+					$db = get_db_instance();
+					$stmt = $db->query( 'SELECT domain FROM domain WHERE active = 1 AND public_registration = 1 AND send_only = 0 ORDER BY domain;' );
+					$domains = $stmt->fetchAll( PDO::FETCH_COLUMN );
+					$selected_domain = is_string( $_POST[ 'domain' ] ?? null ) ? $_POST[ 'domain' ] : CLEARNET_SERVER;
+					if ( ! in_array( $selected_domain, $domains, true ) && ! empty( $domains ) ) {
+						$selected_domain = $domains[ 0 ];
+					}
+					foreach ( $domains as $domain_option ) {
+						$selected = ( $domain_option === $selected_domain ) ? ' selected' : '';
+						echo '<option value="' . htmlspecialchars( $domain_option ) . '"' . $selected . '>' . htmlspecialchars( $domain_option ) . '</option>';
+					}
+					?>
+				</select>
+			</div>
 		</div>
 		<?php if ( INVITE_CODES_ENABLED ) { ?>
 		<div class="row">
