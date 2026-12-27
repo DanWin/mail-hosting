@@ -1639,19 +1639,19 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 			'host' => 'mta-sts.' . $domain,
 			'url' => 'https://mta-sts.' . $domain . '/.well-known/mta-sts.txt',
 			'label' => 'MTA-STS HTTPS fetch',
-			'expect' => 'v=STSv1',
+			'expect' => 'version: STSv1',
 		],
 		'autodiscover' => [
 			'host' => 'autodiscover.' . $domain,
 			'url' => 'https://autodiscover.' . $domain . '/autodiscover/autodiscover.xml',
 			'label' => 'Autodiscover HTTPS fetch',
-			'expect' => null,
+			'expect' => '<Autodiscover xmlns="http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006">',
 		],
 		'autoconfig' => [
 			'host' => 'autoconfig.' . $domain,
 			'url' => 'https://autoconfig.' . $domain . '/mail/config-v1.1.xml',
 			'label' => 'Autoconfig HTTPS fetch',
-			'expect' => null,
+			'expect' => '<clientConfig version="1.1">',
 		],
 	];
 	foreach ( $http_targets as $target ) {
