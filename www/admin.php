@@ -974,7 +974,7 @@ function send_edit_admin(): void
                 <div class="col"><select name="domains[]" id="domains" multiple><?php
 						$domains = [];
 						$managed_domains = [];
-						$stmt = $db->query( 'SELECT domain FROM domain;' );
+						$stmt = $db->query( 'SELECT domain FROM domain ORDER BY domain;' );
 						while ( $tmp = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 							$domains [] = $tmp[ 'domain' ];
 						}
@@ -984,7 +984,7 @@ function send_edit_admin(): void
 							$managed_domains [] = $tmp[ 'domain' ];
 						}
 						foreach ( $domains as $domain ) {
-							echo '<option value="' . htmlspecialchars( $domain ) . '"' . ( in_array( $domain, $managed_domains, true ) ? ' selected' : '' ) . '>' . htmlspecialchars( $domain ) . '</value>';
+							echo '<option value="' . htmlspecialchars( $domain ) . '"' . ( in_array( $domain, $managed_domains, true ) ? ' selected' : '' ) . '>' . htmlspecialchars( $domain ) . '</option>';
 						}
 						?></select></div>
             </div>
