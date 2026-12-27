@@ -85,3 +85,4 @@ smtpd_recipient_limit = 5
 smtp_pix_workarounds = delay_dotcrlf
 smtpd_forbid_bare_newline = yes
 smtpd_forbid_unauth_pipelining = yes
+internal_mail_filter_classes = bounce
