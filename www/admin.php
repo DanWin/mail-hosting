@@ -2208,7 +2208,6 @@ function send_reports(): void
 		.report-legend-color-spf { background:#f9ab00; }
 		.report-table { border-collapse:collapse; width:100%; margin-top:20px; }
 		.report-table th, .report-table td { padding:8px; border:1px solid #ddd; }
-		.report-table thead tr { background:#f5f5f5; }
     </style>
     <svg class="report-graph" width="<?php echo $width; ?>" height="<?php echo $height; ?>">
 		<?php
