@@ -85,6 +85,79 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 					$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Incorrect username or password')).'</div>';
 				}
 			}
+		} elseif ( empty( $_SESSION[ 'email_admin_user' ] ) && PUBLIC_ADMIN_REGISTRATION_ENABLED && $_POST[ 'action' ] === 'save_public_admin_registration' ) {
+			$ok = true;
+			if ( ! check_captcha( $_POST[ 'challenge' ] ?? '', $_POST[ 'captcha' ] ?? '' ) ) {
+				$ok = false;
+				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Invalid captcha')).'</div>';
+			}
+			if ( empty( $_POST[ 'admin' ] ) ) {
+				$ok = false;
+				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Invalid username')).'</div>';
+			}
+			if ( empty( $_POST[ 'domain' ] ) || trim( $_POST[ 'domain' ] ) === '' ) {
+				$ok = false;
+				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Adding a domain is mandatory during registration.')).'</div>';
+			}
+			if ( empty( $_POST[ 'pass_update' ] ) || empty( $_POST[ 'pass_update2' ] ) || $_POST[ 'pass_update' ] !== $_POST[ 'pass_update2' ] ) {
+				$ok = false;
+				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Passwords empty or don\'t match')).'</div>';
+			}
+			if ( $ok ) {
+				$domain = trim( $_POST[ 'domain' ] );
+				$stmt = $db->prepare( 'SELECT null FROM domain WHERE domain = ? UNION SELECT null FROM alias_domain WHERE alias_domain = ?;' );
+				$stmt->execute( [ $domain, $domain ] );
+				if ( $stmt->fetch() ) {
+					$ok = false;
+					$msg .= '<div class="red" role="alert">'.sprintf(htmlspecialchars(_('Oops, it looks like the domain "%s" already exists.')), htmlspecialchars( $domain ) ).'</div>';
+				}
+			}
+			if ( $ok ) {
+				$stmt = $db->prepare( 'SELECT null FROM admin WHERE username = ?;' );
+				$stmt->execute( [ $_POST[ 'admin' ] ] );
+				if ( $stmt->fetch() ) {
+					$ok = false;
+					$msg .= '<div class="red" role="alert">'.sprintf(htmlspecialchars(_('Oops, it looks like the admin account "%s" already exists.')), htmlspecialchars( $_POST[ 'admin' ] ) ).'</div>';
+				}
+			}
+			if ( $ok ) {
+				$ascii_domain = idn_to_ascii( $domain, IDNA_NONTRANSITIONAL_TO_ASCII );
+				$utf8_domain = idn_to_utf8( $domain, IDNA_NONTRANSITIONAL_TO_UNICODE );
+				if ( ! is_string( $ascii_domain ) || ! is_string( $utf8_domain ) ) {
+					$ok = false;
+					$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Invalid domain name.')).'</div>';
+				}
+			}
+			if ( $ok ) {
+				$hash = password_hash( $_POST[ 'pass_update' ], PASSWORD_ARGON2ID );
+				try {
+					$dkim = generate_rsa_dkim_key();
+				} catch ( RuntimeException $exception ) {
+					error_log( 'Failed to generate DKIM key for new domain ' . $utf8_domain . ': ' . $exception->getMessage() );
+					$ok = false;
+					$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Unable to generate a DKIM key for the new domain.')).'</div>';
+				}
+			}
+			if ( $ok ) {
+				$db->beginTransaction();
+				$stmt = $db->prepare( 'INSERT INTO admin (password_hash_type, password, superadmin, active, username, created, modified) VALUES ("{ARGON2ID}", ?, 0, 1, ?, NOW(), NOW());' );
+				$stmt->execute( [ $hash, $_POST[ 'admin' ] ] );
+				$stmt = $db->prepare( 'INSERT INTO domain (active, send_only, public_registration, domain, dkim_key, dkim_selector, created, modified) VALUES (0, 0, 1, ?, ?, ?, NOW(), NOW());' );
+				$stmt->execute( [ $utf8_domain, $dkim[ 'key' ], $dkim[ 'selector' ] ] );
+				$stmt = $db->prepare( 'INSERT INTO domain_admins (username, domain) VALUES (?, ?);' );
+				$stmt->execute( [ $_POST[ 'admin' ], $utf8_domain ] );
+				if ( $ascii_domain !== $utf8_domain ) {
+					$stmt = $db->prepare( 'INSERT INTO alias_domain (active, alias_domain, target_domain, created, modified) VALUES (1, ?, ?, NOW(), NOW());' );
+					$stmt->execute( [ $ascii_domain, $utf8_domain ] );
+				}
+				$db->commit();
+				$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully registered admin account and domain. The domain is currently inactive — please configure the required DNS records (SPF, DKIM, DMARC) and then activate the domain.')).'</div>';
+				$msg .= sync_admin_dkim_keys_alert();
+			} else {
+				if ( $db->inTransaction() ) {
+					$db->rollBack();
+				}
+			}
 		} elseif ( ! empty( $_SESSION[ 'email_admin_user' ] ) && $_POST[ 'action' ] === 'start_admin_totp_setup' ) {
 			$_SESSION[ 'admin_totp_setup' ] = generate_totp_secret();
 		} elseif ( ! empty( $_SESSION[ 'email_admin_user' ] ) && $_POST[ 'action' ] === 'enable_admin_totp' && ! empty( $_SESSION[ 'admin_totp_setup' ] ) ) {
@@ -285,14 +358,22 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 					}
 				}
 			} elseif ( $_POST[ 'action' ] === 'save_edit_domain' && ! empty( $_POST[ 'domain' ] ) && $_SESSION[ 'email_admin_superadmin' ] ) {
-				$stmt = $db->prepare( 'SELECT null FROM domain WHERE domain = ?;' );
+				$stmt = $db->prepare( 'SELECT dkim_key, dkim_selector, active FROM domain WHERE domain = ?;' );
 				$stmt->execute( [ $_POST[ 'domain' ] ] );
-				if ( ! $stmt->fetch() ) {
+				$domain_row = $stmt->fetch( PDO::FETCH_ASSOC );
+				if ( ! $domain_row ) {
 					$msg .= '<div class="red" role="alert">'.sprintf(htmlspecialchars(_('Oops, it looks like the domain "%s" doesn\'t exists.')), htmlspecialchars( $_POST[ 'domain' ] ) ).'</div>';
 				} else {
 					$active = isset( $_POST[ 'active' ] ) ? 1 : 0;
 					$send_only = isset( $_POST[ 'send_only' ] ) ? 1 : 0;
 					$public_registration = isset( $_POST[ 'public_registration' ] ) ? 1 : 0;
+					if ( $active === 1 && (int) $domain_row[ 'active' ] !== 1 ) {
+						$public_key = get_rsa_dkim_public_key_base64( $domain_row[ 'dkim_key' ] );
+						if ( $public_key === null || ! check_critical_dns_records( $_POST[ 'domain' ], $domain_row[ 'dkim_selector' ], $public_key ) ) {
+							$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Cannot activate domain: the required DNS records for SPF, DKIM, and DMARC are not correctly configured. Please verify the DNS records first.')).'</div>';
+							$active = 0;
+						}
+					}
 					$stmt = $db->prepare( 'UPDATE domain SET active = ?, send_only = ?, public_registration = ?, modified = NOW() WHERE domain = ?;' );
 					$stmt->execute( [ $active, $send_only, $public_registration, $_POST[ 'domain' ] ] );
 					$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully updated domain.')).'</div>';
@@ -583,6 +664,35 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
                 </div>
             </div>
         </form>
+		<?php if ( PUBLIC_ADMIN_REGISTRATION_ENABLED ) { ?>
+        <h2><?php echo htmlspecialchars(_('Register admin account')); ?></h2>
+        <p><?php echo htmlspecialchars(_('Register a new admin account with your own domain. The domain will be created as inactive until the required DNS records (SPF, DKIM, DMARC) are configured.')); ?></p>
+        <form class="form_limit" action="admin.php" method="post">
+            <input type="hidden" name="csrf_token" value="<?php echo $_SESSION[ 'csrf_token' ]; ?>">
+            <div class="row">
+                <div class="col"><label for="reg_admin"><?php echo htmlspecialchars(_('Username')); ?></label></div>
+                <div class="col"><input type="text" name="admin" id="reg_admin" autocomplete="username" required></div>
+            </div>
+            <div class="row">
+                <div class="col"><label for="reg_domain"><?php echo htmlspecialchars(_('Domain')); ?></label></div>
+                <div class="col"><input type="text" name="domain" id="reg_domain" required></div>
+            </div>
+            <div class="row">
+                <div class="col"><label for="reg_pass_update"><?php echo htmlspecialchars(_('Password')); ?></label></div>
+                <div class="col"><input type="password" name="pass_update" id="reg_pass_update" autocomplete="new-password" required></div>
+            </div>
+            <div class="row">
+                <div class="col"><label for="reg_pass_update2"><?php echo htmlspecialchars(_('Password again')); ?></label></div>
+                <div class="col"><input type="password" name="pass_update2" id="reg_pass_update2" autocomplete="new-password" required></div>
+            </div>
+			<?php send_captcha(); ?>
+            <div class="row">
+                <div class="col">
+                    <button name="action" value="save_public_admin_registration" type="submit"><?php echo htmlspecialchars(_('Register')); ?></button>
+                </div>
+            </div>
+        </form>
+		<?php } ?>
 	<?php } else {
 		if ( empty( $_REQUEST[ 'action' ] ) || in_array( $_REQUEST[ 'action' ], [ 'login', 'verify_admin_totp' ], true ) ) {
 			?><p><?php echo htmlspecialchars(_('Welcome to the admin management interface. You can configure your domain(s) and accounts here. Please select an option from the menu.')); ?></p><?php
@@ -1299,6 +1409,76 @@ function validate_dkim_record( string $record ): array
 	}
 	
 	return $errors;
+}
+
+/**
+ * Check whether the critical DNS records (SPF, DMARC, DKIM) are correctly configured for a domain.
+ * Returns true only if all three are found and valid.
+ */
+function check_critical_dns_records( string $domain, string $dkim_selector, string $dkim_public_key ): bool
+{
+	if ( $dkim_selector === '' || $dkim_public_key === '' ) {
+		return false;
+	}
+
+	$postmaster_email = 'postmaster@' . $domain;
+
+	// SPF record
+	$spf_records = @dns_get_record( $domain, DNS_TXT );
+	$spf_ok = false;
+	if ( is_array( $spf_records ) ) {
+		foreach ( $spf_records as $record ) {
+			if ( isset( $record[ 'txt' ] ) && stripos( $record[ 'txt' ], 'v=spf1' ) === 0 ) {
+				$errors = validate_spf_record( $record[ 'txt' ] );
+				$has_ipv4 = stripos( $record[ 'txt' ], 'ip4:' . SERVER_IPV4 ) !== false;
+				$has_ipv6 = stripos( $record[ 'txt' ], 'ip6:' . SERVER_IPV6 ) !== false;
+				if ( empty( $errors ) && $has_ipv4 && $has_ipv6 ) {
+					$spf_ok = true;
+					break;
+				}
+			}
+		}
+	}
+	if ( ! $spf_ok ) {
+		return false;
+	}
+
+	// DMARC record
+	$dmarc_records = @dns_get_record( '_dmarc.' . $domain, DNS_TXT );
+	$dmarc_ok = false;
+	if ( is_array( $dmarc_records ) ) {
+		foreach ( $dmarc_records as $record ) {
+			if ( isset( $record[ 'txt' ] ) && stripos( $record[ 'txt' ], 'v=DMARC1' ) === 0 ) {
+				$errors = validate_dmarc_record( $record[ 'txt' ] );
+				if ( empty( $errors ) ) {
+					$dmarc_ok = true;
+					break;
+				}
+			}
+		}
+	}
+	if ( ! $dmarc_ok ) {
+		return false;
+	}
+
+	// DKIM record
+	$dkim_records = @dns_get_record( $dkim_selector . '._domainkey.' . $domain, DNS_TXT );
+	$dkim_ok = false;
+	if ( is_array( $dkim_records ) ) {
+		foreach ( $dkim_records as $record ) {
+			if ( isset( $record[ 'txt' ] ) && stripos( $record[ 'txt' ], 'v=DKIM1' ) === 0 ) {
+				if ( stripos( $record[ 'txt' ], 'p=' . $dkim_public_key ) !== false ) {
+					$errors = validate_dkim_record( $record[ 'txt' ] );
+					if ( empty( $errors ) ) {
+						$dkim_ok = true;
+						break;
+					}
+				}
+			}
+		}
+	}
+
+	return $dkim_ok;
 }
 
 function render_dns_checks( string $domain, string $dkim_selector = '', string $dkim_public_key = '' ): void

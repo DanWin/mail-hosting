@@ -45,6 +45,7 @@ const POSTMASTER_EMAIL = 'postmaster@danwin1210.de'; // Email address of the pos
 const POSTMASTER_PASSWORD = 'YOUR_PASSWORD'; // Password of the postmaster account receiving TLS and DMARC reports
 const ADMIN_LIST_PAGE_SIZE = 50; // Number of entries per page in the admin list
 const INVITE_CODES_ENABLED = false; // Require invite codes for public registration and enable invite management
+const PUBLIC_ADMIN_REGISTRATION_ENABLED = false; // Allow public admin registration for bring-your-own-domain setup
 const INVITE_CODE_LIMIT = 3; // Number of invite codes a user may have generated before replacements become available
 const INVITE_WAIT_PERIOD_MONTHS = 1; // Months to wait after account creation and invite redemption
 const INVITE_CODE_EXPIRATION_MONTHS = 6; // Months after which an invite code expires and is removed from the database
