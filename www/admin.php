@@ -1306,7 +1306,7 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	$checks = [];
 	
 	// Helper to query DNS and compare
-	$check_dns = function( string $name, int $type, array $expected, string $label, ?callable $validator = null, ?string $record_identifier = null, ?string $expected_display = null ) use ( &$checks ): void {
+	$check_dns = function( string $name, int $type, array $expected, string $label, ?callable $validator = null, ?string $record_identifier = null, ?string $expected_display = null, bool $require_all = false ) use ( &$checks ): void {
 		$type_names = [
 			DNS_A => 'A',
 			DNS_AAAA => 'AAAA',
@@ -1330,9 +1330,23 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 						continue;
 					}
 					$actual_values[] = $record[ 'txt' ];
-					foreach ( $expected as $exp ) {
-						if ( stripos( $record[ 'txt' ], $exp ) !== false ) {
+					if ( $require_all ) {
+						// Require ALL expected values to be present
+						$all_found = true;
+						foreach ( $expected as $exp ) {
+							if ( stripos( $record[ 'txt' ], $exp ) === false ) {
+								$all_found = false;
+								break;
+							}
+						}
+						if ( $all_found ) {
 							$found = true;
+						}
+					} else {
+						foreach ( $expected as $exp ) {
+							if ( stripos( $record[ 'txt' ], $exp ) !== false ) {
+								$found = true;
+							}
 						}
 					}
 					// Run validator if provided
@@ -1390,7 +1404,7 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	$postmaster_email = 'postmaster@' . $domain;
 	
 	// TXT records
-	$check_dns( $domain, DNS_TXT, [ 'v=spf1', 'ip4:' . SERVER_IPV4, 'ip6:' . SERVER_IPV6, '-all' ], 'SPF record', 'validate_spf_record', 'v=spf1', 'v=spf1 ip4:' . SERVER_IPV4 . ' ip6:' . SERVER_IPV6 . ' -all' );
+	$check_dns( $domain, DNS_TXT, [ 'v=spf1', 'ip4:' . SERVER_IPV4, 'ip6:' . SERVER_IPV6, '-all' ], 'SPF record', 'validate_spf_record', 'v=spf1', 'v=spf1 ip4:' . SERVER_IPV4 . ' ip6:' . SERVER_IPV6 . ' -all', true );
 	$check_dns( '_dmarc.' . $domain, DNS_TXT, [ 'v=DMARC1', 'rua=mailto:' . $postmaster_email ], 'DMARC record', 'validate_dmarc_record', 'v=DMARC1', 'v=DMARC1; p=quarantine; adkim=r; aspf=r; fo=1; rua=mailto:' . $postmaster_email . '; ruf=mailto:' . $postmaster_email );
 	$check_dns( '_adsp._domainkey.' . $domain, DNS_TXT, [ 'dkim=all' ], 'ADSP record', null, 'dkim=', 'dkim=all;' );
 	$check_dns( '_domainkey.' . $domain, DNS_TXT, [ 'o=-', 'r=' . $postmaster_email ], 'DKIM policy record', null, 'o=', 'o=-; r=' . $postmaster_email );
@@ -1467,7 +1481,10 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
                 </td>
                 <td>
 					<?php if ( ! empty( $check[ 'actual' ] ) ) { ?>
-                        <small><?php echo htmlspecialchars( implode( '; ', $check[ 'actual' ] ) ); ?></small>
+                        <small>Actual: <?php echo htmlspecialchars( implode( '; ', $check[ 'actual' ] ) ); ?></small>
+						<?php if ( ! $check[ 'found' ] && ! empty( $check[ 'expected_display' ] ) ) { ?>
+                        <br><small class="dns-expected"><?php echo htmlspecialchars(_('Expected')); ?>: <code><?php echo htmlspecialchars( $check[ 'expected_display' ] ); ?></code></small>
+						<?php } ?>
 					<?php } elseif ( ! empty( $check[ 'expected_display' ] ) ) { ?>
                         <small class="dns-expected">
 							<?php echo htmlspecialchars(_('Expected')); ?> (<?php echo htmlspecialchars( $check[ 'type_name' ] ); ?>):
