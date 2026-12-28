@@ -709,7 +709,6 @@ function update_vacation_sieve_script( PDO $db, string $username ): void
 	}
 	$domainDir = '/var/mail/vmail/' . basename( $mailbox[ 'domain' ] ) . '/';
 	$homeDir = $domainDir . basename( $mailbox[ 'local_part' ] );
-	$sieveDir = $homeDir . '/sieve';
 	$activeScript = $homeDir . '/.dovecot.sieve';
 	$now = time();
 	$start = $mailbox[ 'vacation_start' ] !== null ? strtotime( $mailbox[ 'vacation_start' ] ) : null;
@@ -718,8 +717,11 @@ function update_vacation_sieve_script( PDO $db, string $username ): void
 		&& $mailbox[ 'vacation_message' ] !== ''
 		&& ( $start === null || $now >= $start )
 		&& ( $end === null || $now <= $end );
+	$content = is_file( $activeScript ) ? (string) file_get_contents( $activeScript ) : '';
+	$content = preg_replace( '/\/\/ BEGIN VACATION RESPONDER.*?\/\/ END VACATION RESPONDER\n?/s', '', $content );
+	$content = trim( $content );
 	if ( $isActive ) {
-		foreach( [ $domainDir, $homeDir, $sieveDir ] as $dir ) {
+		foreach( [ $domainDir, $homeDir ] as $dir ) {
 			if ( ! is_dir( $dir ) ) {
 				mkdir( $dir, 0700, true );
 				chgrp( $dir, 'vmail' );
@@ -728,13 +730,13 @@ function update_vacation_sieve_script( PDO $db, string $username ): void
 		}
 		$subject = sieve_escape_string( $mailbox[ 'vacation_subject' ] !== '' ? $mailbox[ 'vacation_subject' ] : 'Out of office' );
 		$message = sieve_escape_string( $mailbox[ 'vacation_message' ] );
-		$sieve = "require [\"vacation\"];\nvacation :days 7 :subject \"$subject\" \"$message\";\n";
-		file_put_contents( $sieveDir . '/vacation.sieve', $sieve );
-		file_put_contents( $activeScript, $sieve );
-		chown( $sieveDir . '/vacation.sieve', 'vmail' );
+		$block = "// BEGIN VACATION RESPONDER\nrequire [\"vacation\"];\nvacation :days 7 :subject \"$subject\" \"$message\";\n// END VACATION RESPONDER\n";
+		$content = $content !== '' ? $content . "\n" . $block : $block;
+	}
+	if ( $content !== '' ) {
+		file_put_contents( $activeScript, $content . "\n" );
 		chown( $activeScript, 'vmail' );
 	} else {
-		@unlink( $sieveDir . '/vacation.sieve' );
 		@unlink( $activeScript );
 	}
 }
