@@ -672,15 +672,18 @@ if ( empty( $_SESSION[ 'email_user' ] ) ) { ?>
         <div class="row">
             <div class="col"><label for="vacation_start"><?php echo htmlspecialchars(_('Start date/time (optional)')); ?></label></div>
             <div class="col"><input type="datetime-local" name="vacation_start" id="vacation_start"
+                                    data-utc="<?php echo ! empty( $mailbox_options[ 'vacation_start' ] ) ? htmlspecialchars( str_replace( ' ', 'T', $mailbox_options[ 'vacation_start' ] ) . '+00:00' ) : ''; ?>"
                                     value="<?php echo ! empty( $mailbox_options[ 'vacation_start' ] ) ? htmlspecialchars( date( 'Y-m-d\TH:i', strtotime( $mailbox_options[ 'vacation_start' ] ) ) ) : ''; ?>"></div>
         </div>
         <div class="row">
             <div class="col"><label for="vacation_end"><?php echo htmlspecialchars(_('End date/time (optional)')); ?></label></div>
             <div class="col"><input type="datetime-local" name="vacation_end" id="vacation_end"
+                                    data-utc="<?php echo ! empty( $mailbox_options[ 'vacation_end' ] ) ? htmlspecialchars( str_replace( ' ', 'T', $mailbox_options[ 'vacation_end' ] ) . '+00:00' ) : ''; ?>"
                                     value="<?php echo ! empty( $mailbox_options[ 'vacation_end' ] ) ? htmlspecialchars( date( 'Y-m-d\TH:i', strtotime( $mailbox_options[ 'vacation_end' ] ) ) ) : ''; ?>"></div>
         </div>
         <button name="action" value="update_vacation" type="submit"><?php echo htmlspecialchars(_('Update vacation responder')); ?></button>
     </form>
+    <script src="vacation_datetime.js"></script>
 
     <h2><?php echo htmlspecialchars(_('Change password')); ?></h2>
     <form class="form_limit" action="manage_account.php" method="post">

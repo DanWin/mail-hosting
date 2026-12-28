@@ -2379,11 +2379,13 @@ function send_edit_mailbox(): void
             <div class="row">
                 <div class="col"><label for="vacation_start"><?php echo htmlspecialchars(_('Start date/time (optional)')); ?></label></div>
                 <div class="col"><input type="datetime-local" name="vacation_start" id="vacation_start"
+                                        data-utc="<?php echo ! empty( $email[ 'vacation_start' ] ) ? htmlspecialchars( str_replace( ' ', 'T', $email[ 'vacation_start' ] ) . '+00:00' ) : ''; ?>"
                                         value="<?php echo ! empty( $email[ 'vacation_start' ] ) ? htmlspecialchars( date( 'Y-m-d\TH:i', strtotime( $email[ 'vacation_start' ] ) ) ) : ''; ?>"></div>
             </div>
             <div class="row">
                 <div class="col"><label for="vacation_end"><?php echo htmlspecialchars(_('End date/time (optional)')); ?></label></div>
                 <div class="col"><input type="datetime-local" name="vacation_end" id="vacation_end"
+                                        data-utc="<?php echo ! empty( $email[ 'vacation_end' ] ) ? htmlspecialchars( str_replace( ' ', 'T', $email[ 'vacation_end' ] ) . '+00:00' ) : ''; ?>"
                                         value="<?php echo ! empty( $email[ 'vacation_end' ] ) ? htmlspecialchars( date( 'Y-m-d\TH:i', strtotime( $email[ 'vacation_end' ] ) ) ) : ''; ?>"></div>
             </div>
             <div class="row">
@@ -2392,6 +2394,7 @@ function send_edit_mailbox(): void
                 </div>
             </div>
         </form>
+        <script src="vacation_datetime.js"></script>
         <h2><?php echo htmlspecialchars(_('Identity addresses')); ?></h2>
         <p><?php echo htmlspecialchars(_('Identity addresses receive mail in this mailbox and can be used as a sender by this mailbox owner.')); ?></p>
 		<?php
