@@ -707,7 +707,8 @@ function update_vacation_sieve_script( PDO $db, string $username ): void
 	if ( ! $mailbox ) {
 		return;
 	}
-	$homeDir = '/var/mail/vmail/' . basename( $mailbox[ 'domain' ] ) . '/' . basename( $mailbox[ 'local_part' ] );
+	$domainDir = '/var/mail/vmail/' . basename( $mailbox[ 'domain' ] ) . '/';
+	$homeDir = $domainDir . basename( $mailbox[ 'local_part' ] );
 	$sieveDir = $homeDir . '/sieve';
 	$activeScript = $homeDir . '/.dovecot.sieve';
 	$now = time();
@@ -718,16 +719,20 @@ function update_vacation_sieve_script( PDO $db, string $username ): void
 		&& ( $start === null || $now >= $start )
 		&& ( $end === null || $now <= $end );
 	if ( $isActive ) {
-		if ( ! is_dir( $sieveDir ) ) {
-			mkdir( $sieveDir, 0700, true );
+		foreach( [ $domainDir, $homeDir, $sieveDir ] as $dir ) {
+			if ( ! is_dir( $dir ) ) {
+				mkdir( $dir, 0700, true );
+				chgrp( $dir, 'vmail' );
+				chown( $dir, 'vmail' );
+			}
 		}
 		$subject = sieve_escape_string( $mailbox[ 'vacation_subject' ] !== '' ? $mailbox[ 'vacation_subject' ] : 'Out of office' );
 		$message = sieve_escape_string( $mailbox[ 'vacation_message' ] );
 		$sieve = "require [\"vacation\"];\nvacation :days 7 :subject \"$subject\" \"$message\";\n";
 		file_put_contents( $sieveDir . '/vacation.sieve', $sieve );
 		file_put_contents( $activeScript, $sieve );
-		chown( $sieveDir . '/vacation.sieve', 5000 );
-		chown( $activeScript, 5000 );
+		chown( $sieveDir . '/vacation.sieve', 'vmail' );
+		chown( $activeScript, 'vmail' );
 	} else {
 		@unlink( $sieveDir . '/vacation.sieve' );
 		@unlink( $activeScript );
