@@ -1827,7 +1827,7 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 		} else {
 			$actual[] = 'HTTP ' . $http_status;
 			if ( $http_status >= 200 && $http_status < 300 ) {
-				if ( $target[ 'expect' ] === null || stripos( $body, $target[ 'expect' ] ) !== false ) {
+				if ( stripos( $body, $target[ 'expect' ] ) !== false ) {
 					$found = true;
 				} else {
 					$validation_errors[] = sprintf( _('Response does not contain expected content "%s"'), $target[ 'expect' ] );
