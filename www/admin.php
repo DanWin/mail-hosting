@@ -74,7 +74,7 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 			try {
 				$serializer = passkeys_serializer();
 				$credential = $serializer->deserialize( $_POST[ 'credential' ] ?? '', Webauthn\PublicKeyCredential::class, 'json' );
-				$credentialId = $credential->rawId;
+				$credentialId = passkey_b64url_encode( $credential->rawId );
 				$storedRecordJson = passkeys_get_credential_record( $db, 'admin', $credentialId );
 				if ( $storedRecordJson === null ) {
 					throw new RuntimeException( 'Passkey not found' );

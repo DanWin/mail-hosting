@@ -25,6 +25,23 @@ use Webauthn\PublicKeyCredentialUserEntity;
  * Helper functions for passkey (WebAuthn) authentication using web-auth/webauthn-lib.
  */
 
+function passkey_b64url_encode( string $data ): string
+{
+	return rtrim( strtr( base64_encode( $data ), '+/', '-_' ), '=' );
+}
+
+function passkey_b64url_decode( string $data ): string|false
+{
+	$remainder = strlen( $data ) % 4;
+	if ( $remainder === 1 ) {
+		return false;
+	}
+	if ( $remainder > 0 ) {
+		$data .= str_repeat( '=', 4 - $remainder );
+	}
+	return base64_decode( strtr( $data, '-_', '+/' ), true );
+}
+
 function passkeys_rp_id(): string
 {
 	if ( WEBAUTHN_RP_ID !== '' ) {
@@ -131,7 +148,7 @@ function passkeys_auth_options( array $credentialIds = [] ): string
 {
 	$challenge = random_bytes( 32 );
 	$allowCredentials = array_map(
-		fn( string $id ) => PublicKeyCredentialDescriptor::create( 'public-key', $id ),
+		fn( string $id ) => PublicKeyCredentialDescriptor::create( 'public-key', passkey_b64url_decode( $id ) ),
 		$credentialIds
 	);
 	$options = PublicKeyCredentialRequestOptions::create(
@@ -184,7 +201,7 @@ function passkeys_store_credential( PDO $db, string $type, string $username, Cre
 	$stmt->execute( [
 		$type,
 		$username,
-		$record->publicKeyCredentialId,
+		passkey_b64url_encode( $record->publicKeyCredentialId ),
 		$serializer->serialize( $record, 'json' ),
 		$name,
 	] );
