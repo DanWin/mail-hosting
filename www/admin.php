@@ -513,12 +513,23 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 					$whitelisted_senders = is_string( $_POST[ 'whitelisted_senders' ] ?? null ) ? parse_sender_address_list( $_POST[ 'whitelisted_senders' ] ) : null;
 					$valid_sender_addresses = $blocked_senders !== null && $whitelisted_senders !== null;
 					$sender_lists_overlap = $valid_sender_addresses && (bool) array_intersect( $blocked_senders, $whitelisted_senders );
+					$vacation_enabled = isset( $_POST[ 'vacation_enabled' ] ) ? 1 : 0;
+					$vacation_subject = is_string( $_POST[ 'vacation_subject' ] ?? null ) ? trim( $_POST[ 'vacation_subject' ] ) : '';
+					$vacation_message = is_string( $_POST[ 'vacation_message' ] ?? null ) ? trim( $_POST[ 'vacation_message' ] ) : '';
+					$vacation_start = ! empty( $_POST[ 'vacation_start' ] ) && is_string( $_POST[ 'vacation_start' ] ) ? date( 'Y-m-d H:i:s', strtotime( $_POST[ 'vacation_start' ] ) ) : null;
+					$vacation_end = ! empty( $_POST[ 'vacation_end' ] ) && is_string( $_POST[ 'vacation_end' ] ) ? date( 'Y-m-d H:i:s', strtotime( $_POST[ 'vacation_end' ] ) ) : null;
+					$valid_vacation = ! $vacation_enabled || $vacation_message !== '';
+					$valid_vacation_dates = $vacation_start === null || $vacation_end === null || $vacation_start < $vacation_end;
 					if ( ! $valid_inactivity_period || ! $valid_spam_settings || ! $valid_retention_settings ) {
 						$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Please select valid mailbox settings.')).'</div>';
 					} elseif ( ! $valid_sender_addresses ) {
 						$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Please enter a valid email address on each line.')).'</div>';
 					} elseif ( $sender_lists_overlap ) {
 						$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('An email address cannot be both blocked and whitelisted.')).'</div>';
+					} elseif ( ! $valid_vacation ) {
+						$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Please enter a vacation message.')).'</div>';
+					} elseif ( ! $valid_vacation_dates ) {
+						$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('The end date must be after the start date.')).'</div>';
 					} else {
 						$alias_goto = '';
 						if ( isset( $_POST[ 'alias_keep_copy' ] ) ) {
@@ -533,8 +544,10 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 						$stmt->execute( [ $alias_goto, ( isset( $_POST[ 'enforce_tls_in' ] ) ? 1 : 0 ), ( isset( $_POST[ 'active' ] ) ? 1 : 0 ), $_POST[ 'user' ] ] );
 						$stmt = $db->prepare( 'UPDATE alias SET active = ? WHERE identity = ?;' );
 						$stmt->execute( [ ( isset( $_POST[ 'active' ] ) ? 1 : 0 ), $_POST[ 'user' ] ] );
-						$stmt = $db->prepare( 'UPDATE mailbox SET enforce_tls_in = ?, enforce_tls_out = ?, active = ?, trusted = ?, quota = ?, inactivity_period = ?, spam_reject_score = ?, mail_delete_sent_days = ?, mail_delete_inbox_days = ?, mail_delete_trash_days = ?, mail_delete_junk_days = ?, blocked_senders = ?, whitelisted_senders = ?, modified = NOW() WHERE username = ?;' );
-						$stmt->execute( [ ( isset( $_POST[ 'enforce_tls_in' ] ) ? 1 : 0 ), ( isset( $_POST[ 'enforce_tls_out' ] ) ? 1 : 0 ), ( isset( $_POST[ 'active' ] ) ? 1 : 0 ), ( isset( $_POST[ 'trusted' ] ) ? 1 : 0 ), DEFAULT_QUOTA, $inactivity_period, $spam_reject_score, $mail_delete_sent_days, $mail_delete_inbox_days, $mail_delete_trash_days, $mail_delete_junk_days, implode( "\n", $blocked_senders ), implode( "\n", $whitelisted_senders ), $_POST[ 'user' ] ] );
+						$stmt = $db->prepare( 'UPDATE mailbox SET enforce_tls_in = ?, enforce_tls_out = ?, active = ?, trusted = ?, quota = ?, inactivity_period = ?, spam_reject_score = ?, mail_delete_sent_days = ?, mail_delete_inbox_days = ?, mail_delete_trash_days = ?, mail_delete_junk_days = ?, blocked_senders = ?, whitelisted_senders = ?, vacation_enabled = ?, vacation_subject = ?, vacation_message = ?, vacation_start = ?, vacation_end = ?, modified = NOW() WHERE username = ?;' );
+						$stmt->execute( [ ( isset( $_POST[ 'enforce_tls_in' ] ) ? 1 : 0 ), ( isset( $_POST[ 'enforce_tls_out' ] ) ? 1 : 0 ), ( isset( $_POST[ 'active' ] ) ? 1 : 0 ), ( isset( $_POST[ 'trusted' ] ) ? 1 : 0 ), DEFAULT_QUOTA, $inactivity_period, $spam_reject_score, $mail_delete_sent_days, $mail_delete_inbox_days, $mail_delete_trash_days, $mail_delete_junk_days, implode( "\n", $blocked_senders ), implode( "\n", $whitelisted_senders ), $vacation_enabled, $vacation_subject, $vacation_message, $vacation_start, $vacation_end, $_POST[ 'user' ] ] );
+						$stmt = $db->prepare( 'INSERT INTO vacation_sieve_queue (username, next_check) VALUES (?, NOW()) ON DUPLICATE KEY UPDATE next_check = NOW();' );
+						$stmt->execute( [ $_POST[ 'user' ] ] );
 						$msg .= '<div class="green" role="status">'.htmlspecialchars(_('Successfully updated mailbox.')).'</div>';
 					}
 				}
@@ -2226,7 +2239,7 @@ function send_new_mailbox(): void
 function send_edit_mailbox(): void
 {
 	$db = get_db_instance();
-	$stmt = $db->prepare( 'SELECT a.goto, m.active, m.trusted, m.enforce_tls_in, m.enforce_tls_out, m.inactivity_period, m.spam_reject_score, m.mail_delete_sent_days, m.mail_delete_inbox_days, m.mail_delete_trash_days, m.mail_delete_junk_days, m.blocked_senders, m.whitelisted_senders, m.feedback_id FROM alias AS a INNER JOIN mailbox AS m ON (m.username=a.address) WHERE m.username = ?;' );
+	$stmt = $db->prepare( 'SELECT a.goto, m.active, m.trusted, m.enforce_tls_in, m.enforce_tls_out, m.inactivity_period, m.spam_reject_score, m.mail_delete_sent_days, m.mail_delete_inbox_days, m.mail_delete_trash_days, m.mail_delete_junk_days, m.blocked_senders, m.whitelisted_senders, m.vacation_enabled, m.vacation_subject, m.vacation_message, m.vacation_start, m.vacation_end, m.feedback_id FROM alias AS a INNER JOIN mailbox AS m ON (m.username=a.address) WHERE m.username = ?;' );
 	$stmt->execute( [ $_REQUEST[ 'user' ] ] );
 	if ( $email = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 		$aliases = explode( ',', $email[ 'goto' ] );
@@ -2343,6 +2356,35 @@ function send_edit_mailbox(): void
             <div class="row">
                 <div class="col"><label for="whitelisted_senders"><?php echo htmlspecialchars(_('Whitelisted senders')); ?></label></div>
                 <div class="col"><textarea name="whitelisted_senders" id="whitelisted_senders"><?php echo htmlspecialchars( $email[ 'whitelisted_senders' ] ?? '' ); ?></textarea></div>
+            </div>
+            <h3><?php echo htmlspecialchars(_('Vacation auto-responder')); ?></h3>
+            <p><?php echo htmlspecialchars(_('Send an automatic reply to incoming emails while the mailbox owner is away. You can set a start and end date/time to automatically activate and deactivate the responder.')); ?></p>
+            <div class="row">
+                <div class="col"><label for="vacation_enabled"><?php echo htmlspecialchars(_('Enable vacation responder')); ?></label></div>
+                <div class="col"><input type="checkbox" name="vacation_enabled"
+                                        id="vacation_enabled"<?php echo ! empty( $email[ 'vacation_enabled' ] ) ? ' checked' : ''; ?>>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col"><label for="vacation_subject"><?php echo htmlspecialchars(_('Subject')); ?></label></div>
+                <div class="col"><input type="text" name="vacation_subject" id="vacation_subject"
+                                        value="<?php echo htmlspecialchars( $email[ 'vacation_subject' ] ?? '' ); ?>"
+                                        placeholder="<?php echo htmlspecialchars(_('Out of office')); ?>"></div>
+            </div>
+            <div class="row">
+                <div class="col"><label for="vacation_message"><?php echo htmlspecialchars(_('Message')); ?></label></div>
+                <div class="col"><textarea name="vacation_message" id="vacation_message"
+                                           rows="5"><?php echo htmlspecialchars( $email[ 'vacation_message' ] ?? '' ); ?></textarea></div>
+            </div>
+            <div class="row">
+                <div class="col"><label for="vacation_start"><?php echo htmlspecialchars(_('Start date/time (optional)')); ?></label></div>
+                <div class="col"><input type="datetime-local" name="vacation_start" id="vacation_start"
+                                        value="<?php echo ! empty( $email[ 'vacation_start' ] ) ? htmlspecialchars( date( 'Y-m-d\TH:i', strtotime( $email[ 'vacation_start' ] ) ) ) : ''; ?>"></div>
+            </div>
+            <div class="row">
+                <div class="col"><label for="vacation_end"><?php echo htmlspecialchars(_('End date/time (optional)')); ?></label></div>
+                <div class="col"><input type="datetime-local" name="vacation_end" id="vacation_end"
+                                        value="<?php echo ! empty( $email[ 'vacation_end' ] ) ? htmlspecialchars( date( 'Y-m-d\TH:i', strtotime( $email[ 'vacation_end' ] ) ) ) : ''; ?>"></div>
             </div>
             <div class="row">
                 <div class="col">
