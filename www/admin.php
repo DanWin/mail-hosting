@@ -1809,8 +1809,9 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 		$body = @file_get_contents( $target[ 'url' ], false, $context );
 		$http_status = 0;
 		$http_error = '';
-		if ( isset( $http_response_header ) && is_array( $http_response_header ) ) {
-			foreach ( $http_response_header as $header ) {
+		$response_headers = http_get_last_response_headers();
+		if ( is_array( $response_headers ) ) {
+			foreach ( $response_headers as $header ) {
 				if ( preg_match( '#^HTTP/\S+\s+(\d+)#', $header, $m ) ) {
 					$http_status = (int) $m[ 1 ];
 				}
