@@ -87,6 +87,12 @@ while ( $tmp = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 }
 // delete expired invite codes
 $db->exec( 'DELETE FROM invite_codes WHERE created_at <= DATE_SUB(NOW(), INTERVAL ' . (int) INVITE_CODE_EXPIRATION_MONTHS . ' MONTH);' );
+
+// process vacation auto-responder sieve queue (only accounts with changed settings or pending time-based transitions)
+$processed = process_vacation_sieve_queue( $db );
+if ( $processed > 0 ) {
+	echo sprintf( "Processed %d vacation sieve queue entr(y/ies).\n", $processed );
+}
 // delete squirrelmail attachments older than an hour
 exec( 'find /var/local/squirrelmail/attach/ -type f -cmin +60 -delete' );
 try {

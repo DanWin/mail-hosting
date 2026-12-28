@@ -189,6 +189,23 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 				$stmt->execute( [ implode( "\n", $blocked_senders ), implode( "\n", $whitelisted_senders ), $_SESSION[ 'email_user' ] ] );
 				$msg .= '<div class="green" role="status">'.htmlspecialchars(_('Successfully updated sender rules. Changes can take up to 10 minutes to take effect.')).'</div>';
 			}
+		} elseif ( ! empty( $_SESSION[ 'email_user' ] ) && $_POST[ 'action' ] === 'update_vacation' ) {
+			$vacation_enabled = isset( $_POST[ 'vacation_enabled' ] ) ? 1 : 0;
+			$vacation_subject = is_string( $_POST[ 'vacation_subject' ] ?? null ) ? trim( $_POST[ 'vacation_subject' ] ) : '';
+			$vacation_message = is_string( $_POST[ 'vacation_message' ] ?? null ) ? trim( $_POST[ 'vacation_message' ] ) : '';
+			$vacation_start = ! empty( $_POST[ 'vacation_start' ] ) && is_string( $_POST[ 'vacation_start' ] ) ? date( 'Y-m-d H:i:s', strtotime( $_POST[ 'vacation_start' ] ) ) : null;
+			$vacation_end = ! empty( $_POST[ 'vacation_end' ] ) && is_string( $_POST[ 'vacation_end' ] ) ? date( 'Y-m-d H:i:s', strtotime( $_POST[ 'vacation_end' ] ) ) : null;
+			if ( $vacation_enabled && $vacation_message === '' ) {
+				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Please enter a vacation message.')).'</div>';
+			} elseif ( $vacation_start !== null && $vacation_end !== null && $vacation_start >= $vacation_end ) {
+				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('The end date must be after the start date.')).'</div>';
+			} else {
+				$stmt = $db->prepare( 'UPDATE mailbox SET vacation_enabled = ?, vacation_subject = ?, vacation_message = ?, vacation_start = ?, vacation_end = ? WHERE username = ? AND active = 1;' );
+				$stmt->execute( [ $vacation_enabled, $vacation_subject, $vacation_message, $vacation_start, $vacation_end, $_SESSION[ 'email_user' ] ] );
+				$stmt = $db->prepare( 'INSERT INTO vacation_sieve_queue (username, next_check) VALUES (?, NOW()) ON DUPLICATE KEY UPDATE next_check = NOW();' );
+				$stmt->execute( [ $_SESSION[ 'email_user' ] ] );
+				$msg .= '<div class="green" role="status">'.htmlspecialchars(_('Successfully updated vacation responder settings. The auto-responder will be applied shortly.')).'</div>';
+			}
 		} elseif ( ! empty( $_SESSION[ 'email_user' ] ) && $_POST[ 'action' ] === 'update_password' ) {
 			if ( empty( $_POST[ 'pass_update' ] ) || empty( $_POST[ 'pass_update2' ] ) || $_POST[ 'pass_update' ] !== $_POST[ 'pass_update2' ] ) {
 				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Passwords empty or don\'t match')).'</div>';
@@ -433,7 +450,7 @@ if ( empty( $_SESSION[ 'email_user' ] ) ) { ?>
 		$aliases = explode( ',', $tmp[ 'goto' ] );
 	}
 	$aliases_to = implode( "\n", array_diff( $aliases, [ $_SESSION[ 'email_user' ] ] ) );
-	$stmt = $db->prepare( 'SELECT enforce_tls_in, enforce_tls_out, inactivity_period, spam_reject_score, mail_delete_sent_days, mail_delete_inbox_days, mail_delete_trash_days, mail_delete_junk_days, blocked_senders, whitelisted_senders FROM mailbox WHERE username = ?;' );
+	$stmt = $db->prepare( 'SELECT enforce_tls_in, enforce_tls_out, inactivity_period, spam_reject_score, mail_delete_sent_days, mail_delete_inbox_days, mail_delete_trash_days, mail_delete_junk_days, blocked_senders, whitelisted_senders, vacation_enabled, vacation_subject, vacation_message, vacation_start, vacation_end FROM mailbox WHERE username = ?;' );
 	$stmt->execute( [ $_SESSION[ 'email_user' ] ] );
 	$mailbox_options = $stmt->fetch( PDO::FETCH_ASSOC );
 	?>
@@ -629,6 +646,40 @@ if ( empty( $_SESSION[ 'email_user' ] ) ) { ?>
             <div class="col"><textarea name="whitelisted_senders" id="whitelisted_senders"><?php echo htmlspecialchars( $mailbox_options[ 'whitelisted_senders' ] ); ?></textarea></div>
         </div>
         <button name="action" value="update_sender_rules" type="submit"><?php echo htmlspecialchars(_('Update sender rules')); ?></button>
+    </form>
+
+    <form class="form_limit" action="manage_account.php" method="post">
+        <h3><?php echo htmlspecialchars(_('Vacation auto-responder')); ?></h3>
+        <p><?php echo htmlspecialchars(_('Send an automatic reply to incoming emails while you are away. You can set a start and end date/time to automatically activate and deactivate the responder.')); ?></p>
+        <input type="hidden" name="csrf_token" value="<?php echo $_SESSION[ 'csrf_token' ]; ?>">
+        <div class="row">
+            <div class="col"><label for="vacation_enabled"><?php echo htmlspecialchars(_('Enable vacation responder')); ?></label></div>
+            <div class="col"><input type="checkbox" name="vacation_enabled"
+                                    id="vacation_enabled"<?php echo ! empty( $mailbox_options[ 'vacation_enabled' ] ) ? ' checked' : ''; ?>>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col"><label for="vacation_subject"><?php echo htmlspecialchars(_('Subject')); ?></label></div>
+            <div class="col"><input type="text" name="vacation_subject" id="vacation_subject"
+                                    value="<?php echo htmlspecialchars( $mailbox_options[ 'vacation_subject' ] ?? '' ); ?>"
+                                    placeholder="<?php echo htmlspecialchars(_('Out of office')); ?>"></div>
+        </div>
+        <div class="row">
+            <div class="col"><label for="vacation_message"><?php echo htmlspecialchars(_('Message')); ?></label></div>
+            <div class="col"><textarea name="vacation_message" id="vacation_message"
+                                       rows="5"><?php echo htmlspecialchars( $mailbox_options[ 'vacation_message' ] ?? '' ); ?></textarea></div>
+        </div>
+        <div class="row">
+            <div class="col"><label for="vacation_start"><?php echo htmlspecialchars(_('Start date/time (optional)')); ?></label></div>
+            <div class="col"><input type="datetime-local" name="vacation_start" id="vacation_start"
+                                    value="<?php echo ! empty( $mailbox_options[ 'vacation_start' ] ) ? htmlspecialchars( date( 'Y-m-d\TH:i', strtotime( $mailbox_options[ 'vacation_start' ] ) ) ) : ''; ?>"></div>
+        </div>
+        <div class="row">
+            <div class="col"><label for="vacation_end"><?php echo htmlspecialchars(_('End date/time (optional)')); ?></label></div>
+            <div class="col"><input type="datetime-local" name="vacation_end" id="vacation_end"
+                                    value="<?php echo ! empty( $mailbox_options[ 'vacation_end' ] ) ? htmlspecialchars( date( 'Y-m-d\TH:i', strtotime( $mailbox_options[ 'vacation_end' ] ) ) ) : ''; ?>"></div>
+        </div>
+        <button name="action" value="update_vacation" type="submit"><?php echo htmlspecialchars(_('Update vacation responder')); ?></button>
     </form>
 
     <h2><?php echo htmlspecialchars(_('Change password')); ?></h2>

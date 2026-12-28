@@ -9,7 +9,7 @@ const DBHOST = 'localhost'; // Database host
 const DBUSER = 'postfix'; // Database user
 const DBPASS = 'YOUR_PASSWORD'; // Database password
 const DBNAME = 'postfix'; // Database
-const DBVERSION = 18; // Database schema version
+const DBVERSION = 19; // Database schema version
 const INACTIVITY_PERIOD_MONTHS = [1, 6, 12, 24]; // Allowed inactivity periods in months - don't forget to update get_inactivity_period_options on changes here and if an option is removed, you should also update accounts in the database mailbox table
 const DEFAULT_INACTIVITY_PERIOD = 12; // Default inactivity period in months
 const ALLOW_ACCOUNT_NEVER_DELETE = false; // Whether to allow users to set their inactivity period to "never delete"
@@ -692,6 +692,75 @@ function parse_sender_address_list( string $value ): ?array
 		$addresses[] = mb_strtolower( $address );
 	}
 	return array_values( array_unique( $addresses ) );
+}
+
+function sieve_escape_string( string $value ): string
+{
+	return addcslashes( $value, "\\\"" );
+}
+
+function update_vacation_sieve_script( PDO $db, string $username ): void
+{
+	$stmt = $db->prepare( 'SELECT local_part, domain, vacation_enabled, vacation_subject, vacation_message, vacation_start, vacation_end FROM mailbox WHERE username = ?;' );
+	$stmt->execute( [ $username ] );
+	$mailbox = $stmt->fetch( PDO::FETCH_ASSOC );
+	if ( ! $mailbox ) {
+		return;
+	}
+	$homeDir = '/var/mail/vmail/' . basename( $mailbox[ 'domain' ] ) . '/' . basename( $mailbox[ 'local_part' ] );
+	$sieveDir = $homeDir . '/sieve';
+	$activeScript = $homeDir . '/.dovecot.sieve';
+	$now = time();
+	$start = $mailbox[ 'vacation_start' ] !== null ? strtotime( $mailbox[ 'vacation_start' ] ) : null;
+	$end = $mailbox[ 'vacation_end' ] !== null ? strtotime( $mailbox[ 'vacation_end' ] ) : null;
+	$isActive = (int) $mailbox[ 'vacation_enabled' ] === 1
+		&& $mailbox[ 'vacation_message' ] !== ''
+		&& ( $start === null || $now >= $start )
+		&& ( $end === null || $now <= $end );
+	if ( $isActive ) {
+		if ( ! is_dir( $sieveDir ) ) {
+			mkdir( $sieveDir, 0700, true );
+		}
+		$subject = sieve_escape_string( $mailbox[ 'vacation_subject' ] !== '' ? $mailbox[ 'vacation_subject' ] : 'Out of office' );
+		$message = sieve_escape_string( $mailbox[ 'vacation_message' ] );
+		$sieve = "require [\"vacation\"];\nvacation :days 7 :subject \"$subject\" \"$message\";\n";
+		file_put_contents( $sieveDir . '/vacation.sieve', $sieve );
+		file_put_contents( $activeScript, $sieve );
+		chown( $sieveDir . '/vacation.sieve', 5000 );
+		chown( $activeScript, 5000 );
+	} else {
+		@unlink( $sieveDir . '/vacation.sieve' );
+		@unlink( $activeScript );
+	}
+}
+
+function process_vacation_sieve_queue( PDO $db ): int
+{
+	$stmt = $db->query( 'SELECT q.username, m.vacation_enabled, m.vacation_start, m.vacation_end FROM vacation_sieve_queue q INNER JOIN mailbox m ON m.username = q.username AND m.active = 1 WHERE q.next_check <= NOW();' );
+	$processed = 0;
+	while ( $row = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
+		update_vacation_sieve_script( $db, $row[ 'username' ] );
+		$nextCheck = null;
+		if ( (int) $row[ 'vacation_enabled' ] === 1 ) {
+			$now = time();
+			$start = $row[ 'vacation_start' ] !== null ? strtotime( $row[ 'vacation_start' ] ) : null;
+			$end = $row[ 'vacation_end' ] !== null ? strtotime( $row[ 'vacation_end' ] ) : null;
+			if ( $start !== null && $start > $now ) {
+				$nextCheck = $start;
+			} elseif ( $end !== null && $end > $now ) {
+				$nextCheck = $end;
+			}
+		}
+		if ( $nextCheck !== null ) {
+			$stmt2 = $db->prepare( 'UPDATE vacation_sieve_queue SET next_check = ? WHERE username = ?;' );
+			$stmt2->execute( [ date( 'Y-m-d H:i:s', $nextCheck ), $row[ 'username' ] ] );
+		} else {
+			$stmt2 = $db->prepare( 'DELETE FROM vacation_sieve_queue WHERE username = ?;' );
+			$stmt2->execute( [ $row[ 'username' ] ] );
+		}
+		$processed++;
+	}
+	return $processed;
 }
 
 function alt_links(): void
