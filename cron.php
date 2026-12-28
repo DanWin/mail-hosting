@@ -53,9 +53,11 @@ while ( $tmp = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 	}
 	if ( $tmp[ 'active' ] === -2 ) {
 		$delete->execute( [ $tmp[ 'username' ] ] );
+		passkeys_delete_all_for_account( $db, 'user', $tmp[ 'username' ] );
 	}
 	if ( $tmp[ 'active' ] === -1 ) {
 		$disable->execute( [ $tmp[ 'username' ] ] );
+		passkeys_delete_all_for_account( $db, 'user', $tmp[ 'username' ] );
 	}
 	$delete_alias->execute( [ $tmp[ 'username' ] ] );
 }
@@ -67,6 +69,7 @@ while ( $tmp = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 	$domain_basename = basename( $tmp[ 'domain' ] );
 	if ( ! in_array( $domain_basename, [ '..', '.', '' ], true ) ) {
 		$del_alias->execute( [ $tmp[ 'domain' ] ] );
+		passkeys_delete_all_for_domain( $db, $tmp[ 'domain' ] );
 		$del_mailbox->execute( [ $tmp[ 'domain' ] ] );
 		$files = glob( '/var/local/squirrelmail/data/*@' . $domain_basename . '.{pref,abook,sig}', GLOB_BRACE );
 		$mail_files = '/var/mail/vmail/' . $domain_basename . '/';

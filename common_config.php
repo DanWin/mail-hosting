@@ -44,6 +44,8 @@ const RETENTION_PERIOD_DAYS = [0, 7, 30, 90, 180, 365]; // Allowed per-mailbox d
 const POSTMASTER_EMAIL = 'postmaster@danwin1210.de'; // Email address of the postmaster account receiving TLS and DMARC reports
 const POSTMASTER_PASSWORD = 'YOUR_PASSWORD'; // Password of the postmaster account receiving TLS and DMARC reports
 const ADMIN_LIST_PAGE_SIZE = 50; // Number of entries per page in the admin list
+const WEBAUTHN_RP_ID = ''; // Relying Party ID for passkeys (WebAuthn) - leave empty to auto-detect from HTTP_HOST
+const WEBAUTHN_ORIGIN = ''; // Expected origin for passkeys (WebAuthn) - leave empty to auto-detect from scheme + HTTP_HOST
 const INVITE_CODES_ENABLED = false; // Require invite codes for public registration and enable invite management
 const PUBLIC_ADMIN_REGISTRATION_ENABLED = false; // Allow public admin registration for bring-your-own-domain setup
 const INVITE_CODE_LIMIT = 3; // Number of invite codes a user may have generated before replacements become available
@@ -131,6 +133,7 @@ bind_textdomain_codeset('mail-hosting', 'UTF-8');
 textdomain('mail-hosting');
 
 require_once( __DIR__ . '/vendor/autoload.php' );
+require_once( __DIR__ . '/passkeys.php' );
 
 function get_inactivity_period_options(): array
 {

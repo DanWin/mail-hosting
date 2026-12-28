@@ -27,6 +27,28 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 		if ( $_SESSION[ 'csrf_token' ] !== $_POST[ 'csrf_token' ] ?? '' ) {
 			die( 'Invalid CSRF token' );
 		}
+		// Passkey JSON endpoints: return options as JSON and exit
+		if ( in_array( $_POST[ 'action' ], [ 'passkey_auth_options', 'passkey_register_options' ], true ) ) {
+			header( 'Content-Type: application/json' );
+			try {
+				if ( $_POST[ 'action' ] === 'passkey_auth_options' ) {
+					$credentialIds = [];
+					if ( ! empty( $_POST[ 'user' ] ) && is_string( $_POST[ 'user' ] ) ) {
+						$credentialIds = passkeys_get_credential_ids( $db, 'admin', $_POST[ 'user' ] );
+					}
+					echo passkeys_auth_options( $credentialIds );
+				} else {
+					if ( empty( $_SESSION[ 'email_admin_user' ] ) ) {
+						throw new RuntimeException( 'Not logged in' );
+					}
+					echo passkeys_register_options( 'admin', $_SESSION[ 'email_admin_user' ] );
+				}
+			} catch ( Throwable $e ) {
+				http_response_code( 400 );
+				echo json_encode( [ 'error' => $e->getMessage() ] );
+			}
+			exit;
+		}
 		if ( ! empty( $_SESSION[ 'admin_totp_pending' ] ) ) {
 			$stmt = $db->prepare( 'SELECT username, superadmin, totp_secret FROM admin WHERE username = ? AND active = 1;' );
 			$stmt->execute( [ $_SESSION[ 'admin_totp_pending' ] ] );
@@ -48,6 +70,56 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 			session_regenerate_id( true );
 			$_SESSION[ 'csrf_token' ] = sha1( uniqid() );
 			$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully logged out')).'</div>';
+		} elseif ( $_POST[ 'action' ] === 'passkey_login' ) {
+			try {
+				$serializer = passkeys_serializer();
+				$credential = $serializer->deserialize( $_POST[ 'credential' ] ?? '', Webauthn\PublicKeyCredential::class, 'json' );
+				$credentialId = $credential->rawId;
+				$storedRecordJson = passkeys_get_credential_record( $db, 'admin', $credentialId );
+				if ( $storedRecordJson === null ) {
+					throw new RuntimeException( 'Passkey not found' );
+				}
+				$newRecord = passkeys_verify_assertion( $_POST[ 'credential' ], $storedRecordJson );
+				passkeys_update_credential( $db, $newRecord );
+				$username = $newRecord->userHandle;
+				$stmt = $db->prepare( 'SELECT username, superadmin FROM admin WHERE username = ? AND active = 1;' );
+				$stmt->execute( [ $username ] );
+				$admin = $stmt->fetch( PDO::FETCH_ASSOC );
+				if ( ! $admin ) {
+					throw new RuntimeException( 'Account no longer exists' );
+				}
+				$_SESSION[ 'email_admin_user' ] = $admin[ 'username' ];
+				$_SESSION[ 'email_admin_superadmin' ] = (bool) $admin[ 'superadmin' ];
+				session_regenerate_id( true );
+				$_SESSION[ 'csrf_token' ] = sha1( uniqid() );
+				$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully logged in with passkey')).'</div>';
+			} catch ( Throwable $e ) {
+				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Passkey login failed')).': '.htmlspecialchars( $e->getMessage() ).'</div>';
+			}
+		} elseif ( $_POST[ 'action' ] === 'passkey_register' ) {
+			if ( empty( $_SESSION[ 'email_admin_user' ] ) ) {
+				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Not logged in')).'</div>';
+			} else {
+				try {
+					$record = passkeys_verify_registration( $_POST[ 'credential' ] ?? '' );
+					$name = is_string( $_POST[ 'passkey_name' ] ?? null ) ? trim( $_POST[ 'passkey_name' ] ) : '';
+					passkeys_store_credential( $db, 'admin', $_SESSION[ 'email_admin_user' ], $record, $name );
+					$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Passkey successfully registered')).'</div>';
+				} catch ( Throwable $e ) {
+					$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Passkey registration failed')).': '.htmlspecialchars( $e->getMessage() ).'</div>';
+				}
+			}
+		} elseif ( $_POST[ 'action' ] === 'passkey_delete' ) {
+			if ( empty( $_SESSION[ 'email_admin_user' ] ) ) {
+				$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Not logged in')).'</div>';
+			} else {
+				$id = filter_var( $_POST[ 'passkey_id' ] ?? null, FILTER_VALIDATE_INT );
+				if ( $id !== false && passkeys_delete( $db, 'admin', $_SESSION[ 'email_admin_user' ], $id ) ) {
+					$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Passkey deleted')).'</div>';
+				} else {
+					$msg .= '<div class="red" role="alert">'.htmlspecialchars(_('Passkey not found')).'</div>';
+				}
+			}
 		} elseif ( $_POST[ 'action' ] === 'login' ) {
 			$ok = true;
 			if ( ! check_captcha( $_POST[ 'challenge' ] ?? '', $_POST[ 'captcha' ] ?? '' ) ) {
@@ -256,6 +328,7 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 				} else {
 					$stmt = $db->prepare( 'DELETE FROM admin WHERE username = ?;' );
 					$stmt->execute( [ $_POST[ 'admin' ] ] );
+					passkeys_delete_all_for_account( $db, 'admin', $_POST[ 'admin' ] );
 					$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully deleted admin account.')).'</div>';
 				}
 			} elseif ( $_POST[ 'action' ] === 'delete_domain2' && ! empty( $_POST[ 'domain' ] ) && $_SESSION[ 'email_admin_superadmin' ] ) {
@@ -280,6 +353,7 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
 					$stmt->execute( [ $_POST[ 'user' ] ] );
 					$stmt = $db->prepare( 'UPDATE alias SET active = 0 WHERE address = ? OR identity = ?;' );
 					$stmt->execute( [ $_POST[ 'user' ], $_POST[ 'user' ] ] );
+					passkeys_delete_all_for_account( $db, 'user', $_POST[ 'user' ] );
 					$msg .= '<div class="green" role="alert">'.htmlspecialchars(_('Successfully deleted mailbox.')).'</div>';
 				}
 			} elseif ( $_POST[ 'action' ] === 'save_edit_admin' && ! empty( $_POST[ 'admin' ] ) && ( $_SESSION[ 'email_admin_superadmin' ] || $_POST[ 'admin' ] === $_SESSION[ 'email_admin_user' ] ) ) {
@@ -691,6 +765,15 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
                 </div>
             </div>
         </form>
+        <form class="form_limit" id="passkey-login-form" data-passkey-url="admin.php" onsubmit="return false;">
+            <input type="hidden" name="csrf_token" value="<?php echo $_SESSION[ 'csrf_token' ]; ?>">
+            <div class="row">
+                <div class="col">
+                    <button type="button" id="passkey-login-btn"><?php echo htmlspecialchars(_('Sign in with passkey')); ?></button>
+                </div>
+            </div>
+        </form>
+        <script src="passkeys.js"></script>
 		<?php if ( PUBLIC_ADMIN_REGISTRATION_ENABLED ) { ?>
         <h2><?php echo htmlspecialchars(_('Register admin account')); ?></h2>
         <p><?php echo htmlspecialchars(_('Register a new admin account with your own domain. The domain will be created as inactive until the required DNS records (SPF, DKIM, DMARC) are configured.')); ?></p>
@@ -1050,6 +1133,37 @@ function send_edit_admin(): void
                     <button type="submit"><?php echo htmlspecialchars(_('Set up TOTP')); ?></button>
                 </form>
 			<?php } ?>
+		<?php } ?>
+		<?php if ( $admin[ 'username' ] === $_SESSION[ 'email_admin_user' ] ) { ?>
+            <h2><?php echo htmlspecialchars(_('Passkeys')); ?></h2>
+            <p><?php echo htmlspecialchars(_('Passkeys allow you to sign in using your device\'s biometric authentication or PIN instead of a password.')); ?></p>
+			<?php
+			$passkeys = passkeys_get_all( $db, 'admin', $admin[ 'username' ] );
+			foreach ( $passkeys as $passkey ) {
+				?>
+            <form class="form_limit" action="admin.php" method="post">
+                <input type="hidden" name="csrf_token" value="<?php echo $_SESSION[ 'csrf_token' ]; ?>">
+                <input type="hidden" name="passkey_id" value="<?php echo (int) $passkey[ 'id' ]; ?>">
+                <span><?php echo htmlspecialchars( $passkey[ 'name' ] !== '' ? $passkey[ 'name' ] : $passkey[ 'credential_id' ] ); ?></span>
+                <span><?php echo htmlspecialchars(_('Added')); ?>: <?php echo htmlspecialchars( $passkey[ 'created_at' ] ); ?></span>
+                <button type="submit" name="action" value="passkey_delete"><?php echo htmlspecialchars(_('Delete')); ?></button>
+            </form>
+				<?php
+			}
+			?>
+            <form class="form_limit" id="passkey-register-form" data-passkey-url="admin.php" onsubmit="return false;">
+                <input type="hidden" name="csrf_token" value="<?php echo $_SESSION[ 'csrf_token' ]; ?>">
+                <div class="row">
+                    <div class="col"><label for="passkey_name"><?php echo htmlspecialchars(_('Passkey name (optional)')); ?></label></div>
+                    <div class="col"><input type="text" name="passkey_name" id="passkey_name"></div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <button type="button" id="passkey-register-btn"><?php echo htmlspecialchars(_('Add passkey')); ?></button>
+                    </div>
+                </div>
+            </form>
+            <script src="passkeys.js"></script>
 		<?php } ?>
 		<?php
 	} else {

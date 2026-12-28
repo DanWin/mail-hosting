@@ -9,6 +9,7 @@
 		"ext-gettext": "*",
 		"ext-intl": "*",
 		"endroid/qr-code": "^6.1",
-		"ext-gd": "*"
+		"ext-gd": "*",
+		"web-auth/webauthn-lib": "^5.4"
 	}
 }
