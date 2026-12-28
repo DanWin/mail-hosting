@@ -718,7 +718,7 @@ function update_vacation_sieve_script( PDO $db, string $username ): void
 		&& ( $start === null || $now >= $start )
 		&& ( $end === null || $now <= $end );
 	$content = is_file( $activeScript ) ? (string) file_get_contents( $activeScript ) : '';
-	$content = preg_replace( '/\/\/ BEGIN VACATION RESPONDER.*?\/\/ END VACATION RESPONDER\n?/s', '', $content );
+	$content = preg_replace( '/# BEGIN VACATION RESPONDER.*?# END VACATION RESPONDER\n?/s', '', $content );
 	$content = trim( $content );
 	if ( $isActive ) {
 		foreach( [ $domainDir, $homeDir ] as $dir ) {
@@ -730,8 +730,8 @@ function update_vacation_sieve_script( PDO $db, string $username ): void
 		}
 		$subject = sieve_escape_string( $mailbox[ 'vacation_subject' ] !== '' ? $mailbox[ 'vacation_subject' ] : 'Out of office' );
 		$message = sieve_escape_string( $mailbox[ 'vacation_message' ] );
-		$block = "// BEGIN VACATION RESPONDER\nrequire [\"vacation\"];\nvacation :days 7 :subject \"$subject\" \"$message\";\n// END VACATION RESPONDER\n";
-		$content = $content !== '' ? $content . "\n" . $block : $block;
+		$block = "# BEGIN VACATION RESPONDER\nrequire [\"vacation\"];\nvacation :days 7 :subject \"$subject\" \"$message\";\n# END VACATION RESPONDER\n";
+		$content = $content !== '' ? $block . "\n" . $content : $block;
 	}
 	if ( $content !== '' ) {
 		file_put_contents( $activeScript, $content . "\n" );
