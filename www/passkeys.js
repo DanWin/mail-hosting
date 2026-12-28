@@ -163,4 +163,13 @@ function passkeyInitRegister() {
 document.addEventListener('DOMContentLoaded', function() {
 	passkeyInitLogin();
 	passkeyInitRegister();
+	// Prevent form submission (buttons are type="button", but Enter key could submit)
+	for (const id of ['passkey-login-form', 'passkey-register-form']) {
+		const form = document.getElementById(id);
+		if (form) {
+			form.addEventListener('submit', function(e) {
+				e.preventDefault();
+			});
+		}
+	}
 });

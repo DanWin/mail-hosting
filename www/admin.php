@@ -765,7 +765,7 @@ if ( $_SERVER[ 'REQUEST_METHOD' ] === 'POST' ) {
                 </div>
             </div>
         </form>
-        <form class="form_limit" id="passkey-login-form" data-passkey-url="admin.php" onsubmit="return false;">
+        <form class="form_limit" id="passkey-login-form" data-passkey-url="admin.php">
             <input type="hidden" name="csrf_token" value="<?php echo $_SESSION[ 'csrf_token' ]; ?>">
             <div class="row">
                 <div class="col">
@@ -1151,7 +1151,7 @@ function send_edit_admin(): void
 				<?php
 			}
 			?>
-            <form class="form_limit" id="passkey-register-form" data-passkey-url="admin.php" onsubmit="return false;">
+            <form class="form_limit" id="passkey-register-form" data-passkey-url="admin.php">
                 <input type="hidden" name="csrf_token" value="<?php echo $_SESSION[ 'csrf_token' ]; ?>">
                 <div class="row">
                     <div class="col"><label for="passkey_name"><?php echo htmlspecialchars(_('Passkey name (optional)')); ?></label></div>
