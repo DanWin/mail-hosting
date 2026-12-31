@@ -2602,7 +2602,7 @@ function send_reports(): void
 		$selected_domain = $managed_domains[0];
 	}
 	?>
-    <h2><?php echo htmlspecialchars(_('DMARC Reports')); ?></h2>
+    <h2><?php echo htmlspecialchars(_('DMARC & TLS Reports')); ?></h2>
     <form action="admin.php" method="get">
         <input type="hidden" name="action" value="reports">
         <div class="row">
@@ -2643,21 +2643,52 @@ function send_reports(): void
 	GROUP BY DATE(dr.begin)
 	ORDER BY day;" );
 	$stmt->execute( [ $selected_domain, $date_from ] );
-	$daily_data = [];
+	$daily_by_day = [];
 	while ( $row = $stmt->fetch( PDO::FETCH_ASSOC ) ) {
 		$total = (int) $row[ 'total' ];
 		if ( $total > 0 ) {
-			$daily_data[] = [
+			$daily_by_day[ $row[ 'day' ] ] = [
 				'day' => $row[ 'day' ],
 				'dkim_rate' => round( ( (int) $row[ 'dkim_pass' ] / $total ) * 100, 2 ),
 				'spf_rate' => round( ( (int) $row[ 'spf_pass' ] / $total ) * 100, 2 ),
 				'dmarc_rate' => round( ( (int) $row[ 'dmarc_pass' ] / $total ) * 100, 2 ),
+				'tls_rate' => null,
 				'total' => $total,
 			];
 		}
 	}
+	// Fetch per-day TLS report statistics
+	$tls_stmt = $db->prepare( "SELECT
+		DATE(tr.start) as day,
+		SUM(p.success) as tls_success,
+		SUM(p.success + p.failure) as tls_total
+	FROM tls_report tr
+	INNER JOIN tls_report_policy p ON tr.id = p.report_id
+	WHERE p.policy_domain = ? AND tr.start >= ?
+	GROUP BY DATE(tr.start)
+	ORDER BY day;" );
+	$tls_stmt->execute( [ $selected_domain, $date_from ] );
+	while ( $row = $tls_stmt->fetch( PDO::FETCH_ASSOC ) ) {
+		$tls_total = (int) $row[ 'tls_total' ];
+		if ( $tls_total > 0 ) {
+			$day = $row[ 'day' ];
+			if ( ! isset( $daily_by_day[ $day ] ) ) {
+				$daily_by_day[ $day ] = [
+					'day' => $day,
+					'dkim_rate' => null,
+					'spf_rate' => null,
+					'dmarc_rate' => null,
+					'tls_rate' => null,
+					'total' => 0,
+				];
+			}
+			$daily_by_day[ $day ][ 'tls_rate' ] = round( ( (int) $row[ 'tls_success' ] / $tls_total ) * 100, 2 );
+		}
+	}
+	ksort( $daily_by_day );
+	$daily_data = array_values( $daily_by_day );
 	if ( empty( $daily_data ) ) {
-		echo '<p>' . htmlspecialchars(_('No DMARC reports found for the selected timeframe.')) . '</p>';
+		echo '<p>' . htmlspecialchars(_('No DMARC or TLS reports found for the selected timeframe.')) . '</p>';
 		return;
 	}
 	?>
@@ -2680,6 +2711,7 @@ function send_reports(): void
 		.report-legend-color-dmarc { background:#1a73e8; }
 		.report-legend-color-dkim { background:#ea4335; }
 		.report-legend-color-spf { background:#f9ab00; }
+		.report-legend-color-tls { background:#34a853; }
 		.report-table { border-collapse:collapse; width:100%; margin-top:20px; }
 		.report-table th, .report-table td { padding:8px; border:1px solid #ddd; }
     </style>
@@ -2708,20 +2740,26 @@ function send_reports(): void
 			'dmarc_rate' => '#1a73e8', // blue
 			'dkim_rate' => '#ea4335',  // red
 			'spf_rate' => '#f9ab00',   // orange/yellow
+			'tls_rate' => '#34a853',   // green
 		];
 		$labels = [
 			'dmarc_rate' => 'DMARC',
 			'dkim_rate' => 'DKIM',
 			'spf_rate' => 'SPF',
+			'tls_rate' => 'TLS',
 		];
 		$color_classes = [
 			'dmarc_rate' => 'report-legend-color-dmarc',
 			'dkim_rate' => 'report-legend-color-dkim',
 			'spf_rate' => 'report-legend-color-spf',
+			'tls_rate' => 'report-legend-color-tls',
 		];
 		foreach ( $colors as $key => $color ) {
 			$points = [];
 			foreach ( $daily_data as $idx => $data ) {
+				if ( $data[ $key ] === null ) {
+					continue;
+				}
 				$x = $padding + $idx * $x_step;
 				$y = $padding + $graph_height - ( $data[ $key ] / 100 ) * $graph_height;
 				$points[] = "$x,$y";
@@ -2732,6 +2770,9 @@ function send_reports(): void
 				<?php
 				// Draw data points
 				foreach ( $daily_data as $idx => $data ) {
+					if ( $data[ $key ] === null ) {
+						continue;
+					}
 					$x = $padding + $idx * $x_step;
 					$y = $padding + $graph_height - ( $data[ $key ] / 100 ) * $graph_height;
 					?>
@@ -2763,6 +2804,7 @@ function send_reports(): void
                 <th><?php echo htmlspecialchars(_('DKIM success rate')); ?></th>
                 <th><?php echo htmlspecialchars(_('SPF success rate')); ?></th>
                 <th><?php echo htmlspecialchars(_('DMARC success rate')); ?></th>
+                <th><?php echo htmlspecialchars(_('TLS success rate')); ?></th>
                 <th><?php echo htmlspecialchars(_('Total messages')); ?></th>
             </tr>
         </thead>
@@ -2770,9 +2812,10 @@ function send_reports(): void
 			<?php foreach ( array_reverse( $daily_data ) as $data ) { ?>
             <tr>
                 <td><?php echo htmlspecialchars( date( 'd M Y', strtotime( $data[ 'day' ] ) ) ); ?></td>
-                <td><?php echo $data[ 'dkim_rate' ]; ?>%</td>
-                <td><?php echo $data[ 'spf_rate' ]; ?>%</td>
-                <td><?php echo $data[ 'dmarc_rate' ]; ?>%</td>
+                <td><?php echo $data[ 'dkim_rate' ] !== null ? $data[ 'dkim_rate' ] . '%' : '-'; ?></td>
+                <td><?php echo $data[ 'spf_rate' ] !== null ? $data[ 'spf_rate' ] . '%' : '-'; ?></td>
+                <td><?php echo $data[ 'dmarc_rate' ] !== null ? $data[ 'dmarc_rate' ] . '%' : '-'; ?></td>
+                <td><?php echo $data[ 'tls_rate' ] !== null ? $data[ 'tls_rate' ] . '%' : '-'; ?></td>
                 <td><?php echo $data[ 'total' ]; ?></td>
             </tr>
 			<?php } ?>
