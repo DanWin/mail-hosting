@@ -2653,7 +2653,8 @@ function send_reports(): void
 				'spf_rate' => round( ( (int) $row[ 'spf_pass' ] / $total ) * 100, 2 ),
 				'dmarc_rate' => round( ( (int) $row[ 'dmarc_pass' ] / $total ) * 100, 2 ),
 				'tls_rate' => null,
-				'total' => $total,
+				'total_outgoing' => $total,
+				'total_incoming' => 0,
 			];
 		}
 	}
@@ -2679,11 +2680,12 @@ function send_reports(): void
 					'spf_rate' => null,
 					'dmarc_rate' => null,
 					'tls_rate' => null,
-					'total' => 0,
+					'total_outgoing' => 0,
+					'total_incoming' => 0,
 				];
 			}
 			$daily_by_day[ $day ][ 'tls_rate' ] = round( ( (int) $row[ 'tls_success' ] / $tls_total ) * 100, 2 );
-			$daily_by_day[ $day ][ 'total' ] = max( $daily_by_day[ $day ][ 'total' ], $tls_total );
+			$daily_by_day[ $day ][ 'total_incoming' ] = $tls_total;
 		}
 	}
 	ksort( $daily_by_day );
@@ -2806,7 +2808,8 @@ function send_reports(): void
                 <th><?php echo htmlspecialchars(_('SPF success rate')); ?></th>
                 <th><?php echo htmlspecialchars(_('DMARC success rate')); ?></th>
                 <th><?php echo htmlspecialchars(_('TLS success rate')); ?></th>
-                <th><?php echo htmlspecialchars(_('Total messages')); ?></th>
+                <th><?php echo htmlspecialchars(_('Total outgoing')); ?></th>
+                <th><?php echo htmlspecialchars(_('Total incoming')); ?></th>
             </tr>
         </thead>
         <tbody>
@@ -2817,7 +2820,8 @@ function send_reports(): void
                 <td><?php echo $data[ 'spf_rate' ] !== null ? $data[ 'spf_rate' ] . '%' : '-'; ?></td>
                 <td><?php echo $data[ 'dmarc_rate' ] !== null ? $data[ 'dmarc_rate' ] . '%' : '-'; ?></td>
                 <td><?php echo $data[ 'tls_rate' ] !== null ? $data[ 'tls_rate' ] . '%' : '-'; ?></td>
-                <td><?php echo $data[ 'total' ]; ?></td>
+                <td><?php echo $data[ 'total_outgoing' ]; ?></td>
+                <td><?php echo $data[ 'total_incoming' ]; ?></td>
             </tr>
 			<?php } ?>
         </tbody>
