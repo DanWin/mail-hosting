@@ -2683,6 +2683,7 @@ function send_reports(): void
 				];
 			}
 			$daily_by_day[ $day ][ 'tls_rate' ] = round( ( (int) $row[ 'tls_success' ] / $tls_total ) * 100, 2 );
+			$daily_by_day[ $day ][ 'total' ] = max( $daily_by_day[ $day ][ 'total' ], $tls_total );
 		}
 	}
 	ksort( $daily_by_day );
