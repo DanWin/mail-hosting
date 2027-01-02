@@ -1552,6 +1552,79 @@ function validate_dkim_record( string $record ): array
 	return $errors;
 }
 
+function validate_aprf_record( string $record ): array
+{
+	$errors = [];
+	$record = trim( $record );
+	
+	if ( stripos( $record, 'v=APRFv1' ) !== 0 ) {
+		$errors[] = _('Record must start with "v=APRFv1"');
+		return $errors;
+	}
+	
+	// Remove version and split by semicolons
+	$parts = array_map( 'trim', explode( ';', substr( $record, 8 ) ) );
+	$tags = [];
+	
+	foreach ( $parts as $part ) {
+		if ( $part === '' ) continue;
+		if ( strpos( $part, '=' ) === false ) {
+			$errors[] = sprintf( _('Invalid tag format "%s" (expected name=value)'), $part );
+			continue;
+		}
+		list( $name, $value ) = explode( '=', $part, 2 );
+		$name = strtolower( trim( $name ) );
+		$value = trim( $value );
+		
+		if ( isset( $tags[ $name ] ) ) {
+			$errors[] = sprintf( _('Duplicate tag "%s"'), $name );
+		}
+		$tags[ $name ] = $value;
+	}
+	
+	// Optional tag: rua (report destination)
+	if ( isset( $tags['rua'] ) ) {
+		$uris = explode( ',', $tags['rua'] );
+		foreach ( $uris as $uri ) {
+			$uri = trim( $uri );
+			if ( stripos( $uri, 'mailto:' ) !== 0 ) {
+				$errors[] = sprintf( _('Invalid URI in "rua": "%s" (must start with mailto:)'), $uri );
+			}
+		}
+	}
+	
+	// Optional tag: sdi (signer-defined identifier)
+	if ( isset( $tags['sdi'] ) ) {
+		$sdi_parts = explode( ',', $tags['sdi'] );
+		if ( count( $sdi_parts ) !== 2 ) {
+			$errors[] = _('Invalid "sdi" tag (expected "HeaderName,separator")');
+		} else {
+			$header_name = trim( $sdi_parts[0] );
+			$separator = trim( $sdi_parts[1] );
+			if ( $header_name === '' ) {
+				$errors[] = _('Invalid "sdi" tag: header name cannot be empty');
+			}
+			if ( strlen( $separator ) !== 1 ) {
+				$errors[] = _('Invalid "sdi" tag: separator must be a single character');
+			} elseif ( in_array( $separator, [ ';', '=', ',' ], true ) ) {
+				$errors[] = _('Invalid "sdi" tag: separator must not be ";", "=", or ","');
+			} elseif ( ! preg_match( '/^[\x20-\x7E]$/', $separator ) ) {
+				$errors[] = _('Invalid "sdi" tag: separator must be a printable ASCII character');
+			}
+		}
+	}
+	
+	// Check for unknown tags
+	$known_tags = [ 'v', 'rua', 'sdi' ];
+	foreach ( $tags as $name => $value ) {
+		if ( ! in_array( $name, $known_tags, true ) ) {
+			$errors[] = sprintf( _('Unknown tag "%s"'), $name );
+		}
+	}
+	
+	return $errors;
+}
+
 /**
  * Check whether the critical DNS records (SPF, DMARC, DKIM) are correctly configured for a domain.
  * Returns true only if all three are found and valid.
@@ -1731,6 +1804,43 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	$check_dns( '_domainkey.' . $domain, DNS_TXT, [ 'o=-', 'r=' . $postmaster_email ], 'DKIM policy record', null, 'o=', 'o=-; r=' . $postmaster_email );
 	$check_dns( '_mta-sts.' . $domain, DNS_TXT, [ 'v=STSv1' ], 'MTA-STS record', null, 'v=STSv1', 'v=STSv1; id='.date('Ymdh') );
 	$check_dns( '_smtp._tls.' . $domain, DNS_TXT, [ 'v=TLSRPTv1', 'rua=mailto:' . $postmaster_email ], 'TLSRPT record', null, 'v=TLSRPTv1', 'v=TLSRPTv1; rua=mailto:' . $postmaster_email );
+	
+	// APRF record: valid if either the wildcard or the selector-specific record is set
+	$aprf_names = [ '_aprf._domainkey.' . $domain ];
+	$aprf_expected_displays = [ '_aprf._domainkey.' . $domain . ': v=APRFv1; rua=mailto:' . $postmaster_email . '; sdi=Feedback-ID,^' ];
+	if ( $dkim_selector !== '' ) {
+		$aprf_names[] = $dkim_selector . '._aprf._domainkey.' . $domain;
+		$aprf_expected_displays[] = $dkim_selector . '._aprf._domainkey.' . $domain . ': v=APRFv1; rua=mailto:' . $postmaster_email . '; sdi=Feedback-ID,^';
+	}
+	$aprf_found = false;
+	$aprf_actual = [];
+	$aprf_validation_errors = [];
+	foreach ( $aprf_names as $aprf_name ) {
+		$aprf_records = @dns_get_record( $aprf_name, DNS_TXT );
+		if ( is_array( $aprf_records ) ) {
+			foreach ( $aprf_records as $aprf_record ) {
+				if ( isset( $aprf_record[ 'txt' ] ) && stripos( $aprf_record[ 'txt' ], 'v=APRFv1' ) === 0 ) {
+					$aprf_actual[] = $aprf_name . ': ' . $aprf_record[ 'txt' ];
+					$errors = validate_aprf_record( $aprf_record[ 'txt' ] );
+					if ( empty( $errors ) ) {
+						$aprf_found = true;
+					} else {
+						$aprf_validation_errors = array_merge( $aprf_validation_errors, $errors );
+					}
+				}
+			}
+		}
+	}
+	$checks[] = [
+		'label' => 'APRF record',
+		'name' => implode( ' OR ', $aprf_names ),
+		'type_name' => 'TXT',
+		'expected' => [ 'v=APRFv1', 'rua=mailto:' . $postmaster_email ],
+		'expected_display' => implode( ' OR ', $aprf_expected_displays ),
+		'actual' => $aprf_actual,
+		'found' => $aprf_found,
+		'validation_errors' => $aprf_validation_errors,
+	];
 	
 	// SRV records
 	$check_dns( '_imap._tcp.' . $domain, DNS_SRV, [ [ 'target' => SERVER_MX, 'port' => 143 ] ], 'IMAP SRV record', null, null, '0 0 143 ' . SERVER_MX . '.' );
@@ -2602,7 +2712,7 @@ function send_reports(): void
 		$selected_domain = $managed_domains[0];
 	}
 	?>
-    <h2><?php echo htmlspecialchars(_('DMARC & TLS Reports')); ?></h2>
+    <h2><?php echo htmlspecialchars(_('DMARC, TLS & APRF Reports')); ?></h2>
     <form action="admin.php" method="get">
         <input type="hidden" name="action" value="reports">
         <div class="row">
@@ -2690,12 +2800,61 @@ function send_reports(): void
 	}
 	ksort( $daily_by_day );
 	$daily_data = array_values( $daily_by_day );
-	if ( empty( $daily_data ) ) {
-		echo '<p>' . htmlspecialchars(_('No DMARC or TLS reports found for the selected timeframe.')) . '</p>';
+	
+	// Fetch APRF reports for the selected domain
+	$aprf_stmt = $db->prepare( "SELECT 
+		ar.id, ar.report_id, ar.version, ar.source, ar.dkim_domain, ar.dkim_selector, 
+		ar.report_start, ar.report_end, ar.contact_info, ar.sdi_used, ar.extra_info
+	FROM aprf_report ar
+	WHERE ar.dkim_domain = ? AND ar.report_start >= ?
+	ORDER BY ar.report_start DESC;" );
+	$aprf_stmt->execute( [ $selected_domain, $date_from ] );
+	$aprf_reports = [];
+	while ( $row = $aprf_stmt->fetch( PDO::FETCH_ASSOC ) ) {
+		// Fetch segments for this report
+		$seg_stmt = $db->prepare( "SELECT segment, classification, engagement FROM aprf_report_segment WHERE report_id = ?;" );
+		$seg_stmt->execute( [ $row[ 'id' ] ] );
+		$segments = [];
+		$classification_totals = [];
+		$engagement_totals = [];
+		while ( $seg = $seg_stmt->fetch( PDO::FETCH_ASSOC ) ) {
+			$segments[] = $seg;
+			if ( ! empty( $seg[ 'classification' ] ) ) {
+				$class_data = json_decode( $seg[ 'classification' ], true );
+				if ( is_array( $class_data ) ) {
+					foreach ( $class_data as $key => $val ) {
+						if ( is_numeric( $val ) ) {
+							$classification_totals[ $key ] = ( $classification_totals[ $key ] ?? 0 ) + (int) $val;
+						}
+					}
+				}
+			}
+			if ( ! empty( $seg[ 'engagement' ] ) ) {
+				$eng_data = json_decode( $seg[ 'engagement' ], true );
+				if ( is_array( $eng_data ) ) {
+					foreach ( $eng_data as $key => $val ) {
+						if ( is_numeric( $val ) ) {
+							$engagement_totals[ $key ] = ( $engagement_totals[ $key ] ?? 0 ) + (int) $val;
+						}
+					}
+				}
+			}
+		}
+		$row[ 'segments' ] = $segments;
+		$row[ 'classification_totals' ] = $classification_totals;
+		$row[ 'engagement_totals' ] = $engagement_totals;
+		$aprf_reports[] = $row;
+	}
+	
+	if ( empty( $daily_data ) && empty( $aprf_reports ) ) {
+		echo '<p>' . htmlspecialchars(_('No DMARC, TLS, or APRF reports found for the selected timeframe.')) . '</p>';
 		return;
 	}
 	?>
     <h3><?php echo htmlspecialchars( $selected_domain ); ?></h3>
+	<?php
+	if ( ! empty( $daily_data ) ) {
+	?>
 	<?php
 	// Generate SVG line graph
 	$width = 800;
@@ -2827,4 +2986,94 @@ function send_reports(): void
         </tbody>
     </table>
 	<?php
+	}
+	
+	// APRF Reports section
+	if ( ! empty( $aprf_reports ) ) {
+		?>
+    <h3><?php echo htmlspecialchars(_('APRF Reports')); ?></h3>
+		<?php foreach ( $aprf_reports as $aprf ) { ?>
+    <div class="aprf-report">
+        <h4>
+			<?php 
+				echo htmlspecialchars( $aprf[ 'source' ] );
+				if ( ! empty( $aprf[ 'dkim_selector' ] ) ) {
+					echo ' (' . htmlspecialchars( $aprf[ 'dkim_selector' ] ) . ')';
+				}
+			?>
+        </h4>
+        <p>
+			<?php 
+				echo htmlspecialchars( sprintf( _('Period: %s to %s'), date( 'Y-m-d', strtotime( $aprf[ 'report_start' ] ) ), date( 'Y-m-d', strtotime( $aprf[ 'report_end' ] ) ) ) );
+			?>
+			<?php if ( ! empty( $aprf[ 'version' ] ) ) { ?>
+            | <?php echo htmlspecialchars( sprintf( _('Version: %s'), $aprf[ 'version' ] ) ); ?>
+			<?php } ?>
+			<?php if ( ! empty( $aprf[ 'sdi_used' ] ) && $aprf[ 'sdi_used' ] !== 'N/A' && $aprf[ 'sdi_used' ] !== 'N/F' ) { ?>
+            | <?php echo htmlspecialchars( sprintf( _('SDI: %s'), $aprf[ 'sdi_used' ] ) ); ?>
+			<?php } ?>
+        </p>
+			<?php if ( ! empty( $aprf[ 'contact_info' ] ) ) { ?>
+        <p><?php echo htmlspecialchars( sprintf( _('Contact: %s'), $aprf[ 'contact_info' ] ) ); ?></p>
+			<?php } ?>
+			<?php if ( ! empty( $aprf[ 'extra_info' ] ) ) { ?>
+        <p><?php echo htmlspecialchars( $aprf[ 'extra_info' ] ); ?></p>
+			<?php } ?>
+			<?php if ( ! empty( $aprf[ 'classification_totals' ] ) ) { ?>
+        <p><strong><?php echo htmlspecialchars(_('Classification')); ?>:</strong>
+			<?php 
+				$class_parts = [];
+				foreach ( $aprf[ 'classification_totals' ] as $key => $val ) {
+					$class_parts[] = htmlspecialchars( $key ) . ': ' . number_format( $val );
+				}
+				echo implode( ', ', $class_parts );
+			?>
+        </p>
+			<?php } ?>
+			<?php if ( ! empty( $aprf[ 'engagement_totals' ] ) ) { ?>
+        <p><strong><?php echo htmlspecialchars(_('Engagement')); ?>:</strong>
+			<?php 
+				$eng_parts = [];
+				foreach ( $aprf[ 'engagement_totals' ] as $key => $val ) {
+					$eng_parts[] = htmlspecialchars( $key ) . ': ' . number_format( $val );
+				}
+				echo implode( ', ', $eng_parts );
+			?>
+        </p>
+			<?php } ?>
+			<?php if ( ! empty( $aprf[ 'segments' ] ) ) { ?>
+        <details>
+            <summary><?php echo htmlspecialchars( sprintf( _('Segments (%d)'), count( $aprf[ 'segments' ] ) ) ); ?></summary>
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th><?php echo htmlspecialchars(_('Segment')); ?></th>
+                        <th><?php echo htmlspecialchars(_('Classification')); ?></th>
+                        <th><?php echo htmlspecialchars(_('Engagement')); ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+					<?php foreach ( $aprf[ 'segments' ] as $seg ) { ?>
+        <tr>
+            <td><?php 
+							if ( ! empty( $seg[ 'segment' ] ) ) {
+								$seg_data = json_decode( $seg[ 'segment' ], true );
+								if ( is_array( $seg_data ) ) {
+									echo htmlspecialchars( implode( ' / ', $seg_data ) );
+								}
+							}
+						?>
+            </td>
+            <td><code><?php echo htmlspecialchars( $seg[ 'classification' ] ?? '' ); ?></code></td>
+            <td><code><?php echo htmlspecialchars( $seg[ 'engagement' ] ?? '' ); ?></code></td>
+        </tr>
+					<?php } ?>
+                </tbody>
+            </table>
+        </details>
+			<?php } ?>
+    </div>
+		<?php } ?>
+	<?php
+	}
 }

@@ -16,6 +16,8 @@ class Mail_Report_Processor
 	private PDOStatement $insert_dmarc_report_record_reason;
 	private PDOStatement $insert_dmarc_report_record_dkim_result;
 	private PDOStatement $insert_dmarc_report_record_spf_result;
+	private PDOStatement $insert_aprf_report;
+	private PDOStatement $insert_aprf_report_segment;
 	private PDO $db;
 
 	public function __construct()
@@ -30,6 +32,8 @@ class Mail_Report_Processor
 		$this->insert_dmarc_report_record_reason = $this->db->prepare('INSERT INTO dmarc_report_record_reason (record_id, type, comment) VALUES (?, ?,?);');
 		$this->insert_dmarc_report_record_dkim_result = $this->db->prepare('INSERT INTO dmarc_report_record_dkim_result (record_id, domain, selector, result, human_result) VALUES (?, ?, ?, ?, ?);');
 		$this->insert_dmarc_report_record_spf_result = $this->db->prepare('INSERT INTO dmarc_report_record_spf_result (record_id, domain, result, scope) VALUES (?, ?, ?, ?);');
+		$this->insert_aprf_report = $this->db->prepare('INSERT INTO aprf_report (report_id, version, source, dkim_domain, dkim_selector, report_start, report_end, contact_info, sdi_used, extra_info) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
+		$this->insert_aprf_report_segment = $this->db->prepare('INSERT INTO aprf_report_segment (report_id, segment, classification, engagement) VALUES (?, ?, ?, ?);');
 	}
 
 	public function run() : void
@@ -38,8 +42,64 @@ class Mail_Report_Processor
 		$messages = imap_sort($imap,  SORTDATE, true);
 		foreach($messages as $message){
 			$structure = imap_fetchstructure($imap, $message);
+			$header = imap_headerinfo($imap, $message);
+			$subject = '';
+			if(!empty($header->subject)){
+				$decoded = imap_mime_header_decode($header->subject);
+				if(is_array($decoded) && !empty($decoded[0]->text)){
+					$subject = $decoded[0]->text;
+				}
+			}
+			// APRF Report
+			if($structure && stripos($subject, 'APRF:') === 0){
+				$parts_to_check = [];
+				if(!empty($structure->parts) && is_array($structure->parts)){
+					$parts_to_check = $structure->parts;
+				} else {
+					// Single-part message
+					$parts_to_check = [ $structure ];
+				}
+				foreach($parts_to_check as $part_number => $part){
+					$subtype = $part->subtype ?? '';
+					if(!in_array($subtype, ['JSON', 'GZIP', 'PLAIN'], true)) {
+						continue;
+					}
+					if(is_array($structure->parts) && !empty($structure->parts)){
+						$encoded_body = imap_fetchbody($imap, $message, $part_number + 1);
+					} else {
+						$encoded_body = imap_body($imap, $message);
+					}
+					$encoding = $part->encoding ?? 0;
+					if($encoding === ENC7BIT){
+						$decoded_body = quoted_printable_decode($encoded_body);
+					}elseif($encoding === ENCBASE64){
+						$decoded_body = imap_base64($encoded_body);
+					}elseif($encoding === ENCQUOTEDPRINTABLE ){
+						$decoded_body = quoted_printable_decode($encoded_body);
+					} else {
+						$decoded_body = $encoded_body;
+					}
+					$temp = tempnam(sys_get_temp_dir(), 'attachment');
+					file_put_contents($temp, $decoded_body);
+					$mime_type = mime_content_type($temp);
+					if($mime_type === 'application/gzip' || $subtype === 'GZIP') {
+						$decoded_body = gzdecode($decoded_body);
+					}
+					unlink($temp);
+					try {
+						if($this->process_aprf_json($decoded_body)){
+							imap_mail_move($imap, $message, 'Trash');
+							break;
+						}
+					} catch(PDOException $e){
+						// delete only duplicates
+						if($e->getCode() === '23000'){
+							imap_mail_move($imap, $message, 'Trash');
+						}
+					}
+				}
 			// TLS Report
-			if($structure && $structure->subtype === 'REPORT'){
+			} elseif($structure && $structure->subtype === 'REPORT'){
 				foreach($structure->parameters as $parameter){
 					if($parameter->attribute === 'report-type' && $parameter->value === 'tlsrpt'){
 						foreach($structure->parts as $part_number => $part){
@@ -224,6 +284,64 @@ class Mail_Report_Processor
 			}
 		}
 		return false;
+	}
+
+	private function process_aprf_json(string $decoded_body) : bool
+	{
+		$reports = json_decode($decoded_body, true);
+		if(!is_array($reports)){
+			return false;
+		}
+		$processed = false;
+		foreach($reports as $report){
+			if(!isset($report['header']) || !is_array($report['header'])){
+				continue;
+			}
+			$header = $report['header'];
+			$dkim_domain = $header['dkim_domain'] ?? '';
+			$dkim_selector = $header['dkim_selector'] ?? '';
+			$source = $header['source'] ?? '';
+			$report_start = $header['report_start'] ?? 0;
+			$report_end = $header['report_end'] ?? 0;
+			// Generate a unique report ID from the header fields
+			$report_id = $dkim_domain . '_' . $dkim_selector . '_' . $source . '_' . $report_start;
+			if(empty($dkim_domain) || empty($source)){
+				continue;
+			}
+			try {
+				$this->insert_aprf_report->execute([
+					$report_id,
+					$header['version'] ?? '',
+					$source,
+					$dkim_domain,
+					$dkim_selector,
+					date('Y-m-d H:i:s', $report_start),
+					date('Y-m-d H:i:s', $report_end),
+					$header['contact_info'] ?? null,
+					$header['sdi_used'] ?? 'N/A',
+					$header['extra_info'] ?? null,
+				]);
+				$db_report_id = $this->db->lastInsertId();
+				$body = $report['body'] ?? [];
+				if(is_array($body)){
+					foreach($body as $segment){
+						$segment_data = isset($segment['segment']) ? json_encode($segment['segment']) : null;
+						$classification = isset($segment['classification']) ? json_encode($segment['classification']) : null;
+						$engagement = isset($segment['engagement']) ? json_encode($segment['engagement']) : null;
+						$this->insert_aprf_report_segment->execute([$db_report_id, $segment_data, $classification, $engagement]);
+					}
+				}
+				$processed = true;
+			} catch(PDOException $e){
+				// delete only duplicates
+				if($e->getCode() === '23000'){
+					$processed = true;
+				} else {
+					throw $e;
+				}
+			}
+		}
+		return $processed;
 	}
 }
 $processor = new Mail_Report_Processor();
