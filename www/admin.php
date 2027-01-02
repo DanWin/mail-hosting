@@ -1833,13 +1833,15 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 	}
 	$checks[] = [
 		'label' => 'APRF record',
-		'name' => implode( ' OR ', $aprf_names ),
+		'name' => implode( '<br> OR <br>', array_map( 'htmlspecialchars', $aprf_names ) ),
 		'type_name' => 'TXT',
 		'expected' => [ 'v=APRFv1', 'rua=mailto:' . $postmaster_email ],
-		'expected_display' => implode( ' OR ', $aprf_expected_displays ),
+		'expected_display' => implode( '<br> OR <br>', array_map( 'htmlspecialchars', $aprf_expected_displays ) ),
 		'actual' => $aprf_actual,
 		'found' => $aprf_found,
 		'validation_errors' => $aprf_validation_errors,
+		'name_is_html' => true,
+		'expected_display_is_html' => true,
 	];
 	
 	// SRV records
@@ -1989,7 +1991,7 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 			<?php foreach ( $checks as $check ) { ?>
             <tr>
                 <td><?php echo htmlspecialchars( $check[ 'label' ] ); ?></td>
-                <td><code><?php echo htmlspecialchars( $check[ 'name' ] ); ?></code></td>
+                <td><code><?php echo ! empty( $check[ 'name_is_html' ] ) ? $check[ 'name' ] : htmlspecialchars( $check[ 'name' ] ); ?></code></td>
                 <td>
 					<?php if ( ! empty( $check[ 'validation_errors' ] ) ) { ?>
                         <span class="dns-status-invalid">✗ <?php echo htmlspecialchars(_('Invalid')); ?></span>
@@ -2003,12 +2005,12 @@ function render_dns_checks( string $domain, string $dkim_selector = '', string $
 					<?php if ( ! empty( $check[ 'actual' ] ) ) { ?>
                         <small>Actual: <?php echo htmlspecialchars( implode( '; ', $check[ 'actual' ] ) ); ?></small>
 						<?php if ( ! $check[ 'found' ] && ! empty( $check[ 'expected_display' ] ) ) { ?>
-                        <br><small class="dns-expected"><?php echo htmlspecialchars(_('Expected')); ?>: <code><?php echo htmlspecialchars( $check[ 'expected_display' ] ); ?></code></small>
+                        <br><small class="dns-expected"><?php echo htmlspecialchars(_('Expected')); ?>: <code><?php echo ! empty( $check[ 'expected_display_is_html' ] ) ? $check[ 'expected_display' ] : htmlspecialchars( $check[ 'expected_display' ] ); ?></code></small>
 						<?php } ?>
 					<?php } elseif ( ! empty( $check[ 'expected_display' ] ) ) { ?>
                         <small class="dns-expected">
 							<?php echo htmlspecialchars(_('Expected')); ?> (<?php echo htmlspecialchars( $check[ 'type_name' ] ); ?>):
-							<code><?php echo htmlspecialchars( $check[ 'expected_display' ] ); ?></code>
+							<code><?php echo ! empty( $check[ 'expected_display_is_html' ] ) ? $check[ 'expected_display' ] : htmlspecialchars( $check[ 'expected_display' ] ); ?></code>
 						</small>
 					<?php } else { ?>
                         <small class="dns-muted"><?php echo htmlspecialchars(_('No records found')); ?></small>
